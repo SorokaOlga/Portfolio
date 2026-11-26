@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Search Planning | Orbitline Growth</title>
+	<meta name="description" content="Research and practical perspectives from Orbitline Growth.">
+	<meta charset="UTF-8">
+	<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="css/reset.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+	<link href="css/blog.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="orb-wrapper">
+        <header class="orb-site-header">
+		<div class="orb-container">
+			<div class="orb-site-header__inner">
+				<button class="orb-burger" type="button" aria-controls="orb-mobile-menu" aria-expanded="false">
+					<span></span>
+					<span></span>
+				</button>
+				<a href="index.html" class="orb-logo">
+					<img class="orb-logo__mark" src="img/logo.svg" alt="Orbitline Growth">
+				</a>
+
+				<nav class="orb-main-nav" aria-label="Primary">
+					<ul class="orb-main-nav__list">
+						<li class="orb-main-nav__item orb-has-submenu orb-has-mega">
+							<a class="orb-main-nav__link" href="#">Solutions</a>
+							<ul class="orb-sub-menu orb-mega-menu" aria-label="Solutions">
+								<li class="orb-mega-menu__col">
+									<a href class="orb-mega-menu__title">+ Web &amp; Tech</a>
+									<ul class="orb-mega-menu__list">
+										<li><a href="#">Web Development</a></li>
+										<li><a href="#">Design</a></li>
+										<li><a href="#">Backend Dev</a></li>
+										<li><a href="#">Site Protection</a></li>
+										<li><a href="#">Secure Hosting</a></li>
+										<li><a href="#">PBN Setup Service</a></li>
+										<li><a href="#">Casino Platforms</a></li>
+									</ul>
+								</li>
+								<li class="orb-mega-menu__col">
+									<a href class="orb-mega-menu__title">+ Search</a>
+									<ul class="orb-mega-menu__list">
+										<li><a href="igaming-seo.html">iGaming SEO</a></li>
+										<li><a href="#">Sports Betting SEO</a></li>
+										<li><a href="#">Poker SEO</a></li>
+										<li><a href="#">Bingo SEO</a></li>
+										<li><a href="#">Casino Local SEO</a></li>
+										<li><a href="#">Affiliate SEO</a></li>
+										<li><a href="#">AI SEO</a></li>
+										<li><a href="#">Site Networks</a></li>
+										<li><a href="#">Esports SEO</a></li>
+									</ul>
+								</li>
+								<li class="orb-mega-menu__col">
+									<a href class="orb-mega-menu__title">+ Audits</a>
+									<ul class="orb-mega-menu__list">
+										<li><a href="#">Review Audit</a></li>
+										<li><a href="#">On-page Audit</a></li>
+										<li><a href="#">Off-page Audit</a></li>
+										<li><a href="#">Full Audit</a></li>
+										<li><a href="#">Site Recovery</a></li>
+									</ul>
+								</li>
+								<li class="orb-mega-menu__col">
+									<a href class="orb-mega-menu__title">+ Growth</a>
+									<ul class="orb-mega-menu__list">
+										<li><a href="#">iGaming Content Services</a></li>
+										<li><a href="#">Blog Content</a></li>
+										<li><a href="#">Website Content Writing</a></li>
+										<li><a href="#">Content Production</a></li>
+										<li><a href="#">Content Plan</a></li>
+										<li><a href="#">SMM</a></li>
+										<li><a href="#">Reputation</a></li>
+										<li><a href="#">Digital PR</a></li>
+									</ul>
+								</li>
+							</ul>
+						</li>
+						<li class="orb-main-nav__item orb-has-submenu">
+							<a class="orb-main-nav__link" href="#">Cases</a>
+							<ul class="orb-sub-menu">
+								<li><a href="#">E-commerce</a></li>
+								<li><a href="#">Fintech</a></li>
+								<li><a href="#">iGaming</a></li>
+								<li><a href="#">SaaS</a></li>
+							</ul>
+						</li>
+						<li class="orb-main-nav__item orb-has-submenu">
+							<a class="orb-main-nav__link" href="#">About</a>
+							<ul class="orb-sub-menu">
+								<li><a href="#">Studio</a></li>
+								<li><a href="#">People</a></li>
+								<li><a href="#">Careers</a></li>
+								<li><a href="#">Contact</a></li>
+							</ul>
+						</li>
+						<li class="orb-main-nav__item"><a class="orb-main-nav__link" href="blog.html">Blog</a></li>
+					</ul>
+				</nav>
+
+				<div class="orb-header-actions">
+					<div class="orb-lang-menu">
+						<a class="orb-lang-btn orb-lang-menu__btn" href="#" role="button" aria-expanded="false">EN</a>
+						<div class="orb-lang-menu__list" role="menu">
+							<a class="orb-lang-menu__item" href="#" role="menuitem">EN</a>
+							<a class="orb-lang-menu__item" href="#" role="menuitem">UA</a>
+						</div>
+					</div>
+					<a class="orb-btn orb-btn--ghost" href="#">Talk to us</a>
+				</div>
+			</div>
+		</div>
+	</header>
+
+        <div class="orb-mobile-menu" id="orb-mobile-menu" aria-hidden="true">
+		<div class="orb-mobile-menu__panel">
+			<div class="orb-mobile-menu__panels">
+				<div class="orb-mobile-menu__screen orb-is-active" data-screen="root">
+					<nav class="orb-mobile-menu__nav" aria-label="Mobile">
+						<ul class="orb-mobile-menu__list">
+							<li class="orb-mobile-menu__item">
+								<a class="orb-mobile-menu__link" href="#">Solutions</a>
+								<button class="orb-mobile-menu__toggle" type="button" data-next="solutions" aria-label="Open Solutions"></button>
+							</li>
+							<li class="orb-mobile-menu__item">
+								<a class="orb-mobile-menu__link" href="#">Cases</a>
+								<button class="orb-mobile-menu__toggle" type="button" data-next="cases" aria-label="Open Cases"></button>
+							</li>
+							<li class="orb-mobile-menu__item">
+								<a class="orb-mobile-menu__link" href="#">About</a>
+								<button class="orb-mobile-menu__toggle" type="button" data-next="about" aria-label="Open About"></button>
+							</li>
+							<li><a href="blog.html" class="orb-mobile-menu__link">Blog</a></li>
+						</ul>
+					</nav>
+				</div>
+
+				<div class="orb-mobile-menu__screen" data-screen="solutions">
+					<div class="orb-mobile-menu__screen-top">
+						<button class="orb-mobile-menu__back" type="button" data-back="root" aria-label="Back"></button>
+						<span>Solutions</span>
+					</div>
+					<ul class="orb-mobile-menu__list">
+						<li class="orb-mobile-menu__item">
+							<a class="orb-mobile-menu__link" href="#">Web &amp; Tech</a>
+							<button class="orb-mobile-menu__toggle" type="button" data-next="web-tech" aria-label="Open Web &amp; Tech"></button>
+						</li>
+						<li><a href="#" class="orb-mobile-menu__link">SEO Services</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">SEO Audit</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">Marketing &amp; Content</a></li>
+					</ul>
+				</div>
+
+				<div class="orb-mobile-menu__screen" data-screen="web-tech">
+					<div class="orb-mobile-menu__screen-top">
+						<button class="orb-mobile-menu__back" type="button" data-back="solutions" aria-label="Back"></button>
+						<span>Web &amp; Tech</span>
+					</div>
+					<ul class="orb-mobile-menu__list">
+						<li><a href="#" class="orb-mobile-menu__link">Web Development</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">Design</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">Backend Dev</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">Site Protection</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">Secure Hosting</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">PBN Setup Service</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">Casino Platforms</a></li>
+					</ul>
+				</div>
+
+				<div class="orb-mobile-menu__screen" data-screen="cases">
+					<div class="orb-mobile-menu__screen-top">
+						<button class="orb-mobile-menu__back" type="button" data-back="root" aria-label="Back"></button>
+						<span>Cases</span>
+					</div>
+					<ul class="orb-mobile-menu__list">
+						<li><a href="#" class="orb-mobile-menu__link">E-commerce</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">Fintech</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">iGaming</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">SaaS</a></li>
+					</ul>
+				</div>
+
+				<div class="orb-mobile-menu__screen" data-screen="about">
+					<div class="orb-mobile-menu__screen-top">
+						<button class="orb-mobile-menu__back" type="button" data-back="root" aria-label="Back"></button>
+						<span>About</span>
+					</div>
+					<ul class="orb-mobile-menu__list">
+						<li><a href="#" class="orb-mobile-menu__link">Studio</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">People</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">Careers</a></li>
+						<li><a href="#" class="orb-mobile-menu__link">Contact</a></li>
+					</ul>
+				</div>
+			</div>
+
+				<div class="orb-mobile-menu__langs">
+					<button class="orb-lang-pill orb-is-active" type="button">EN</button>
+					<button class="orb-lang-pill" type="button">UA</button>
+</div>
+
+				<a class="orb-btn orb-btn--ghost orb-btn--full orb-js-book-call" href="#" data-modal-open="book-call">Plan a Call</a>
+			</div>
+		</div>
+
+		<section class="orb-blog-banner orb-bg">
+			<div class="orb-container">
+				<nav class="orb-breadcrumbs" aria-label="Breadcrumb">
+                    <a href="index.html" class="orb-breadcrumbs orb-back">
+                        <i class="orb-breadcrumbs orb-icon" aria-hidden="true"></i>
+                        <span class="orb-breadcrumbs orb-label">Back</span>
+                    </a>
+                    <div class="orb-breadcrumbs orb-trail">
+                        <a href="index.html" class="orb-breadcrumbs orb-link">Orbitline</a>
+                        <span class="orb-breadcrumbs orb-sep" aria-hidden="true">/</span>
+                        <a href="blog.html" class="orb-breadcrumbs orb-link">Blog</a>
+                        <span class="orb-breadcrumbs orb-sep orb-sep--dim" aria-hidden="true">/</span>
+                        <span class="orb-breadcrumbs orb-current orb-current--short" aria-current="page">Search Planning</span>
+                    </div>
+                </nav>
+				<div class="orb-blog-hero">
+					<div class="orb-blog-hero orb-content">
+						<h1 class="orb-blog-hero orb-title">Search Planning</h1>
+						<p class="orb-blog-hero orb-text">
+							Strategic SEO for competitive and high-risk markets.
+							We focus on technical foundations, authority building, and controlled growth models designed to survive algorithm updates, penalties, and regulatory pressure.
+							Practical insights based on real-world execution — not theory.
+						</p>
+					</div>
+					<!-- <div class="orb-blog-hero orb-media">
+						<img src="img/banner-img-1.webp" alt="banner image" />
+					</div> -->
+				</div>
+			</div>
+		</section>
+
+        <section class="orb-blog-page orb-indent">
+            <div class="orb-container">
+                <div class="orb-blog-filter orb-wrap">
+                    <div class="orb-blog-filter orb-scroll">
+						<button class="orb-blog-filter" type="button">All</button>
+						<button class="orb-blog-filter orb-active" type="button">Search Planning</button>
+						<button class="orb-blog-filter" type="button">Digital PR</button>
+						<button class="orb-blog-filter" type="button">Field Stories</button>
+						<button class="orb-blog-filter" type="button">Market Notes</button>
+					</div>
+                </div>
+
+                <div class="orb-blog-grid">
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-1.webp" alt="Search Visibility in Restricted Markets" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Mar 12, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">7 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">SEO for High‑Risk Niches: What Actually Works</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                Core principles and constraints when classic SEO tactics are not enough.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-2.webp" alt="Measuring SEO Beyond Traffic" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Mar 12, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">7 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Measuring SEO Beyond Traffic</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                Why visibility, signals, and trust often matter more than volume.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-3.webp" alt="Trust Signals for Regulated Brands" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Mar 12, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">7 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Trust Signals for Regulated Brands</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                How to pitch, place, and scale coverage without compliance risks.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-4.webp" alt="Publisher Outreach with Purpose" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Mar 5, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">6 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Media Strategy for High‑Risk Brands</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                How to secure coverage when publishers are cautious about your niche.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-5.webp" alt="Designing Search-Ready Products" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Feb 26, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">8 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Designing SEO‑Ready Casino Front‑Ends</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                Clear examples of better search structure and user journeys.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-6.webp" alt="Finding Stability After Search Updates" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Feb 18, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">9 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Finding Stability After Search Updates</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                A framework for keeping high‑risk projects safe during volatility.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+
+					<article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-1.webp" alt="Search Visibility in Restricted Markets" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Mar 12, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">7 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">SEO for High‑Risk Niches: What Actually Works</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                Core principles and constraints when classic SEO tactics are not enough.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-2.webp" alt="Measuring SEO Beyond Traffic" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Mar 12, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">7 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Measuring SEO Beyond Traffic</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                Why visibility, signals, and trust often matter more than volume.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-3.webp" alt="Trust Signals for Regulated Brands" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Mar 12, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">7 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Trust Signals for Regulated Brands</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                How to pitch, place, and scale coverage without compliance risks.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-4.webp" alt="Publisher Outreach with Purpose" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Mar 5, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">6 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Media Strategy for High‑Risk Brands</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                How to secure coverage when publishers are cautious about your niche.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-5.webp" alt="Designing Search-Ready Products" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Feb 26, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">8 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Designing SEO‑Ready Casino Front‑Ends</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                Clear examples of better search structure and user journeys.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+        
+                    <article class="orb-blog-card">
+                        <a href="blog-article.html" class="orb-blog-card orb-image">
+                            <img src="img/blog-img-6.webp" alt="Finding Stability After Search Updates" />
+                        </a>
+                        <div class="orb-blog-card orb-content">
+                            <div class="orb-blog-card orb-metaTop">
+								<div class="orb-blog-card orb-tagWrap">
+									<a href="blog-tag-page.html" class="orb-blog-card orb-tag">Search Planning</a>
+								</div>
+                                <div class="orb-blog-card orb-meta">
+									<span class="orb-blog-card orb-date">Feb 18, Baseline</span>
+									<span class="orb-blog-card orb-sep">·</span>
+									<span class="orb-blog-card orb-time">9 min read</span>
+								</div>
+                            </div>
+                            <h3>
+                                <a href="blog-article.html">Finding Stability After Search Updates</a>
+                            </h3>
+                            <p class="orb-blog-card orb-desc">
+                                A framework for keeping high‑risk projects safe during volatility.
+                            </p>
+                            <a href="blog-article.html" class="orb-blog-card orb-more">
+                                Read more
+                                <i class="orb-blog-card orb-moreIcon">
+									<!-- <img src="img/icon-arrow-right.svg" alt="arrow right"> -->
+								</i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <nav class="orb-blog-pagination" aria-label="Blog pagination">
+					<a href="#" class="orb-blog-pagination orb-nav orb-back orb-hide orb-disabled">
+						<i class="orb-blog-pagination orb-icon orb-prev"></i>
+						<span>Back</span>
+					</a>
+					<div class="orb-blog-pagination orb-pages">
+						<a href="#" class="orb-blog-pagination orb-page orb-active" aria-current="page">1</a>
+						<a href="#" class="orb-blog-pagination orb-page">2</a>
+						<a href="#" class="orb-blog-pagination orb-page">3</a>
+					</div>
+                    <a href="#" class="orb-blog-pagination orb-nav orb-next">
+						<span>Next</span>
+						<i class="orb-blog-pagination orb-icon orb-next"></i>
+					</a>
+                </nav>
+
+            </div>
+        </section>
+
+        
+	<div class="orb-modal" data-modal="book-call" aria-hidden="true">
+		<div class="orb-modal__overlay" data-modal-close></div>
+		<div class="orb-modal__content" role="dialog" aria-modal="true" aria-labelledby="orb-bookCallTitle">
+			<button class="orb-modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
+			<div class="orb-modal__title" id="orb-bookCallTitle">PLAN A GROWTH SESSION</div>
+			<div class="orb-modal__subtitle">Tell us about your goals and we’ll suggest a practical next step</div>
+			<form class="orb-cta__form orb-modal__form" action="#" method="post">
+				<label class="orb-cta__label">
+					<span>Your name</span>
+					<div class="orb-cta__field-wrap">
+						<input class="orb-cta__field" type="text" name="name" placeholder="For example, Taylor">
+					</div>
+				</label>
+				<label class="orb-cta__label">
+					<span>Email</span>
+					<div class="orb-cta__field-wrap">
+						<input class="orb-cta__field" type="email" name="email" placeholder="work@company.example">
+					</div>
+				</label>
+				<label class="orb-cta__label">
+					<span>Phone / email / messenger</span>
+					<div class="orb-cta__field-wrap">
+						<input class="orb-cta__field" type="text" name="contact" placeholder="Phone or messenger handle">
+					</div>
+				</label>
+				<label class="orb-cta__label">
+					<span>Website</span>
+					<div class="orb-cta__field-wrap">
+						<input class="orb-cta__field" type="url" name="website" placeholder="https://yourwebsite.com">
+					</div>
+				</label>
+				<label class="orb-cta__checkbox">
+					<input type="checkbox" name="agree">
+					<span>By clicking the button, you agree to our <a href="#">Terms of Use</a>, <a href="#">Privacy Policy</a>, and the <a href="#">use of cookies</a>.</span>
+				</label>
+				<button class="orb-btn orb-btn--accent orb-cta__submit" type="submit">Send Request</button>
+			</form>
+		</div>
+	</div>
+
+<footer class="orb-footerBlock">
+			<div class="orb-container">
+				<div class="orb-footer-top">
+					<div class="orb-footer-brand">
+						<a class="orb-footer-logo" href="index.html">
+							<img src="img/logo.svg" alt="Orbitline Growth">
+						</a>
+						<div class="orb-footer-address">
+							<span class="orb-footer-address__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M12 22C12 22 5 16.8 5 11.5C5 7.9 8 5 12 5C16 5 19 7.9 19 11.5C19 16.8 12 22 12 22Z" stroke="currentColor" stroke-width="1.6"/>
+									<circle cx="12" cy="11.5" r="2.5" stroke="currentColor" stroke-width="1.6"/>
+								</svg>
+							</span>
+							<span>
+								Harbor District 12<br>
+								0000 00<br>
+								Port Azure, Malta
+							</span>
+						</div>
+					</div>
+
+					<div class="orb-footer-col">
+						<div class="orb-footer-title">Company</div>
+						<div class="orb-footer-links">
+							<a class="orb-footer-link" href="#">About</a>
+							<a class="orb-footer-link" href="#">Our Process</a>
+							<a class="orb-footer-link" href="#">Field Stories</a>
+							<a class="orb-footer-link" href="#">Our People</a>
+							<a class="orb-footer-link" href="blog.html">Blog</a>
+						</div>
+					</div>
+
+					<div class="orb-footer-col">
+						<div class="orb-footer-title">iGaming SEO</div>
+						<div class="orb-footer-links">
+							<a class="orb-footer-link" href="igaming-seo.html">Casino SEO</a>
+							<a class="orb-footer-link" href="#">Sports Betting SEO</a>
+							<a class="orb-footer-link" href="#">Poker SEO</a>
+							<a class="orb-footer-link" href="#">Bingo SEO</a>
+						</div>
+					</div>
+
+					<div class="orb-footer-col">
+						<div class="orb-footer-title">Audits &amp; Protection</div>
+						<div class="orb-footer-links">
+							<a class="orb-footer-link" href="#">Review SEO Audit</a>
+							<a class="orb-footer-link" href="#">Site Recovery</a>
+							<a class="orb-footer-link" href="#">Brand Protection</a>
+							<a class="orb-footer-link" href="#">Reputation Management</a>
+						</div>
+					</div>
+
+					<div class="orb-footer-col">
+						<div class="orb-footer-title">Content &amp; Growth</div>
+						<div class="orb-footer-links">
+							<a class="orb-footer-link" href="#">iGaming Content</a>
+							<a class="orb-footer-link" href="#">Content Plans</a>
+							<a class="orb-footer-link" href="#">Link Building / Outreach</a>
+							<a class="orb-footer-link" href="#">SMM &amp; PR</a>
+						</div>
+					</div>
+
+					<div class="orb-footer-social">
+						<a class="orb-social-link" href="#" aria-label="Instagram">
+							<img class="orb-social-link__icon" src="img/soc1.svg" alt="">
+						</a>
+						<a class="orb-social-link" href="#" aria-label="LinkedIn">
+							<img class="orb-social-link__icon" src="img/soc2.svg" alt="">
+						</a>
+						<a class="orb-social-link" href="#" aria-label="Facebook">
+							<img class="orb-social-link__icon" src="img/soc3.svg" alt="">
+						</a>
+						<a class="orb-social-link" href="#" aria-label="YouTube">
+							<img class="orb-social-link__icon" src="img/soc4.svg" alt="">
+						</a>
+						<a class="orb-social-link" href="#" aria-label="Telegram">
+							<img class="orb-social-link__icon" src="img/soc5.svg" alt="">
+						</a>
+					</div>
+				</div>
+
+				<div class="orb-footer-bottom">
+					<div class="orb-footer-copy">© 2026 Orbitline. All rights reserved</div>
+					<div class="orb-footer-legal">
+						<a href="#">Terms of Use</a>
+						<a href="#">Privacy Policy</a>
+						<a href="#">Cookies</a>
+					</div>
+				</div>
+			</div>
+		</footer>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

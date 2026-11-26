@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Match preview | Fieldline</title>
+  <meta name="description" content="A focused match preview with team form, key context and stats from Fieldline.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="css/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.classList.add("fontsLoading");
+    document.addEventListener("DOMContentLoaded", () => {
+      Promise.allSettled([400, 500, 600, 700].map(weight =>
+        document.fonts.load(`${weight} 18px Inter`)
+      )).then(() => document.documentElement.classList.remove("fontsLoading"));
+    });
+  </script>
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body class="fld-homePage fld-indexPage fld-singlematchPage">
+  <div class="fld-wrapper">
+    <header class="fld-homeHeader">
+      <div class="fld-container fld-homeHeaderContainer">
+        <a class="fld-homeLogo" href="index.html" aria-label="Fieldline Sports Desk"><img src="img/headerLogo.svg" alt=""></a>
+        <nav class="fld-homeNav" aria-label="Main navigation">
+          <div class="fld-navItem">
+            <a class="fld-navLink" href="#">Predictions</a><button class="fld-navSubmenuToggle" type="button"
+              aria-label="Toggle prediction links" aria-expanded="false" aria-controls="fld-headerPredictionLinks"></button>
+                                      <div class="fld-subMenu" id="fld-headerPredictionLinks" aria-label="Prediction categories">
+              <div class="fld-subMenuSports">
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuFire.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuFireActive.svg" alt=""><div>Editor’s choice</div></a>
+                <a class="fld-subMenuSport fld-hasSubmenu" href="#" aria-haspopup="true" aria-expanded="false" aria-controls="fld-headerFootballPredictions"><img class="fld-subMenuSportIconDefault" src="img/sidebarFootball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarFootballActive.svg" alt=""><div>Football</div></a>
+                <div class="fld-subMenuFlyout" id="fld-headerFootballPredictions" aria-label="Football prediction leagues" aria-hidden="true" inert>
+                  <div class="fld-subMenuFlyoutList">
+                    <a href="#">Premier League Predictions</a>
+                    <a href="#">UEFA Nations League Predictions</a>
+                    <a href="#">AFCON Predictions</a>
+                    <a href="#">Champions League Predictions</a>
+                    <a href="#">Europa League Predictions</a>
+                    <a href="#">Conference League Predictions</a>
+                    <a href="#">Championship Predictions</a>
+                    <a href="#">League One Predictions</a>
+                    <a href="#">LaLiga Predictions</a>
+                    <a href="#">Serie A Predictions</a>
+                    <a href="#">Bundesliga Predictions</a>
+                    <a href="#">Ligue 1 Predictions</a>
+                    <a href="#">Liga Portugal Predictions</a>
+                    <a href="#">Super Lig Predictions</a>
+                    <a href="#">Premier Soccer League Predictions</a>
+                    <a href="#">Kenyan Premier League Predictions</a>
+                  </div>
+                  <div class="fld-subMenuFlyoutScrollbar" aria-hidden="true"><div></div></div>
+                </div>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarHockey.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarHockeyActive.svg" alt=""><div>Hockey</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuTableTennis.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuTableTennisActive.svg" alt=""><div>Table Tennis</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarBasketball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarBasketballActive.svg" alt=""><div>Basketball</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarTennis.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarTennisActive.svg" alt=""><div>Tennis</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarTennis.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarTennisActive.svg" alt=""><div>Tennis</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarMma.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarMmaActive.svg" alt=""><div>MMA</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuSnooker.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuSnookerActive.svg" alt=""><div>Snooker</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuBaseball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarBaseballActive.svg" alt=""><div>Baseball</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuAmericanFootball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuAmericanFootballActive.svg" alt=""><div>American Football</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuEsports.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuEsportsActive.svg" alt=""><div>Esports</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuVolleyball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarVolleyballActive.svg" alt=""><div>Volleyball</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuRugby.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuRugbyActive.svg" alt=""><div>Rugby</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuHandball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuHandballActive.svg" alt=""><div>Handball</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuBoxing.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuBoxingActive.svg" alt=""><div>Boxing</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuCricket.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuCricketActive.svg" alt=""><div>Cricket</div></a>
+              </div>
+            </div>
+          </div><a href="#">Form Guides</a> <a href="index.html#fld-newsroom">News</a> <a href="league-table.html">League Tables</a>
+        </nav>
+        <div class="fld-homeActions">
+          <div class="fld-giftPopupAnchor">
+            <a class="fld-iconButton" id="fld-giftButton" href="#" aria-label="Promotions" aria-expanded="false"
+              aria-controls="fld-bonusPopup"></a>
+            <div class="fld-bonusPopup" id="fld-bonusPopup" aria-hidden="true" inert="">
+              <div class="fld-bonusPopupContent">
+                <button class="fld-bonusPopupClose" type="button" aria-label="Close promotion"></button>
+                <div class="fld-bonusPopupOffer">
+                  <img src="img/bonusPopupLogoIndex.svg" alt="">
+                  <div>
+                    Welcome package up to <strong>€1500 +150 FS</strong>
+                  </div>
+                </div><a class="fld-btn fld-bonusPopupAction" href="#">Explore offer</a>
+              </div>
+            </div>
+          </div><a class="fld-iconButton fld-androidButton" href="#" aria-label="Android app"></a> <a
+            class="fld-btn fld-headerJoin" href="#">Join</a>
+          <div class="fld-headerSearch" id="fld-headerSearch">
+            <a class="fld-iconButton" id="fld-searchButton" href="#" aria-label="Search" aria-expanded="false"
+              aria-controls="fld-searchPanel"></a>
+            <div class="fld-searchField">
+              <input id="fld-siteSearchInput" type="search" placeholder="Search for teams, leagues..." autocomplete="off"
+                aria-label="Search for teams, leagues and news"> <button class="fld-searchClear" id="fld-searchClear"
+                type="button" aria-label="Clear search"></button>
+            </div>
+            <div class="fld-searchPanel" id="fld-searchPanel" aria-hidden="true">
+              <div class="fld-searchResults" id="fld-searchResults">
+                <div class="fld-searchResultGroup" data-search-group="">
+                  <div class="fld-searchGroupTitle">
+                    Teams
+                  </div>
+                  <div class="fld-searchGroupItems">
+                    <a class="fld-searchResultItem fld-isHighlighted" href="team-hub.html"
+                      data-search="manchester city man city"><span class="fld-searchResultCopy"><img
+                          src="img/searchManCity.webp" alt=""><span>Manchester City</span></span></a> <a
+                      class="fld-searchResultItem" href="team-hub.html" data-search="man city u21"><span
+                        class="fld-searchResultCopy"><img src="img/searchManCity.webp" alt=""><span>Man City
+                          U21</span></span></a>
+                  </div>
+                </div>
+                <div class="fld-searchResultGroup" data-search-group="">
+                  <div class="fld-searchGroupTitle">
+                    Competitions
+                  </div>
+                  <div class="fld-searchGroupItems">
+                    <a class="fld-searchResultItem" href="team-hub.html" data-search="major league soccer mls"><span
+                        class="fld-searchResultCopy"><img src="img/searchMls.webp" alt=""><span>Major League Soccer
+                          (MLS)</span></span></a> <a class="fld-searchResultItem" href="team-hub.html"
+                      data-search="manitoba junior hockey league"><span class="fld-searchResultCopy"><img
+                          src="img/searchHockey.webp" alt=""><span>Manitoba Junior Hockey
+                          League...</span></span></a> <a class="fld-searchResultItem" href="team-hub.html"
+                      data-search="madrid open"><span class="fld-searchResultCopy"><img src="img/searchMadrid.webp"
+                          alt=""><span>Madrid
+                          Open</span></span></a>
+                  </div>
+                </div>
+                <div class="fld-searchResultGroup" data-search-group="">
+                  <div class="fld-searchGroupTitle">
+                    News
+                  </div>
+                  <div class="fld-searchGroupItems">
+                    <a class="fld-searchResultItem fld-searchNewsItem" href="index.html#fld-newsroom"
+                      data-search="manchester united look to bounce back 21 oct 2026 football"><span
+                        class="fld-searchResultCopy"><img src="img/searchNews.webp" alt=""><span><span
+                            class="fld-searchNewsTitle">Manchester United Look to Boun...</span><small>21 Oct 2026 ·
+                            Football</small></span></span></a>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-searchResultsFooter" hidden>
+                <button class="fld-btn fld-searchViewAll" type="button">View all results</button>
+                <div class="fld-searchMatchCount" aria-live="polite"></div>
+              </div>
+              <div class="fld-searchEmpty" role="status" hidden>No results found</div>
+            </div>
+          </div>
+          <div class="fld-languageMenu" id="fld-languageMenu">
+            <button class="fld-langButton fld-hasArrow" id="fld-languageButton" type="button" aria-expanded="false"
+              aria-controls="fld-languageList"><img class="fld-languageFlag" src="img/language-en.webp" alt=""> <strong
+                id="fld-languageValue">en</strong> </button>
+            <div class="fld-languageList" id="fld-languageList">
+              <a class="fld-active" href="#" data-language="en"><img class="fld-languageOptionFlag" src="img/language-en.webp"
+                  alt=""><span>EN</span></a> <a href="#" data-language="fr"><img class="fld-languageOptionFlag"
+                  src="img/language-fr.webp" alt=""><span>FR</span></a> <a href="#" data-language="ar"><img class="fld-languageOptionFlag" src="img/language-ar.webp" alt=""><span>AR</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="fld-mainContent">
+      <div class="fld-container fld-homeShell">
+        <aside class="fld-leftRail">
+          <section class="fld-panel fld-singleSportsPanel" data-mobile-sidebar-panel="sports">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">Football</div>
+            </div>
+            <div class="fld-panelContent">
+              <nav class="fld-sidebarQuickLinks" aria-label="Football navigation">
+                <a class="fld-sidebarQuickLink fld-sidebarQuickLinkPredictions" href="match-preview.html">Predictions</a>
+                <a class="fld-sidebarQuickLink fld-sidebarQuickLinkTips" href="match-preview.html">Match analysis</a>
+                <a class="fld-sidebarQuickLink fld-sidebarQuickLinkTournaments" href="league-table.html">Tournaments</a>
+              </nav>
+              <div class="fld-sidebarDivider" aria-hidden="true"></div>
+              <section class="fld-sidebarGroup">
+                <button class="fld-sportRow fld-sidebarGroupHeader fld-sidebarToggle fld-active fld-open" type="button" aria-expanded="true">
+                  <div class="fld-sport fld-active">Top competitions</div>
+                  <div class="fld-sportArrow fld-open" aria-hidden="true"></div>
+                </button>
+                <div class="fld-leagueList fld-sidebarSubmenu fld-open">
+                  <a href="#"><img src="img/bettingTipsPremierLeague.webp" alt=""> Premier League</a>
+                  <a href="#"><img src="img/bettingTipsLaLiga.webp" alt=""> La Liga</a>
+                  <a href="#"><img src="img/bettingTipsSerieA.webp" alt=""> Serie A</a>
+                  <a href="#"><img src="img/bettingTipsBundesliga.webp" alt=""> Bundesliga</a>
+                  <a href="#"><img src="img/predictionsChampions.webp" alt=""> Champions League</a>
+                  <a href="#"><img src="img/bettingTipsLigue1.webp" alt=""> Liga 1</a>
+                </div>
+              </section>
+              <section class="fld-sidebarGroup">
+                <button class="fld-sportRow fld-sidebarGroupHeader fld-sidebarToggle fld-active fld-open" type="button" aria-expanded="true">
+                  <div class="fld-sport fld-active">Top National Teams</div>
+                  <div class="fld-sportArrow fld-open" aria-hidden="true"></div>
+                </button>
+                <div class="fld-leagueList fld-sidebarSubmenu fld-open">
+                  <a href="#"><img src="img/bettingTipsRealMadrid.webp" alt=""> Real Madrid</a>
+                  <a href="#"><img src="img/bettingTipsBayern.webp" alt=""> Bayern Munich</a>
+                  <a href="#"><img src="img/bettingTipsManCity.webp" alt=""> Man City</a>
+                  <a href="#"><img src="img/bettingTipsArsenal.webp" alt=""> Arsenal</a>
+                  <a href="#"><img src="img/bettingTipsBarcelona.webp" alt=""> Barcelona</a>
+                  <a href="#"><img src="img/leagueStatsEverton.webp" alt=""> Everton</a>
+                </div>
+              </section>
+              <section class="fld-sidebarGroup">
+                <button class="fld-sportRow fld-sidebarGroupHeader fld-sidebarToggle fld-active fld-open" type="button" aria-expanded="true">
+                  <div class="fld-sport fld-active">Popular Teams</div>
+                  <div class="fld-sportArrow fld-open" aria-hidden="true"></div>
+                </button>
+                <div class="fld-leagueList fld-sidebarSubmenu fld-open">
+                  <a href="#"><img src="img/leagueMatchManchesterUnited.webp" alt=""> Manchester United</a>
+                  <a href="#"><img src="img/bettingTipsPsg.webp" alt=""> Paris Saint-Germain</a>
+                  <a href="#"><img src="img/leagueMatchLiverpool.webp" alt=""> Liverpool</a>
+                  <a href="#"><img src="img/bettingTipsJuventus.webp" alt=""> Juventus</a>
+                  <a href="#"><img src="img/bettingTipsInter.webp" alt=""> Inter Milano</a>
+                  <a href="#"><img src="img/leagueMatchTottenham.webp" alt=""> Tottenham</a>
+                </div>
+              </section>
+            </div>
+          </section>
+        </aside>
+
+        <section class="fld-contentColumn">
+          <nav class="fld-breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-current="page">Predictions</span>
+          </nav>
+          <section class="fld-prime-panel" aria-label="Promotions">
+            <div class="swiper" id="fld-mainSlider">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <div class="fld-primeSlide fld-leftBanner">
+                    <img class="fld-primeSlideBackground" src="img/fieldlineHero.webp" alt="">
+                    <div class="fld-intro-content">
+                      <div class="fld-promoHeading">
+                        <div class="fld-promoTitleAccent">
+                          matchday notes
+                        </div>
+                        <div class="fld-promoTitleLight">
+                          preview the
+                        </div>
+                        <div class="fld-promoTitleStrong">
+                          big fixtures
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="fld-primeSlide fld-leftBanner">
+                    <img class="fld-primeSlideBackground" src="img/fieldlineHero.webp" alt="">
+                    <div class="fld-intro-content">
+                      <div class="fld-promoHeading">
+                        <div class="fld-promoTitleAccent">
+                          form guide
+                        </div>
+                        <div class="fld-promoTitleLight">
+                          follow the
+                        </div>
+                        <div class="fld-promoTitleStrong">
+                          key trends
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="fld-primeSlide fld-leftBanner">
+                    <img class="fld-primeSlideBackground" src="img/fieldlineHero.webp" alt="">
+                    <div class="fld-intro-content">
+                      <div class="fld-promoHeading">
+                        <div class="fld-promoTitleAccent">
+                          weekly recap
+                        </div>
+                        <div class="fld-promoTitleLight">
+                          track your
+                        </div>
+                        <div class="fld-promoTitleStrong">
+                          favorite teams
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-pagination" aria-label="Promotion slide navigation"></div><button
+                class="fld-sliderArrow fld-sliderArrowPrev" type="button" aria-label="Previous promotion"></button> <button
+                class="fld-sliderArrow fld-sliderArrowNext" type="button" aria-label="Next promotion"></button>
+            </div>
+          </section>
+
+          <section class="fld-contentSection">
+            <div class="fld-promocodeInfo">
+              <div class="fld-predictionSectionHeader">
+                Your Fieldline match code
+              </div>
+              <div class="fld-promocodeSubtitle">
+                Save your weekly reading list
+              </div>
+            </div>
+            <div class="fld-promocodeActions">
+              <button class="fld-promocodeButton" type="button" data-promocode="FIELDLINE26"><strong>FIELDLINE26</strong>
+                <i aria-live="polite">Copied</i></button> <a class="fld-btn fld-promocodeClaim" href="#">Explore offer</a>
+            </div>
+          </section>
+
+          <nav class="fld-singleMobileQuickLinks" aria-label="Football navigation">
+            <a class="fld-sidebarQuickLink fld-sidebarQuickLinkPredictions fld-active" href="match-preview.html" aria-current="page">Predictions</a>
+            <a class="fld-sidebarQuickLink fld-sidebarQuickLinkTips" href="match-preview.html">Match analysis</a>
+            <a class="fld-sidebarQuickLink fld-sidebarQuickLinkTournaments" href="league-table.html">Tournaments</a>
+          </nav>
+
+          <section class="fld-mobileLeagueCards" aria-label="Popular leagues">
+            <div class="fld-mobileLeagueCardsTrack">
+              <a class="fld-mobileLeagueCard" href="#">
+                <img class="fld-mobileLeagueWatermark" alt="" aria-hidden="true">
+                <span class="fld-mobileLeagueIcon"><img class="fld-mobileLeagueLogo" src="img/predictionsPremier.webp"
+                    alt=""></span>
+                <span class="fld-mobileLeagueName">Premier League</span>
+              </a>
+              <a class="fld-mobileLeagueCard" href="#">
+                <img class="fld-mobileLeagueWatermark" alt="" aria-hidden="true">
+                <span class="fld-mobileLeagueIcon"><img class="fld-mobileLeagueLogo" src="img/predictionsLaLiga.webp"
+                    alt=""></span>
+                <span class="fld-mobileLeagueName">La Liga</span>
+              </a>
+              <a class="fld-mobileLeagueCard" href="#">
+                <img class="fld-mobileLeagueWatermark" alt="" aria-hidden="true">
+                <span class="fld-mobileLeagueIcon"><img class="fld-mobileLeagueLogo fld-mobileLeagueLogoSerie"
+                    src="img/bettingTipsSerieA.webp" alt=""></span>
+                <span class="fld-mobileLeagueName">Serie A</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="fld-contentSection fld-singlePredictionSection fld-matchOverview">
+            <div class="fld-topTodaySlide">
+              <div class="fld-topTodayMatchHeader">
+                <div class="fld-topTodayLeague">
+                  <img src="img/predictionsPremier.webp" alt="">
+                  <div class="fld-topTodayLeagueName">Premier League</div>
+                  <div class="fld-predictionCardDivider"></div>
+                  <div class="fld-singleGreen">Today, 18:30</div>
+                </div>
+                <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Manchester City versus Arsenal" aria-pressed="false"></button>
+              </div>
+              <div class="fld-topTodayMatchBody">
+                <div class="fld-topTodayTeams">
+                  <div class="fld-topTodayTeam">
+                    <img src="img/leagueMatchManCity.webp" alt="">
+                    <div class="fld-topTodayTeamInfo">
+                      <div>Manchester City</div>
+                      <div class="fld-singleTeamForm" aria-label="Recent form">
+                        <div class="fld-singleFormResult fld-loss" aria-label="loss"></div>
+                        <div class="fld-singleFormResult fld-draw" aria-label="draw"></div>
+                        <div class="fld-singleFormResult fld-loss" aria-label="loss"></div>
+                        <div class="fld-singleFormResult fld-win" aria-label="win"></div>
+                        <div class="fld-singleFormResult fld-pending" aria-label="pending"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-topTodayCountdown" aria-label="Time until match">
+                    <div>11</div>
+                    :
+                    <div>54</div>
+                    :
+                    <div>15</div>
+                  </div>
+                  <div class="fld-topTodayTeam">
+                    <img src="img/leagueMatchArsenal.webp" alt="">
+                    <div class="fld-topTodayTeamInfo">
+                      <div>Arsenal</div>
+                      <div class="fld-singleTeamForm" aria-label="Recent form">
+                        <div class="fld-singleFormResult fld-draw" aria-label="draw"></div>
+                        <div class="fld-singleFormResult fld-draw" aria-label="draw"></div>
+                        <div class="fld-singleFormResult fld-win" aria-label="win"></div>
+                        <div class="fld-singleFormResult fld-loss" aria-label="loss"></div>
+                        <div class="fld-singleFormResult fld-pending" aria-label="pending"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="fld-topTodayOdds">
+                  <a class="fld-topTodayOdd" href="#">
+                    <div class="fld-topTodayOddLabel">1</div>
+                    <div class="fld-topTodayOddValue">1.84</div>
+                  </a>
+                  <a class="fld-topTodayOdd" href="#">
+                    <div class="fld-topTodayOddLabel">X</div>
+                    <div class="fld-topTodayOddValue">3.90</div>
+                  </a>
+                  <a class="fld-topTodayOdd" href="#">
+                    <div class="fld-topTodayOddLabel">2</div>
+                    <div class="fld-topTodayOddValue">4.20</div>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <nav class="fld-singleMatchNav" role="tablist" aria-label="Match sections">
+              <button class="fld-active" id="fld-single-match-tab-prediction" type="button" role="tab" aria-selected="true" aria-controls="fld-single-match-panel-prediction" data-single-nav="prediction">Prediction</button>
+              <button id="fld-single-match-tab-squad" type="button" role="tab" aria-selected="false" aria-controls="fld-single-match-panel-squad" tabindex="-1" data-single-nav="squad">Squad</button>
+              <button id="fld-single-match-tab-stats" type="button" role="tab" aria-selected="false" aria-controls="fld-single-match-panel-prediction" tabindex="-1" data-single-nav="stats">H2H stats</button>
+            </nav>
+          </section>
+
+          <div class="fld-singleMatchTabPanel fld-singlePredictionTabPanel" id="fld-single-match-panel-prediction" role="tabpanel" aria-labelledby="fld-single-match-tab-prediction" tabindex="0">
+          <section class="fld-contentSection fld-singlePredictionSection fld-mainPrediction" id="fld-single-prediction">
+            <div class="fld-predictionSectionHeader">Man City VS arsenal Prediction 7 October 2026</div>
+            <nav class="fld-singleArticleNav" aria-label="Prediction sections">
+              <a class="fld-active" href="#fld-single-prediction">Prediction</a>
+              <a href="#fld-single-h2h">H2H</a>
+              <a href="#fld-single-trends">Trends</a>
+            </nav>
+            <div class="fld-seoContent">
+              <p>Manchester City and Arsenal bring contrasting approaches to this Premier League matchup. City often look to control the tempo, while Arsenal can threaten quickly in transition. This preview compares recent form, team news and likely patterns before kickoff.</p>
+              <h3>Main Prediction</h3>
+              <p>This Premier League meeting puts two sides with different strengths against each other. The result could shape the table, but the tactical details will matter just as much.</p>
+              <p>The match preview includes:</p>
+              <ul>
+                <li>Teams: Manchester City vs Arsenal</li>
+                <li>Tournament: Premier League</li>
+                <li>Date: 18 October 2026</li>
+                <li>Match status: Upcoming</li>
+                <li>Overview: a high-profile encounter between two title contenders, with both teams expected to create scoring opportunities and compete for control of possession</li>
+              </ul>
+            </div>
+            <div class="fld-mainPredictionCard">
+              <div class="fld-mainPredictionPick">
+                <div class="fld-singleMuted fld-singleUppercase">Prediction</div>
+                <div class="fld-seoSubtitle">Manchester City to win</div>
+                <div class="fld-mainPredictionTeams">
+                  <div>
+                    <img src="img/leagueMatchManCity.webp" alt="">
+                    Manchester City
+                  </div>
+                  <div class="fld-singleMuted">VS</div>
+                  <div>
+                    <img src="img/leagueMatchArsenal.webp" alt="">
+                    Arsenal
+                  </div>
+                </div>
+              </div>
+              <div class="fld-mainPredictionStats">
+                <div>
+                  <div class="fld-singleMuted fld-singleUppercase">Odds</div>
+                  <div class="fld-singleStatValue">1.84</div>
+                </div>
+                <div>
+                  <div class="fld-singleMuted fld-singleUppercase">Confidence</div>
+                  <div>
+                    <div class="fld-singleStatValue">68%</div>
+                    <div class="fld-singleConfidenceTrack">
+                      <div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="fld-contentSection fld-singlePredictionSection fld-headToHeadStats" id="fld-single-h2h">
+            <div class="fld-predictionSectionHeader">
+              <div>Head-to-head statistics</div>
+              <div class="fld-singleFilter">
+                <button class="fld-matchFilterButton fld-matchDropdownTrigger" type="button" aria-expanded="false" aria-controls="fld-single-h2h-venue-menu" data-single-filter-trigger="venue"><span>Overall</span></button>
+                <div class="fld-matchFilterMenu" id="fld-single-h2h-venue-menu" role="radiogroup" aria-label="Head-to-head venue" hidden>
+                  <label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-h2h-venue-menu-options" value="home" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Home</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-h2h-venue-menu-options" value="overall" data-single-filter="venue" checked>
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Overall</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-h2h-venue-menu-options" value="away" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Away</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="fld-singleH2hSummary">
+              <div class="fld-singleH2hBars">
+                <div class="fld-singleH2hBar fld-win">
+                  <img src="img/leagueMatchManCity.webp" alt="">
+                  <div>
+                    <div class="fld-singleH2hPercent">20%</div>
+                    <div class="fld-singleH2hLabel">5 Wins</div>
+                    <div class="fld-singleH2hTrack">
+                      <div style="width:20%"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="fld-singleH2hBar fld-loss">
+                  <div></div>
+                  <div>
+                    <div class="fld-singleH2hPercent">24%</div>
+                    <div class="fld-singleH2hLabel">6 Draws</div>
+                    <div class="fld-singleH2hTrack">
+                      <div style="width:24%"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="fld-singleH2hBar fld-draw">
+                  <img src="img/leagueMatchArsenal.webp" alt="">
+                  <div>
+                    <div class="fld-singleH2hPercent">56%</div>
+                    <div class="fld-singleH2hLabel">14 Wins</div>
+                    <div class="fld-singleH2hTrack">
+                      <div style="width:56%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleH2hMetrics">
+                <div>
+                  <div>Total games</div>
+                  <div>14</div>
+                </div>
+                <div>
+                  <div>Avg. total goals</div>
+                  <div>2.21</div>
+                </div>
+                <div>
+                  <div>Both teams scored</div>
+                  <div>50%</div>
+                </div>
+              </div>
+            </div>
+            <div class="fld-singleH2hAverage">
+              <div>1.36</div>
+              <div>Average total</div>
+              <div>0.86</div>
+            </div>
+            <div class="fld-singleHistory" id="fld-single-history-h2h">
+              <div class="fld-singleHistoryHeader">
+                <div class="fld-singleHistoryHeaderTeam" aria-hidden="true">Northern Ireland</div>
+                <div class="fld-singleHistoryHeaderScoreline" aria-hidden="true"><div>1</div><div>0</div><div>1</div></div>
+                <div class="fld-singleHistoryHeaderMetrics">
+                  <div>xG</div>
+                  <div>S</div>
+                  <div>SOT</div>
+                  <div aria-hidden="true"><div class="fld-singleSquadCardIcon fld-yellow"></div></div>
+                </div>
+                <div class="fld-singleHistoryHeaderResult" aria-hidden="true"></div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="premier-league" data-venue="home">
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>
+                        Premier League
+                      </div>
+                      <div class="fld-singleHistoryDate">
+                        09.10.2026
+                      </div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Arsenal" aria-pressed="false">
+                  </button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div>
+                      <img src="img/leagueMatchManCity.webp" alt="">
+                      Man City
+                    </div>
+                    <div>
+                      <img src="img/leagueMatchArsenal.webp" alt="">
+                      Arsenal
+                    </div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          1
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0
+                        </div>
+                        <div>
+                          1
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0.94
+                        </div>
+                        <div>
+                          1.23
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          8
+                        </div>
+                        <div>
+                          2
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          10
+                        </div>
+                        <div>
+                          15
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          4
+                        </div>
+                        <div>
+                          5
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-draw">
+                      D
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="away">
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsLaLiga.webp" alt="">
+                    <div>
+                      <div>
+                        La Liga
+                      </div>
+                      <div class="fld-singleHistoryDate">
+                        15.08.2025
+                      </div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Arsenal versus Man City" aria-pressed="true">
+                  </button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div>
+                      <img src="img/leagueMatchArsenal.webp" alt="">
+                      Arsenal
+                    </div>
+                    <div>
+                      <img src="img/leagueMatchManCity.webp" alt="">
+                      Man City
+                    </div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          3
+                        </div>
+                        <div>
+                          0
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0
+                        </div>
+                        <div>
+                          1
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0.94
+                        </div>
+                        <div>
+                          1.23
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          8
+                        </div>
+                        <div>
+                          2
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          10
+                        </div>
+                        <div>
+                          15
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          4
+                        </div>
+                        <div>
+                          5
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-win">
+                      W
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="home">
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsLaLiga.webp" alt="">
+                    <div>
+                      <div>
+                        La Liga
+                      </div>
+                      <div class="fld-singleHistoryDate">
+                        22.12.2022
+                      </div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Arsenal" aria-pressed="false">
+                  </button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div>
+                      <img src="img/leagueMatchManCity.webp" alt="">
+                      Man City
+                    </div>
+                    <div>
+                      <img src="img/leagueMatchArsenal.webp" alt="">
+                      Arsenal
+                    </div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          2
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0
+                        </div>
+                        <div>
+                          1
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0.94
+                        </div>
+                        <div>
+                          1.23
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          8
+                        </div>
+                        <div>
+                          2
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          10
+                        </div>
+                        <div>
+                          15
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          4
+                        </div>
+                        <div>
+                          5
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-loss">
+                      L
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="premier-league" data-venue="home" hidden>
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>
+                        Premier League
+                      </div>
+                      <div class="fld-singleHistoryDate">
+                        09.10.2026
+                      </div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Arsenal" aria-pressed="false">
+                  </button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div>
+                      <img src="img/leagueMatchManCity.webp" alt="">
+                      Man City
+                    </div>
+                    <div>
+                      <img src="img/leagueMatchArsenal.webp" alt="">
+                      Arsenal
+                    </div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          1
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0
+                        </div>
+                        <div>
+                          1
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0.94
+                        </div>
+                        <div>
+                          1.23
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          8
+                        </div>
+                        <div>
+                          2
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          10
+                        </div>
+                        <div>
+                          15
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          4
+                        </div>
+                        <div>
+                          5
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-draw">
+                      D
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="away" hidden>
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsLaLiga.webp" alt="">
+                    <div>
+                      <div>
+                        La Liga
+                      </div>
+                      <div class="fld-singleHistoryDate">
+                        15.08.2025
+                      </div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Arsenal versus Man City" aria-pressed="false">
+                  </button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div>
+                      <img src="img/leagueMatchArsenal.webp" alt="">
+                      Arsenal
+                    </div>
+                    <div>
+                      <img src="img/leagueMatchManCity.webp" alt="">
+                      Man City
+                    </div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          3
+                        </div>
+                        <div>
+                          0
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0
+                        </div>
+                        <div>
+                          1
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0.94
+                        </div>
+                        <div>
+                          1.23
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          8
+                        </div>
+                        <div>
+                          2
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          10
+                        </div>
+                        <div>
+                          15
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          4
+                        </div>
+                        <div>
+                          5
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-win">
+                      W
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="home" hidden>
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsLaLiga.webp" alt="">
+                    <div>
+                      <div>
+                        La Liga
+                      </div>
+                      <div class="fld-singleHistoryDate">
+                        22.12.2022
+                      </div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Arsenal" aria-pressed="false">
+                  </button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div>
+                      <img src="img/leagueMatchManCity.webp" alt="">
+                      Man City
+                    </div>
+                    <div>
+                      <img src="img/leagueMatchArsenal.webp" alt="">
+                      Arsenal
+                    </div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          2
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0
+                        </div>
+                        <div>
+                          1
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          1
+                        </div>
+                        <div>
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          0.94
+                        </div>
+                        <div>
+                          1.23
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          8
+                        </div>
+                        <div>
+                          2
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          10
+                        </div>
+                        <div>
+                          15
+                        </div>
+                      </div>
+                      <div class="fld-singleHistoryValues">
+                        <div>
+                          4
+                        </div>
+                        <div>
+                          5
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-loss">
+                      L
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="fld-btn fld-hubShowMore" type="button" data-single-more aria-controls="fld-single-history-h2h" aria-expanded="false">Show More</button>
+          </section>
+
+          <section class="fld-contentSection fld-singlePredictionSection fld-matchResults" id="fld-single-city">
+            <div class="fld-predictionSectionHeader">
+              <div>
+                <img src="img/leagueMatchManCity.webp" alt="">
+                Manchester City
+              </div>
+              <div class="fld-singleFilter">
+                <button class="fld-matchFilterButton fld-matchDropdownTrigger" type="button" aria-expanded="false" aria-controls="fld-single-city-venue-menu" data-single-filter-trigger="venue"><span>Overall</span></button>
+                <div class="fld-matchFilterMenu" id="fld-single-city-venue-menu" role="radiogroup" aria-label="Manchester City venue" hidden>
+                  <label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-city-venue-menu-options" value="home" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Home</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-city-venue-menu-options" value="overall" data-single-filter="venue" checked>
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Overall</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-city-venue-menu-options" value="away" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Away</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="fld-seoContent">
+              <p>A short run of fixtures gives only part of the story. Review City’s recent results alongside opponent quality and team availability to see which patterns are holding up.</p>
+              <p>City’s recent profile is built around possession, patient build-up and frequent entries into the final third. Watch whether that pressure turns into clear chances against this opponent.</p>
+              <p>At home, City usually try to set the pace and keep the ball in advanced areas. The key question is how effectively they can break through a compact defence.</p>
+            </div>
+            <div class="fld-predictionSectionHeader">
+              <div>Match Results: Manchester City</div>
+              <div class="fld-singleFilters">
+                <div class="fld-singleFilter">
+                  <button class="fld-matchFilterButton fld-matchDropdownTrigger" type="button" aria-expanded="false" aria-controls="fld-single-city-tournament-menu" data-single-filter-trigger="tournament"><span>All tournaments</span></button>
+                <div class="fld-matchFilterMenu" id="fld-single-city-tournament-menu" role="radiogroup" aria-label="Tournament" hidden>
+                  <label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-city-tournament-menu-options" value="all" data-single-filter="tournament" checked>
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">All tournaments</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-city-tournament-menu-options" value="premier-league" data-single-filter="tournament">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Premier League</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-city-tournament-menu-options" value="la-liga" data-single-filter="tournament">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">La Liga</span>
+                  </label>
+                </div>
+                </div>
+                <div class="fld-singleFilter">
+                  <button class="fld-matchFilterButton fld-matchDropdownTrigger" type="button" aria-expanded="false" aria-controls="fld-single-city-results-venue-menu" data-single-filter-trigger="venue"><span>Overall</span></button>
+                <div class="fld-matchFilterMenu" id="fld-single-city-results-venue-menu" role="radiogroup" aria-label="Venue" hidden>
+                  <label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-city-results-venue-menu-options" value="overall" data-single-filter="venue" checked>
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Overall</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-city-results-venue-menu-options" value="home" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Home</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-city-results-venue-menu-options" value="away" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Away</span>
+                  </label>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="fld-singleHistory" id="fld-single-history-city">
+              <div class="fld-singleHistoryHeader">
+                <div class="fld-singleHistoryHeaderTeam" aria-hidden="true">Manchester City</div>
+                <div class="fld-singleHistoryHeaderScoreline" aria-hidden="true"><div>1</div><div>0</div><div>1</div></div>
+                <div class="fld-singleHistoryHeaderMetrics">
+                  <div>xG</div>
+                  <div>S</div>
+                  <div>SOT</div>
+                  <div aria-hidden="true"><div class="fld-singleSquadCardIcon fld-yellow"></div></div>
+                </div>
+                <div class="fld-singleHistoryHeaderResult" aria-hidden="true"></div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="premier-league" data-venue="home">
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>Premier League</div>
+                      <div class="fld-singleHistoryDate">09.10.2026</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Arsenal" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchManCity.webp" alt="">Man City</div>
+                    <div><img src="img/leagueMatchArsenal.webp" alt="">Arsenal</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>1</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-win">W</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="away">
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>La Liga</div>
+                      <div class="fld-singleHistoryDate">15.08.2025</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Manchester United versus Man City" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchManchesterUnited.webp" alt="">Manchester United</div>
+                    <div><img src="img/leagueMatchManCity.webp" alt="">Man City</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>3</div><div>0</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-draw">D</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="home">
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>La Liga</div>
+                      <div class="fld-singleHistoryDate">22.12.2022</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Premier League" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchManCity.webp" alt="">Man City</div>
+                    <div><img src="img/predictionsPremier.webp" alt="">Premier League</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>1</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-loss">L</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="premier-league" data-venue="home" hidden>
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>Premier League</div>
+                      <div class="fld-singleHistoryDate">09.10.2026</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Arsenal" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchManCity.webp" alt="">Man City</div>
+                    <div><img src="img/leagueMatchArsenal.webp" alt="">Arsenal</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>1</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-win">W</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="away" hidden>
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>La Liga</div>
+                      <div class="fld-singleHistoryDate">15.08.2025</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Manchester United versus Man City" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchManchesterUnited.webp" alt="">Manchester United</div>
+                    <div><img src="img/leagueMatchManCity.webp" alt="">Man City</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>3</div><div>0</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-draw">D</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="home" hidden>
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>La Liga</div>
+                      <div class="fld-singleHistoryDate">22.12.2022</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Premier League" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchManCity.webp" alt="">Man City</div>
+                    <div><img src="img/predictionsPremier.webp" alt="">Premier League</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>1</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-loss">L</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="fld-btn fld-hubShowMore" type="button" data-single-more aria-controls="fld-single-history-city" aria-expanded="false">Show More</button>
+          </section>
+
+          <section class="fld-contentSection fld-singlePredictionSection fld-matchResults" id="fld-single-arsenal">
+            <div class="fld-predictionSectionHeader">
+              <div>
+                <img src="img/leagueMatchArsenal.webp" alt="">
+                Arsenal
+              </div>
+              <div class="fld-singleFilter">
+                <button class="fld-matchFilterButton fld-matchDropdownTrigger" type="button" aria-expanded="false" aria-controls="fld-single-arsenal-venue-menu" data-single-filter-trigger="venue"><span>Overall</span></button>
+                <div class="fld-matchFilterMenu" id="fld-single-arsenal-venue-menu" role="radiogroup" aria-label="Arsenal venue" hidden>
+                  <label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-arsenal-venue-menu-options" value="home" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Home</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-arsenal-venue-menu-options" value="overall" data-single-filter="venue" checked>
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Overall</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-arsenal-venue-menu-options" value="away" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Away</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="fld-seoContent">
+              <p>Arsenal’s early-season results need to be read with their schedule and available squad in mind. Recent performances offer a clearer view than the table alone.</p>
+              <p>Arsenal have paired a compact defensive shape with purposeful attacks. Their pressing and quick combinations can create chances when the opponent leaves space.</p>
+              <p>On the road, Arsenal can use quick transitions to punish gaps while keeping their defensive line organised. Their ability to switch tempo may define the most important spells.</p>
+            </div>
+            <div class="fld-predictionSectionHeader">
+              <div>Match Results: Arsenal</div>
+              <div class="fld-singleFilters">
+                <div class="fld-singleFilter">
+                  <button class="fld-matchFilterButton fld-matchDropdownTrigger" type="button" aria-expanded="false" aria-controls="fld-single-arsenal-tournament-menu" data-single-filter-trigger="tournament"><span>All tournaments</span></button>
+                <div class="fld-matchFilterMenu" id="fld-single-arsenal-tournament-menu" role="radiogroup" aria-label="Tournament" hidden>
+                  <label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-arsenal-tournament-menu-options" value="all" data-single-filter="tournament" checked>
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">All tournaments</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-arsenal-tournament-menu-options" value="premier-league" data-single-filter="tournament">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Premier League</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-arsenal-tournament-menu-options" value="la-liga" data-single-filter="tournament">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">La Liga</span>
+                  </label>
+                </div>
+                </div>
+                <div class="fld-singleFilter">
+                  <button class="fld-matchFilterButton fld-matchDropdownTrigger" type="button" aria-expanded="false" aria-controls="fld-single-arsenal-results-venue-menu" data-single-filter-trigger="venue"><span>Overall</span></button>
+                <div class="fld-matchFilterMenu" id="fld-single-arsenal-results-venue-menu" role="radiogroup" aria-label="Venue" hidden>
+                  <label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-arsenal-results-venue-menu-options" value="overall" data-single-filter="venue" checked>
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Overall</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-arsenal-results-venue-menu-options" value="home" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Home</span>
+                  </label><label class="fld-matchFilterOption">
+                    <input class="fld-matchFilterOptionInput" type="radio" name="single-arsenal-results-venue-menu-options" value="away" data-single-filter="venue">
+                    <span class="fld-matchFilterOptionRadio" aria-hidden="true"></span>
+                    <span class="fld-matchFilterOptionLabel">Away</span>
+                  </label>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="fld-singleHistory" id="fld-single-history-arsenal">
+              <div class="fld-singleHistoryHeader">
+                <div class="fld-singleHistoryHeaderTeam" aria-hidden="true">Arsenal</div>
+                <div class="fld-singleHistoryHeaderScoreline" aria-hidden="true"><div>1</div><div>0</div><div>1</div></div>
+                <div class="fld-singleHistoryHeaderMetrics">
+                  <div>xG</div>
+                  <div>S</div>
+                  <div>SOT</div>
+                  <div aria-hidden="true"><div class="fld-singleSquadCardIcon fld-yellow"></div></div>
+                </div>
+                <div class="fld-singleHistoryHeaderResult" aria-hidden="true"></div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="premier-league" data-venue="away">
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>Premier League</div>
+                      <div class="fld-singleHistoryDate">09.10.2026</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Arsenal" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchManCity.webp" alt="">Man City</div>
+                    <div><img src="img/leagueMatchArsenal.webp" alt="">Arsenal</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>1</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-win">W</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="home">
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>La Liga</div>
+                      <div class="fld-singleHistoryDate">15.08.2025</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Arsenal versus Liverpool" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchArsenal.webp" alt="">Arsenal</div>
+                    <div><img src="img/leagueMatchLiverpool.webp" alt="">Liverpool</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>3</div><div>0</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-draw">D</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="away">
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>La Liga</div>
+                      <div class="fld-singleHistoryDate">22.12.2022</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Juventus versus Arsenal" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/bettingTipsJuventus.webp" alt="">Juventus</div>
+                    <div><img src="img/leagueMatchArsenal.webp" alt="">Arsenal</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>1</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-loss">L</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="premier-league" data-venue="away" hidden>
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>Premier League</div>
+                      <div class="fld-singleHistoryDate">09.10.2026</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Man City versus Arsenal" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchManCity.webp" alt="">Man City</div>
+                    <div><img src="img/leagueMatchArsenal.webp" alt="">Arsenal</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>1</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-win">W</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="home" hidden>
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>La Liga</div>
+                      <div class="fld-singleHistoryDate">15.08.2025</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Arsenal versus Liverpool" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/leagueMatchArsenal.webp" alt="">Arsenal</div>
+                    <div><img src="img/leagueMatchLiverpool.webp" alt="">Liverpool</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>3</div><div>0</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-draw">D</div>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-singleHistoryRow" data-single-row data-tournament="la-liga" data-venue="away" hidden>
+                <div class="fld-singleHistoryTopline">
+                  <div class="fld-singleHistoryMeta">
+                    <img src="img/predictionsPremier.webp" alt="">
+                    <div>
+                      <div>La Liga</div>
+                      <div class="fld-singleHistoryDate">22.12.2022</div>
+                    </div>
+                    <img class="fld-singleHistoryFire" src="img/predictionsFire.svg" alt="">
+                  </div>
+                  <button class="fld-todayFavoriteToggle" type="button" aria-label="Toggle favorite for Juventus versus Arsenal" aria-pressed="false"></button>
+                </div>
+                <div class="fld-singleHistoryBody">
+                  <div class="fld-singleHistoryTeams">
+                    <div><img src="img/bettingTipsJuventus.webp" alt="">Juventus</div>
+                    <div><img src="img/leagueMatchArsenal.webp" alt="">Arsenal</div>
+                  </div>
+                  <div class="fld-singleHistoryStats">
+                    <div class="fld-singleHistoryScoreline">
+                      <div class="fld-singleHistoryValues"><div>1</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>0</div><div>1</div></div>
+                      <div class="fld-singleHistoryValues"><div>1</div><div>0</div></div>
+                    </div>
+                    <div class="fld-singleHistoryMetrics">
+                      <div class="fld-singleHistoryValues"><div>0.94</div><div>1.23</div></div>
+                      <div class="fld-singleHistoryValues"><div>8</div><div>2</div></div>
+                      <div class="fld-singleHistoryValues"><div>10</div><div>15</div></div>
+                      <div class="fld-singleHistoryValues"><div>4</div><div>5</div></div>
+                    </div>
+                    <div class="fld-singleHistoryResult fld-loss">L</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="fld-btn fld-hubShowMore" type="button" data-single-more aria-controls="fld-single-history-arsenal" aria-expanded="false">Show More</button>
+          </section>
+
+          <section class="fld-contentSection fld-singlePredictionSection fld-singleTrends" id="fld-single-trends">
+            <div class="fld-predictionSectionHeader">Match analysis: Manchester City – arsenal</div>
+            <div class="fld-singleTrendGroups">
+              <div class="fld-todayPredictionGroup fld-singleTrendGroup fld-open">
+                <button class="fld-singleTrendToggle" type="button" aria-expanded="true" aria-controls="fld-single-trend-0">
+                  <div>
+                    Match Result predictions
+                    <div class="fld-singleTrendCount">3</div>
+                  </div>
+                  <div class="fld-singleTrendRange">1.84 – 3.90</div>
+                </button>
+                <div class="fld-singleTrendContent" id="fld-single-trend-0">
+                  <a class="fld-singleTrendCard" href="#">
+                    <div>Manchester City have won the 1st half:</div>
+                    <div class="fld-singleTrendFacts">
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">8</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">10</div> games against Arsenal.</div>
+                      </div>
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">6</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">8</div> games against Arsenal.</div>
+                      </div>
+                    </div>
+                    <div class="fld-singleTrendPick">
+                      <div>1st Half Manchester City to Win</div>
+                      <div>2.10</div>
+                    </div>
+                  </a>
+                  <a class="fld-singleTrendCard" href="#">
+                    <div>Arsenal have drawn:</div>
+                    <div class="fld-singleTrendFacts">
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">4</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">6</div> away games against English clubs.</div>
+                      </div>
+                    </div>
+                    <div class="fld-singleTrendPick">
+                      <div>Draw</div>
+                      <div>3.90</div>
+                    </div>
+                  </a>
+                  <a class="fld-singleTrendCard" href="#">
+                    <div>Arsenal have lost:</div>
+                    <div class="fld-singleTrendFacts">
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">5</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">7</div> away games against English clubs.</div>
+                      </div>
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">3</div> games against Manchester City.</div>
+                      </div>
+                    </div>
+                    <div class="fld-singleTrendPick">
+                      <div>Manchester City to Win</div>
+                      <div>1.84</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup fld-singleTrendGroup">
+                <button class="fld-singleTrendToggle" type="button" aria-expanded="false" aria-controls="fld-single-trend-1">
+                  <div>
+                    Double Chance predictions
+                    <div class="fld-singleTrendCount">2</div>
+                  </div>
+                  <div class="fld-singleTrendRange">1.22 – 1.35</div>
+                </button>
+                <div class="fld-singleTrendContent" id="fld-single-trend-1">
+                  <a class="fld-singleTrendCard" href="#">
+                    <div>Manchester City have won the 1st half:</div>
+                    <div class="fld-singleTrendFacts">
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">8</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">10</div> games against Arsenal.</div>
+                      </div>
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">6</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">8</div> games against Arsenal.</div>
+                      </div>
+                    </div>
+                    <div class="fld-singleTrendPick">
+                      <div>1st Half Manchester City to Win</div>
+                      <div>2.10</div>
+                    </div>
+                  </a>
+                  <a class="fld-singleTrendCard" href="#">
+                    <div>Arsenal have drawn:</div>
+                    <div class="fld-singleTrendFacts">
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">4</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">6</div> away games against English clubs.</div>
+                      </div>
+                    </div>
+                    <div class="fld-singleTrendPick">
+                      <div>Draw</div>
+                      <div>3.90</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup fld-singleTrendGroup">
+                <button class="fld-singleTrendToggle" type="button" aria-expanded="false" aria-controls="fld-single-trend-2">
+                  <div>
+                    Goals predictions
+                    <div class="fld-singleTrendCount">3</div>
+                  </div>
+                  <div class="fld-singleTrendRange">1.70 – 2.25</div>
+                </button>
+                <div class="fld-singleTrendContent" id="fld-single-trend-2">
+                  <a class="fld-singleTrendCard" href="#">
+                    <div>Manchester City have won the 1st half:</div>
+                    <div class="fld-singleTrendFacts">
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">8</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">10</div> games against Arsenal.</div>
+                      </div>
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">6</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">8</div> games against Arsenal.</div>
+                      </div>
+                    </div>
+                    <div class="fld-singleTrendPick">
+                      <div>1st Half Manchester City to Win</div>
+                      <div>2.10</div>
+                    </div>
+                  </a>
+                  <a class="fld-singleTrendCard" href="#">
+                    <div>Arsenal have drawn:</div>
+                    <div class="fld-singleTrendFacts">
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">4</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">6</div> away games against English clubs.</div>
+                      </div>
+                    </div>
+                    <div class="fld-singleTrendPick">
+                      <div>Draw</div>
+                      <div>3.90</div>
+                    </div>
+                  </a>
+                  <a class="fld-singleTrendCard" href="#">
+                    <div>Arsenal have lost:</div>
+                    <div class="fld-singleTrendFacts">
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">5</div> of last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">7</div> away games against English clubs.</div>
+                      </div>
+                      <div class="fld-singleTrendFactRow">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchManCity.webp" alt="">
+                        <img class="fld-singleTrendFactTeam" src="img/leagueMatchArsenal.webp" alt="">
+                        <div class="fld-singleTrendFactText">in last <div class="fld-singleInline fld-singleGreen fld-singleTrendFactValue">3</div> games against Manchester City.</div>
+                      </div>
+                    </div>
+                    <div class="fld-singleTrendPick">
+                      <div>Manchester City to Win</div>
+                      <div>1.84</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <button class="fld-btn fld-hubShowMore" type="button" data-single-trends-more>Show More</button>
+          </section>
+
+          <section class="fld-contentSection fld-singlePredictionSection fld-singleExpert">
+            <div class="fld-predictionSectionHeader">Both Teams to Score - Yes</div>
+            <div class="fld-mainPredictionBetRow">
+              <div class="fld-mainPredictionBrand">
+                <img src="img/singleBookmaker.svg" alt="Bookmaker">
+              </div>
+              <div class="fld-mainPredictionOdds">
+                <div class="fld-singleMuted fld-singleUppercase">ODDS</div>
+                <div class="fld-singleGreen fld-singleStatValue">1.75</div>
+              </div>
+              <a class="fld-btn fld-mainPredictionBet" href="#">Place a bet</a>
+              <div class="fld-mainPredictionPublished">
+                <div>Published:</div>
+                <div>13/10/2026, 19:20</div>
+              </div>
+            </div>
+            <div class="fld-mainPredictionExpert">
+              <div class="fld-mainPredictionExpertInfo">
+                <img src="img/singleExpert.webp" alt="Morgan Hayes">
+                <div>
+                  <a class="fld-singleSemibold" href="#">Morgan Hayes</a>
+                  <a class="fld-singleMuted" href="#">Football Expert</a>
+                  <div class="fld-articleSocials" aria-label="Elliot Brooks social media">
+                  <a class="fld-articleSocial" href="#" aria-label="Elliot Brooks on Facebook"><img src="img/articleAuthorFacebook.svg" alt=""></a>
+                  <a class="fld-articleSocial" href="#" aria-label="Elliot Brooks on Instagram"><img src="img/articleAuthorInstagram.svg" alt=""></a>
+                  <a class="fld-articleSocial" href="#" aria-label="Elliot Brooks on LinkedIn"><img src="img/articleAuthorLinkedin.svg" alt=""></a>
+                </div>
+                </div>
+              </div>
+              <div class="fld-mainPredictionMetrics">
+                <div class="fld-win">
+                  <div>+ 282</div>
+                  <div>Wins</div>
+                </div>
+                <div class="fld-draw">
+                  <div>= 0</div>
+                  <div>Refunds</div>
+                </div>
+                <div class="fld-loss">
+                  <div>- 219</div>
+                  <div>Losses</div>
+                </div>
+                <div class="">
+                  <div>501</div>
+                  <div>Predictions</div>
+                </div>
+              </div>
+            </div>
+            <div class="fld-singleVoteBlock">
+              <div class="fld-singleVoteTitle" id="fld-single-vote-title">Will this prediction come true?</div>
+              <div class="fld-singleVote" role="group" aria-labelledby="fld-single-vote-title">
+                <button type="button" class="fld-singleVoteYes" aria-pressed="false">Yes</button>
+                <button type="button" class="fld-singleVoteNo" aria-pressed="false">No</button>
+              </div>
+              <div class="fld-singleVoteThanks" role="status" aria-live="polite" hidden>Thank you! Your vote has been counted</div>
+            </div>
+          </section>
+          </div>
+
+          <section class="fld-contentSection fld-singlePredictionSection fld-singleMatchTabPanel fld-singleSquadPanel" id="fld-single-match-panel-squad" role="tabpanel" aria-labelledby="fld-single-match-tab-squad" tabindex="0" hidden>
+            <section class="fld-singleSquadGroup" aria-labelledby="fld-single-squad-goalkeepers">
+              <div class="fld-singleSquadGroupHeading">
+                <div id="fld-single-squad-goalkeepers">Goalkeepers</div>
+                <div class="fld-singleSquadCount">3</div>
+              </div>
+              <div class="fld-singleSquadTableWrap" role="region" aria-label="Goalkeepers squad statistics" tabindex="0">
+                <div class="fld-singleSquadTable" role="table" aria-label="Goalkeepers">
+                  <div class="fld-singleSquadHeader" role="row">
+                    <div class="fld-singleSquadLeadGroup" role="presentation">
+                      <div class="fld-singleSquadNumber" role="columnheader">#</div>
+                      <div class="fld-singleSquadPlayerLabel" role="columnheader">Player</div>
+                    </div>
+                    <div class="fld-singleSquadStatsGroup" role="presentation">
+                      <div role="columnheader">Age</div><div role="columnheader">Apps</div><div role="columnheader">Min</div><div role="columnheader">G</div><div role="columnheader">A</div><div role="columnheader" aria-label="Yellow cards"><div class="fld-singleSquadCardIcon fld-yellow"></div></div><div role="columnheader" aria-label="Red cards"><div class="fld-singleSquadCardIcon fld-red"></div></div>
+                    </div>
+                  </div>
+                  <div class="fld-singleSquadRows">
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          1
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadRaya.webp" alt=""></div>
+                          <div>
+                            David Raya
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">30</div><div role="cell">34</div><div role="cell">3060</div><div class="fld-is-zero" role="cell">0</div><div class="fld-is-zero" role="cell">0</div><div class="fld-is-zero" role="cell">0</div><div class="fld-is-zero" role="cell">0</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="fld-singleSquadGroup" aria-labelledby="fld-single-squad-defenders">
+              <div class="fld-singleSquadGroupHeading">
+                <div id="fld-single-squad-defenders">Defenders</div>
+                <div class="fld-singleSquadCount">8</div>
+              </div>
+              <div class="fld-singleSquadTableWrap" role="region" aria-label="Defenders squad statistics" tabindex="0">
+                <div class="fld-singleSquadTable" role="table" aria-label="Defenders">
+                  <div class="fld-singleSquadHeader" role="row">
+                    <div class="fld-singleSquadLeadGroup" role="presentation"><div class="fld-singleSquadNumber" role="columnheader">#</div><div class="fld-singleSquadPlayerLabel" role="columnheader">Player</div></div>
+                    <div class="fld-singleSquadStatsGroup" role="presentation"><div role="columnheader">Age</div><div role="columnheader">Apps</div><div role="columnheader">Min</div><div role="columnheader">G</div><div role="columnheader">A</div><div role="columnheader" aria-label="Yellow cards"><div class="fld-singleSquadCardIcon fld-yellow"></div></div><div role="columnheader" aria-label="Red cards"><div class="fld-singleSquadCardIcon fld-red"></div></div></div>
+                  </div>
+                  <div class="fld-singleSquadRows">
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          2
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar fld-is-cropped"><img src="img/singleSquadSaliba.webp" alt=""></div>
+                          <div>
+                            William Saliba
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          21
+                        </div>
+                        <div role="cell">
+                          27
+                        </div>
+                        <div role="cell">
+                          2094
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          3
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Cristhian Mosquera
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          25
+                        </div>
+                        <div role="cell">
+                          31
+                        </div>
+                        <div role="cell">
+                          3042
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          4
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Ben White
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          30
+                        </div>
+                        <div role="cell">
+                          15
+                        </div>
+                        <div role="cell">
+                          3333
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          5
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar fld-is-cropped"><img src="img/singleSquadSaliba.webp" alt=""></div>
+                          <div>
+                            Piero Hincapié
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          21
+                        </div>
+                        <div role="cell">
+                          27
+                        </div>
+                        <div role="cell">
+                          2094
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          6
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Gabriel Magalhães
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          25
+                        </div>
+                        <div role="cell">
+                          31
+                        </div>
+                        <div role="cell">
+                          3042
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          12
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Jurrien Timber
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          30
+                        </div>
+                        <div role="cell">
+                          15
+                        </div>
+                        <div role="cell">
+                          3333
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          33
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Riccardo Calafiori
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          25
+                        </div>
+                        <div role="cell">
+                          31
+                        </div>
+                        <div role="cell">
+                          3042
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          42
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Myles Lewis-Skelly
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          30
+                        </div>
+                        <div role="cell">
+                          15
+                        </div>
+                        <div role="cell">
+                          3333
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="fld-singleSquadGroup" aria-labelledby="fld-single-squad-midfielders">
+              <div class="fld-singleSquadGroupHeading"><div id="fld-single-squad-midfielders">Midfielders</div><div class="fld-singleSquadCount">7</div></div>
+              <div class="fld-singleSquadTableWrap" role="region" aria-label="Midfielders squad statistics" tabindex="0">
+                <div class="fld-singleSquadTable" role="table" aria-label="Midfielders">
+                  <div class="fld-singleSquadHeader" role="row"><div class="fld-singleSquadLeadGroup" role="presentation"><div class="fld-singleSquadNumber" role="columnheader">#</div><div class="fld-singleSquadPlayerLabel" role="columnheader">Player</div></div><div class="fld-singleSquadStatsGroup" role="presentation"><div role="columnheader">Age</div><div role="columnheader">Apps</div><div role="columnheader">Min</div><div role="columnheader">G</div><div role="columnheader">A</div><div role="columnheader" aria-label="Yellow cards"><div class="fld-singleSquadCardIcon fld-yellow"></div></div><div role="columnheader" aria-label="Red cards"><div class="fld-singleSquadCardIcon fld-red"></div></div></div></div>
+                  <div class="fld-singleSquadRows">
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          8
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar fld-is-cropped"><img src="img/singleSquadSaliba.webp" alt=""></div>
+                          <div>
+                            Martin Ødegaard
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          21
+                        </div>
+                        <div role="cell">
+                          27
+                        </div>
+                        <div role="cell">
+                          2094
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          10
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Eberechi Eze
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          25
+                        </div>
+                        <div role="cell">
+                          31
+                        </div>
+                        <div role="cell">
+                          3042
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          16
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Christian Nørgaard
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          30
+                        </div>
+                        <div role="cell">
+                          15
+                        </div>
+                        <div role="cell">
+                          3333
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          23
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar fld-is-cropped"><img src="img/singleSquadSaliba.webp" alt=""></div>
+                          <div>
+                            Mikel Merino
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          21
+                        </div>
+                        <div role="cell">
+                          27
+                        </div>
+                        <div role="cell">
+                          2094
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          36
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Martín Zubimendi
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          25
+                        </div>
+                        <div role="cell">
+                          31
+                        </div>
+                        <div role="cell">
+                          3042
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          41
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Declan Rice
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          30
+                        </div>
+                        <div role="cell">
+                          15
+                        </div>
+                        <div role="cell">
+                          3333
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          56
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Max Dowman
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          25
+                        </div>
+                        <div role="cell">
+                          31
+                        </div>
+                        <div role="cell">
+                          3042
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="fld-singleSquadGroup" aria-labelledby="fld-single-squad-forwards">
+              <div class="fld-singleSquadGroupHeading"><div id="fld-single-squad-forwards">Forwards</div><div class="fld-singleSquadCount">7</div></div>
+              <div class="fld-singleSquadTableWrap" role="region" aria-label="Forwards squad statistics" tabindex="0">
+                <div class="fld-singleSquadTable" role="table" aria-label="Forwards">
+                  <div class="fld-singleSquadHeader" role="row"><div class="fld-singleSquadLeadGroup" role="presentation"><div class="fld-singleSquadNumber" role="columnheader">#</div><div class="fld-singleSquadPlayerLabel" role="columnheader">Player</div></div><div class="fld-singleSquadStatsGroup" role="presentation"><div role="columnheader">Age</div><div role="columnheader">Apps</div><div role="columnheader">Min</div><div role="columnheader">G</div><div role="columnheader">A</div><div role="columnheader" aria-label="Yellow cards"><div class="fld-singleSquadCardIcon fld-yellow"></div></div><div role="columnheader" aria-label="Red cards"><div class="fld-singleSquadCardIcon fld-red"></div></div></div></div>
+                  <div class="fld-singleSquadRows">
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          7
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar fld-is-cropped"><img src="img/singleSquadSaliba.webp" alt=""></div>
+                          <div>
+                            Bukayo Saka
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          21
+                        </div>
+                        <div role="cell">
+                          27
+                        </div>
+                        <div role="cell">
+                          2094
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          9
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Gabriel Jesus
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          25
+                        </div>
+                        <div role="cell">
+                          31
+                        </div>
+                        <div role="cell">
+                          3042
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          11
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Gabriel Martinelli
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          30
+                        </div>
+                        <div role="cell">
+                          15
+                        </div>
+                        <div role="cell">
+                          3333
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          14
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar fld-is-cropped"><img src="img/singleSquadSaliba.webp" alt=""></div>
+                          <div>
+                            Viktor Gyökeres
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          21
+                        </div>
+                        <div role="cell">
+                          27
+                        </div>
+                        <div role="cell">
+                          2094
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          19
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Leandro Trossard
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          25
+                        </div>
+                        <div role="cell">
+                          31
+                        </div>
+                        <div role="cell">
+                          3042
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          20
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Noni Madueke
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          30
+                        </div>
+                        <div role="cell">
+                          15
+                        </div>
+                        <div role="cell">
+                          3333
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div role="cell">
+                          1
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fld-singleSquadRow" role="row">
+                      <div class="fld-singleSquadLeadGroup" role="presentation">
+                        <div class="fld-singleSquadNumber" role="cell">
+                          29
+                        </div>
+                        <div class="fld-singleSquadPlayer" role="cell">
+                          <div class="fld-singleSquadAvatar"><img src="img/singleSquadPlayer.webp" alt=""></div>
+                          <div>
+                            Kai Havertz
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-singleSquadStatsGroup" role="presentation">
+                        <div role="cell">
+                          25
+                        </div>
+                        <div role="cell">
+                          31
+                        </div>
+                        <div role="cell">
+                          3042
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                        <div class="fld-is-zero" role="cell">
+                          0
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section class="fld-contentSection fld-faqSection">
+            <div class="fld-predictionSectionHeader">
+              <div>
+                FAQ
+              </div>
+            </div>
+            <div class="fld-faqGroups">
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0">
+                  <div>
+                    Schedule and Live results for 22 sports
+                  </div>
+                </div>
+                <div class="fld-todayPredictionContent">
+                  <p>Track upcoming fixtures and live scores with context from the Fieldline desk.</p>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0">
+                  <div>
+                    Predictions for 14 sports
+                  </div>
+                </div>
+                <div class="fld-todayPredictionContent">
+                  <p>Explore match previews, form notes and picks updated throughout the week. Compare team form, review the available stats and make your own call before kickoff.</p>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0">
+                  <div>
+                    Licensed Bookmaker Reviews and Ratings
+                  </div>
+                </div>
+                <div class="fld-todayPredictionContent">
+                  <p>Read verified bookmaker reviews and compare available ratings.</p>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0">
+                  <div>
+                    League Stats and Standings
+                  </div>
+                </div>
+                <div class="fld-todayPredictionContent">
+                  <p>Explore league tables, team statistics and form guides.</p>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0">
+                  <div>
+                    Accumulators with the best odds
+                  </div>
+                </div>
+                <div class="fld-todayPredictionContent">
+                  <p>Find accumulator selections with current odds and analysis.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="fld-rightRail">
+          <section class="fld-panel" data-mobile-sidebar-panel="matches">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">
+                MY MATCHES <b class="fld-countBadge">3</b>
+              </div>
+              <div class="fld-panelHeaderActions">
+                <a class="fld-clearMatches" href="#">Clear all</a><button class="fld-collapseButton fld-sidebarToggle fld-open fld-active"
+                  type="button" aria-label="Collapse" aria-expanded="true"></button>
+              </div>
+            </div>
+            <div class="fld-panelContent fld-matchesList fld-sidebarSubmenu fld-open">
+              <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime fld-liveText">71’ Live</small> <i class="fld-matchRemove" role="button" tabindex="0"
+                    aria-label="Remove Man City – Arsenal"></i>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam1.webp" alt="Manchester City"><span>Man City</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam2.webp" alt="Arsenal"><span>Arsenal</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>1</b><i>–</i><b>0</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Today, 22:00</small> <i class="fld-matchRemove" role="button" tabindex="0"
+                    aria-label="Remove Barcelona – Girona"></i>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam3.webp" alt="Barcelona"><span>Barcelona</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam4.webp" alt="Girona"><span>Girona</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    –
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 16:00</small> <i class="fld-matchRemove" role="button" tabindex="0"
+                    aria-label="Remove Sinner – Alcaraz"></i>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam5.webp" alt="Jannik Sinner"><span>Sinner</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam6.webp" alt="Carlos Alcaraz"><span>Alcaraz</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    –
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+          <section class="fld-panel fld-matchesEmptyPanel" aria-label="My matches, empty state">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">MY MATCHES</div>
+              <button class="fld-collapseButton fld-sidebarToggle fld-open fld-active" type="button" aria-label="Collapse" aria-expanded="true"></button>
+            </div>
+            <div class="fld-panelContent fld-sidebarSubmenu fld-open fld-matchesEmptyContent">
+              <div class="fld-matchesEmptyMessage">
+                <div class="fld-matchesEmptyIcon" aria-hidden="true"></div>
+                <div class="fld-matchesEmptyTitle">No matches yet</div>
+                <div class="fld-matchesEmptyHint">Tap <div class="fld-matchesEmptyHintIcon" aria-hidden="true"></div> on any match to follow it. Live scores and kick-off times will appear here</div>
+              </div>
+              <a class="fld-btn fld-matchesEmptyBrowse" href="match-preview.html">Browse today’s matches</a>
+            </div>
+          </section>
+
+          <section class="fld-panel" data-mobile-sidebar-panel="predictions">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">
+                MATCH NOTES
+              </div>
+              <div class="fld-panelHeaderActions">
+                <a class="fld-seeAll" href="#">See All</a>
+              </div>
+            </div>
+            <div class="fld-panelContent fld-predictionList">
+              <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Today, 19:00</small> <span class="fld-predictionSport">Football</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/myMatchTeam1.webp" alt="Manchester City crest">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Manchester City</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Paris Saint-Germain</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>1</b><i>–</i><b>0</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 22:30</small> <span class="fld-predictionSport">Football</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/topPrediction4.webp" alt="Bundesliga logo">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Bayern</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Dortmund</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>1</b><i>–</i><b>1</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 22:30</small> <span class="fld-predictionSport">Tennis</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/topPrediction3.webp" alt="Portugal flag">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Sinner</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Alcaraz</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>0</b><i>–</i><b>0</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 22:30</small> <span class="fld-predictionSport">Basketball</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/topPrediction5.webp" alt="NBA logo">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Los Angeles Lakers</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Celtics</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>2</b><i>–</i><b>1</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 22:30</small> <span class="fld-predictionSport">Football</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/todayTeam4.webp" alt="Champions League logo">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Bayern Munich</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Inter Milan</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>0</b><i>–</i><b>3</b>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+          <section class="fld-panel" data-mobile-sidebar-panel="streams">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">
+                LIVE STREAMS
+              </div>
+            </div>
+            <div class="fld-todayPredictionGroups fld-todayPredictionGroupsSports fld-streamSportGroups">
+              <div class="fld-todayPredictionGroup fld-open">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="fld-stream-football">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsFootballInactive.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsFootball.svg" alt=""></span><span class="fld-predictionSportName">Football</span><b>2 matches</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-football">
+                  <a class="fld-matchItem" href="#">
+                    <div class="fld-matchItemHeader">
+                      <small class="fld-matchTime">Tomorrow, 22:30</small>
+                    </div>
+                    <div class="fld-matchItemBody">
+                      <div class="fld-matchTeams">
+                        <img src="img/topPrediction2.webp" alt="">
+                        <div class="fld-matchTeamNames">
+                          <div class="fld-matchTeam">
+                            <span>Juventus</span>
+                          </div>
+                          <div class="fld-matchTeam">
+                            <span>Dortmund</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-liveBadge">
+                        <span>Live</span>
+                      </div>
+                    </div>
+                  </a>
+                  <a class="fld-matchItem" href="#">
+                    <div class="fld-matchItemHeader">
+                      <small class="fld-matchTime">Tomorrow, 22:30</small>
+                    </div>
+                    <div class="fld-matchItemBody">
+                      <div class="fld-matchTeams">
+                        <img src="img/todayTeam4.webp" alt="Champions League logo">
+                        <div class="fld-matchTeamNames">
+                          <div class="fld-matchTeam">
+                            <span>Bayern Munich</span>
+                          </div>
+                          <div class="fld-matchTeam">
+                            <span>Inter Milan</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-liveBadge">
+                        <span>Live</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="fld-stream-basketball">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsBasketball.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsBasketballActive.svg" alt=""></span><span class="fld-predictionSportName">Basketball</span><b>1 match</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-basketball">
+                  <a class="fld-matchItem" href="#">
+                    <div class="fld-matchItemHeader">
+                      <small class="fld-matchTime">Tomorrow, 22:30</small>
+                    </div>
+                    <div class="fld-matchItemBody">
+                      <div class="fld-matchTeams">
+                        <img src="img/topPrediction5.webp" alt="NBA logo">
+                        <div class="fld-matchTeamNames">
+                          <div class="fld-matchTeam">
+                            <span>Golden State Warriors</span>
+                          </div>
+                          <div class="fld-matchTeam">
+                            <span>Boston Celtics</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-liveBadge">
+                        <span>Live</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="fld-stream-hockey">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsHockey.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsHockeyActive.svg" alt=""></span><span class="fld-predictionSportName">Ice Hockey</span><b>0 matches</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-hockey">
+                  <p class="fld-streamEmpty">No live streams</p>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="fld-stream-tennis">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsTennis.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsTennisActive.svg" alt=""></span><span class="fld-predictionSportName">Tennis</span><b>0 matches</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-tennis">
+                  <p class="fld-streamEmpty">No live streams</p>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="fld-stream-volleyball">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsVolleyballInactive.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsVolleyballActive.svg" alt=""></span><span class="fld-predictionSportName">Volleyball</span><b>0 matches</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-volleyball">
+                  <p class="fld-streamEmpty">No live streams</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="fld-homeFooter">
+      <div class="fld-container fld-homeFooterContainer">
+        <div class="fld-footerBrand">
+          <a class="fld-homeLogo" href="index.html"><img src="img/footerLogo.svg" alt=""></a>
+          <p>Match previews, form guides, and stories for every fixture.</p>
+          <p>Follow the details behind every result with clear, compact analysis.</p>
+          <div class="fld-socials">
+            <a href="#" aria-label="Instagram"><img src="img/socialInstagram.svg" alt=""></a><a href="#"
+              aria-label="YouTube"><img src="img/socialYoutube.svg" alt=""></a><a href="#" aria-label="LinkedIn"><img
+                src="img/socialLinkedin.svg" alt=""></a><a href="#" aria-label="Telegram"><img
+                src="img/socialTelegram.svg" alt=""></a>
+          </div>
+        </div>
+        <div class="fld-appLinks">
+          <a class="fld-footerAppLink fld-footerAppAndroid" href="#">
+            <div class="fld-footerAppCopy">
+              <div class="fld-footerAppLabel">
+                Get the app
+              </div><strong class="fld-footerAppPlatform">for Android</strong>
+            </div><img class="fld-footerAppQr" src="img/appAndroidQr.svg" alt="">
+          </a> <a class="fld-footerAppLink fld-footerAppIos" href="#">
+            <div class="fld-footerAppCopy">
+              <div class="fld-footerAppLabel">
+                Get the app
+              </div><strong class="fld-footerAppPlatform">for iOS</strong>
+            </div><img class="fld-footerAppQr" src="img/appIosQr.svg" alt="">
+          </a>
+        </div>
+        <div class="fld-footerSections">
+          <nav class="fld-footerAccordion">
+            <a class="fld-footerAccordionHeading" href="match-preview.html">Predictions</a>
+            <button class="fld-footerAccordionToggle" type="button" aria-label="Toggle Predictions links"
+              aria-expanded="false" aria-controls="fld-footerPredictionLinks">
+            </button>
+            <div class="fld-footerAccordionContent" id="fld-footerPredictionLinks">
+              <a href="#">Football predictions</a>
+              <a href="#">Basketball predictions</a>
+              <a href="#">Tennis predictions</a>
+              <a href="#">Ice Hockey predictions</a>
+              <a href="#">Volleyball predictions</a>
+              <a href="#">MMA predictions</a>
+              <a href="#">Rugby predictions</a>
+              <a href="#">Cricket predictions</a>
+              <a href="#">Races predictions</a>
+              <a href="#">Esports predictions</a>
+              <a href="#">Snooker predictions</a>
+              <a href="#">Handball predictions</a>
+              <a href="#">Boxing predictions</a>
+              <a href="#">Table Tennis predictions</a>
+              <a href="#">Darts predictions</a>
+            </div>
+          </nav>
+          <nav class="fld-footerAccordion">
+            <a class="fld-footerAccordionHeading" href="league-table.html">Featured Leagues</a>
+            <button class="fld-footerAccordionToggle" type="button" aria-label="Toggle Featured Leagues links"
+              aria-expanded="false" aria-controls="fld-footerLeagueLinks">
+            </button>
+            <div class="fld-footerAccordionContent" id="fld-footerLeagueLinks">
+              <a href="#">Premier League</a>
+              <a href="#">Bundesliga</a>
+              <a href="#">LaLiga</a>
+              <a href="#">Serie A</a>
+              <a href="#">Ligue 1</a>
+            </div>
+          </nav>
+          <nav class="fld-footerAccordion">
+            <a class="fld-footerAccordionHeading" href="#">Company</a>
+            <div class="fld-footerAccordionContent">
+              <a href="#">About Us</a>
+              <a href="#">Contact Us</a>
+              <a href="#">Terms of Use</a>
+              <a href="#">Privacy Policy</a>
+              <a href="#">Cookie Policy</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <div class="fld-mobileNavigation">
+        <nav class="fld-mobileBottomNav" id="fld-mobileBottomNav" aria-label="Mobile navigation">
+          <a class="fld-active fld-mobileHomeLink" href="#">
+            <p>Home</p>
+          </a> <a href="#" class="fld-mobilePredictionsLink">
+            <p>Predictions</p>
+          </a> <a href="#" class="fld-mobileTipsLink">
+            <p>Form Guides</p>
+          </a> <a href="index.html#fld-newsroom" class="fld-mobileNewsLink">
+            <p>News</p>
+          </a> <button id="fld-mobileMoreButton" class="fld-hasPredictionNotice" type="button" aria-expanded="false" aria-controls="fld-mobileMoreMenu">
+            <p>More</p>
+          </button>
+        </nav>
+        <div class="fld-mobileMoreNotice" aria-hidden="true">YOUR PREDICTION HERE!</div>
+        <div class="fld-mobileMoreMenu" id="fld-mobileMoreMenu" aria-hidden="true">
+          <div class="fld-mobileMoreHandle"></div>
+          <div class="fld-mobileMoreHeader">
+            <div class="fld-mobileMoreTitle">More</div>
+            <button class="fld-mobileMoreClose" id="fld-mobileMoreClose" type="button" aria-label="Close menu">
+            </button>
+          </div>
+          <div class="fld-mobileMoreContent">
+            <div class="fld-mobileMorePrimaryGroup">
+              <a class="fld-mobileMoreCard fld-mobileMatchesCard" href="#">
+                <span class="fld-mobileMoreLabel">
+                  <span>My matches</span>
+                </span>
+                <span class="fld-mobileMoreActions">
+                  <b>3</b>
+                </span>
+              </a>
+              <a class="fld-mobileMoreCard fld-mobileTournamentLink" href="league-table.html">
+                <span class="fld-mobileMoreLabel">
+                  <span>League tables</span>
+                </span>
+              </a>
+            </div>
+            <div class="fld-mobileMoreSecondaryGroup">
+              <button class="fld-mobileMoreItem" id="fld-mobileLanguageButton" type="button" aria-expanded="false"
+                aria-controls="fld-mobileLanguageMenu">
+                <span class="fld-mobileMoreLabel">
+                  <span>Language</span>
+                </span>
+              </button>
+              <div class="fld-mobileSubMenu" id="fld-mobileLanguageMenu" aria-hidden="true">
+                <button class="fld-mobileMoreItem" data-language="en" type="button">ENGLISH</button>
+                <button class="fld-mobileMoreItem" data-language="fr" type="button">FRENCH</button>
+                <button class="fld-mobileMoreItem" data-language="ar" type="button">ARABIC</button>
+              </div>
+              <a class="fld-mobileMoreItem fld-mobileMoreContactLink" href="#">
+                <span class="fld-mobileMoreLabel">
+                  <span>Contact Us</span>
+                </span>
+              </a>
+              <a class="fld-mobileMoreItem fld-mobileMoreAboutLink" href="#">
+                <span class="fld-mobileMoreLabel">
+                  <span>About Us</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="fld-mobileMenuOverlay" id="fld-mobileMenuOverlay"></div>
+      </div>
+    </footer>
+  </div>
+  <script src="js/swiper-bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

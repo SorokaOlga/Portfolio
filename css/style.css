@@ -7,8 +7,10 @@ html {
 }
 
 body {
-    background: #fff;
+    background: #091629;
+    color: #fff;
     font-family: 'Montserrat', sans-serif;
+    padding-top: 105px;
 }
 
 ol,
@@ -18,7 +20,8 @@ ul {
 
 a {
     text-decoration: none;
-    color: inherit
+    color: inherit;
+    transition: color 0.3s ease, opacity 0.3s ease;
 }
 
 h1,
@@ -40,15 +43,39 @@ textarea {
     display: none !important;
 }
 
+.dustCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
 
-/*-----------------------------------------BOOTSTRAP GRID-----------------------------------------*/
+header {
+    position: relative;
+    z-index: 100;
+}
+
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
 
 .container {
+    max-width: calc(100% - 30px);
     padding-right: 15px;
     padding-left: 15px;
     margin: 0 auto;
     /*margin-right: 59px;
     margin-left: 59px;*/
+}
+
+.сopyright {
+    text-align: center;
+    font-size: 14px;
+    color: #fff;
 }
 
 
@@ -82,7 +109,7 @@ textarea {
 .login span {
     cursor: pointer;
     display: inline-block;
-    font-size: 50px;
+    font-size: 40px;
     user-select: none;
     line-height: .8;
 }
@@ -181,17 +208,30 @@ textarea {
 }
 
 .header {
-    background: #24C6DC; /* fallback for old browsers */
-    background: -webkit-linear-gradient(to right, #340f5d, #a893e9); /* Chrome 10-25, Safari 5.1-6 */
-    background: linear-gradient(to right, #340f5d, #a893e9); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-
     color: #fff;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
     flex-direction: row;
-    height: 100px;
+    height: 80px;
     margin: 0;
+    padding: 0 15px;
+    box-sizing: border-box;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    transition: all 0.3s ease-in-out;
+    background: transparent;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+@media (min-width: 1200px) {
+    .header {
+        padding: 0 calc((100% - 1170px) / 2 + 15px);
+    }
 }
 
 
@@ -216,7 +256,11 @@ textarea {
 
 .contacts-block i:hover {
     transform: scale(1.2);
-    transition: width 300ms;
+}
+
+.contacts-block i,
+.contacts-block img {
+    transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
 }
 
 .login span {
@@ -224,7 +268,6 @@ textarea {
 }
 
 .starting-img {
-    background: url("../img/ava.jpg");
     width: 500px;
     height: 500px;
     border-radius: 50%;
@@ -235,6 +278,7 @@ textarea {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 25px;
 }
 
 .starting_text-description {
@@ -252,15 +296,15 @@ textarea {
 
 .about_me {
     margin-top: 37px;
-    box-shadow: 0px 16px 16px -19px #430793;
     padding-bottom: 40px;
+    overflow: clip;
 
 }
 
 #top {
     width: 40px;
     height: 40px;
-    background: url("../img/icon_top.png");
+    background: url("../img/icon_top.webp");
     position: fixed;
     bottom: 40px;
     right: 10px;
@@ -273,8 +317,8 @@ textarea {
 .handset {
     background: #36ACEC;
     border-radius: 50%;
-    width: 75px;
-    height: 75px;
+    width: 65px;
+    height: 65px;
 }
 
 .handset {
@@ -343,84 +387,70 @@ textarea {
 
 }
 
-body .btn,
-body .btn2 {
-    width: 300px;
-    height: 100px;
-    font-size: 30px;
-    text-align: center;
-    line-height: 100px;
-    color: rgba(255, 255, 255, 0.9);
-    border-radius: 35px;
-    background: linear-gradient(-45deg, #ffa63d, #ff3d77, #338aff, #3cf0c5);
-    background-size: 600%;
-    animation: anime 16s linear infinite;
-}
-
-body .btn2 {
-    position: absolute;
-    margin-top: -70px;
-    z-index: -1;
-    filter: blur(30px);
-    opacity: 0.8;
-}
-
-@-moz-keyframes anime {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-@-webkit-keyframes anime {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-@-o-keyframes anime {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-@keyframes anime {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
 .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-width: 220px;
+    min-height: 68px;
+    padding: 18px 34px;
+    box-sizing: border-box;
+    overflow: hidden;
     cursor: pointer;
     margin-top: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9px;
+    background:
+        linear-gradient(135deg, #0661ED, #0b7cff 54%, #021E49);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    letter-spacing: 0;
+    box-shadow:
+        0 18px 42px rgba(6, 97, 237, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(110deg, transparent 0 28%, rgba(255, 255, 255, 0.42) 45%, transparent 62% 100%);
+    transform: translateX(-115%);
+    transition: transform 0.65s ease;
+}
+
+.btn::after {
+    content: none;
+}
+
+.btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.btn:hover {
+    background:
+        linear-gradient(135deg, #0042A7, #0661ED 54%, #021E49);
+    transform: translateY(-3px);
+    box-shadow:
+        0 24px 52px rgba(6, 97, 237, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn:hover::before {
+    transform: translateX(115%);
 }
 
 .my_works_block_item {
     width: 315px;
     margin: 10px 10px 45px 10px;
+    color: #fff;
 }
 
 
@@ -430,18 +460,26 @@ body .btn2 {
      -moz-transition: margin 1s ease;
        -o-transition: margin 1s ease;
       -ms-transition: margin 1s ease;
-          transition: margin 1s ease;
+          transition: margin 1s ease, box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
 }
  
 .my_works_block_item:hover {
   margin-top: -20px;
+  background: #021E49;
 }
 
 .my_works_block_item img {
     width: 100%;
     height: 200px;
-    object-fit: fill;
-    border: 1px solid lightgrey;
+    object-fit: cover;
+    object-position: top;
+    box-sizing: border-box;
+}
+
+.my_works_block_item img.relocate-cover {
+    object-fit: contain;
+    object-position: center;
+    background-color: #fff;
 }
 
 .my_works_block {
@@ -462,20 +500,27 @@ body .btn2 {
     height: 60px;
     display: flex;
     text-align: center;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    padding-top: 20px;
     font-size: 17px;
     text-transform: uppercase;
     font-weight: 600;
-    padding-bottom: 20px;
+    padding: 20px 5px;
+}
+
+.item_example small {
+    display: block;
+    margin-top: 7px;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 400;
+    text-transform: none;
 }
 
 .my_works_block_item:hover {
     -webkit-box-shadow: -1px 14px 36px -8px rgba(0, 0, 0, 0.78);
     -moz-box-shadow: -1px 14px 36px -8px rgba(0, 0, 0, 0.78);
     box-shadow: -1px 14px 36px -8px rgba(0, 0, 0, 0.78);
-    transition: 0.3s;
 }
 
 .skill_title {
@@ -491,8 +536,8 @@ body .btn2 {
 
 .my_works {
     margin-top: 37px;
-    box-shadow: 0px 16px 16px -19px #430793;
     padding-bottom: 40px;
+    scroll-margin-top: 125px;
 }
 
 .skill_subtitle {
@@ -535,9 +580,29 @@ body .btn2 {
     height: 75px;
 }
 
+.skill_item_img .fas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto;
+    color: #fff;
+    font-size: 52px;
+}
+
+.codex-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(6, 97, 237, 0.32));
+}
+
 .skill_item {
     width: 300px;
     height: 300px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     -webkit-box-shadow: 0px 7px 19px 3px rgba(0, 0, 0, 0.35);
     -moz-box-shadow: 0px 7px 19px 3px rgba(0, 0, 0, 0.35);
     box-shadow: 0px 7px 19px 3px rgba(0, 0, 0, 0.35);
@@ -545,33 +610,37 @@ body .btn2 {
     cursor: pointer;
     padding: 40px;
     box-sizing: border-box;
+    transition: background-color 0.6s ease, border-color 0.6s ease, box-shadow 0.35s ease, transform 0.35s ease;
 }
 
 .skill_item:hover {
+    background: rgb(255 255 255 / 0%);
     box-shadow: none;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    transition: 0.3s;
-
+    border-color: rgba(255, 255, 255, 0.22);
 }
 
 .skill_block {
     margin-top: 37px;
-    box-shadow: 0px 16px 16px -19px #36ACEC;
     padding-bottom: 40px;
 }
 
 
 .skill_item:hover img {
     transform: rotate(360deg);
-    transition: 0.4s;
+}
+
+.skill_item img {
+    transition: transform 0.4s ease;
 }
 
 footer {
-    background: #1D2B64;
-   background: -webkit-linear-gradient(to right, #a893e9, #340f5d); /* Chrome 10-25, Safari 5.1-6 */
-    background: linear-gradient(to right, #a893e9, #340f5d); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    background: #021E49;
+    сolor: #fff;
     width: 100%;
-    height: 150px;
+    min-height: 80px;
+    margin-top: 40px;
+    padding: 29px 0;
+    box-sizing: border-box;
 }
 
 .contacts-block img {
@@ -581,14 +650,20 @@ footer {
 
 .contacts-block {
     display: flex;
-    height: 150px;
     justify-content: center;
     align-items: center;
 }
 
+.header .contacts-block {
+    height: auto;
+}
+
+footer .contacts-block {
+    min-height: 62px;
+}
+
 .contacts-block img:hover {
     transform: scale(1.2);
-    transition: width 300ms;
 }
 
 
@@ -596,6 +671,7 @@ footer {
     .starting {
         display: flex;
         flex-direction: column;
+        gap: 10px;
     }
 
     .btn {
@@ -604,12 +680,16 @@ footer {
 }
 
 @media (max-width: 992px) {
+    body {
+        padding-top: 77px;
+    }
+
     .login span {
         font-size: 30px;
     }
 
     .header {
-        height: 77px;
+        height: 60px;
     }
 
     .starting-img {
@@ -635,11 +715,11 @@ footer {
 
 @media (max-width: 768px) {
 
-    body .btn, body .btn2 {
-        width: 200px;
-        height: 69px;
-        line-height: 70px;
-        font-size: 24px;
+    .btn {
+        min-width: 188px;
+        min-height: 58px;
+        padding: 15px 26px;
+        font-size: 19px;
     }
 
     .btn {
@@ -670,167 +750,202 @@ footer {
 
 
 
-/* tree */
-@keyframes leaf-odd-grow {
-  0% {
-    transform: scale(0);
+/* animated shape */
+@keyframes shape-float {
+  0%, 100% {
+    transform: translateY(0) scale(var(--shape-scale));
   }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes leaf-even-grow {
-  0% {
-    transform: rotate(-90deg) scale(0);
-  }
-  100% {
-    transform: rotate(-90deg) scale(1);
+  50% {
+    transform: translateY(-18px) scale(var(--shape-scale));
   }
 }
 
-html, body {
-  margin: 0;
-  padding: 0;
+@keyframes shape-spin {
+  0% {
+    transform: translate(-50%, -50%) rotateX(64deg) rotateZ(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateX(64deg) rotateZ(360deg);
+  }
+}
+
+@keyframes shape-spin-reverse {
+  0% {
+    transform: translate(-50%, -50%) rotateY(62deg) rotateZ(360deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateY(62deg) rotateZ(0deg);
+  }
+}
+
+@keyframes planet-glow {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.98);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
 }
 
 .canvas {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 45%;
     min-height: 600px;
-    background-color: white;
+    overflow: visible;
+    background: transparent;
 }
 
-.trunk,
-.branch {
-    border-radius: 25px;
-    background: linear-gradient(to right, #7f3333, #4d2020);
-}
-
-.trunk {
+.kinetic-shape {
+    --shape-scale: 1;
     position: relative;
-    width: 10px;
-    height: 500px;
-    margin: 0 auto;
+    width: 460px;
+    height: 360px;
+    transform-style: preserve-3d;
+    animation: shape-float 6s ease-in-out infinite;
 }
 
-.branch {
+.shape-ring,
+.shape-core {
     position: absolute;
-    width: 5px;
-    transform-origin: bottom center;
+    left: 50%;
+    top: 50%;
 }
 
-.branch:nth-child(even) {
-    transform: rotate(60deg);
+.shape-ring {
+    pointer-events: none;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    filter: drop-shadow(0 16px 22px rgba(52, 15, 93, 0.18));
 }
 
-.branch:nth-child(odd) {
-    transform: rotate(-60deg);
+.ring-one {
+    width: 530px;
+    height: 530px;
+    border-top-color: #ff3d77;
+    border-right-color: #3cf0c5;
+    animation: shape-spin 8s linear infinite;
 }
 
-.branch:nth-child(1) {
-    top: 180px;
-    height: 180px;
+.ring-two {
+    width: 460px;
+    height: 460px;
+    border-bottom-color: #338aff;
+    border-left-color: #ffa63d;
+    animation: shape-spin-reverse 6.5s linear infinite;
 }
 
-.branch:nth-child(2) {
-    top: 160px;
-    height: 150px;
+.ring-three {
+    width: 390px;
+    height: 390px;
+    border-top-color: #340f5d;
+    border-right-color: #ff3d77;
+    transform: translate(-50%, -50%) rotateX(72deg) rotateY(38deg);
+    animation: shape-spin 5.2s linear infinite reverse;
 }
 
-.branch:nth-child(3) {
-    top: 120px;
-
-    height: 150px;
+.shape-core {
+    width: 310px;
+    height: 310px;
+    overflow: hidden;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-23.4deg);
+    background: #032761;
+    box-shadow:
+        0 22px 55px rgba(51, 138, 255, 0.34),
+        0 0 48px rgba(60, 240, 197, 0.28);
+    cursor: pointer;
+    pointer-events: auto;
 }
 
-.branch:nth-child(4) {
-    top: 100px;
-    height: 120px;
+.shape-core canvas {
+    pointer-events: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    margin: 0;
 }
 
-.branch:nth-child(5) {
-    top: 60px;
-    height: 120px;
-}
-
-.branch:nth-child(6) {
-    top: 55px;
-    height: 80px;
-}
-
-.branch:nth-child(7) {
-    top: 10px;
-    height: 80px;
-}
-
-.branch:nth-child(8) {
-    top: 5px;
-    height: 40px;
-}
-
-.leaf {
+.shape-core::before,
+.shape-core::after {
+    content: "";
     position: absolute;
-    width: 15px;
-    height: 15px;
-    border-radius: 75% 0 75% 0;
-    background: linear-gradient(to right, #77ed9e, #53ad71);
+    inset: 0;
+    border-radius: 50%;
 }
 
-.leaf:nth-child(odd) {
-    left: 100%;
-    transform-origin: 0% 100%;
-    animation-name: leaf-odd-grow;
-    animation-duration: 4s;
-    animation-fill-mode: both;
+.shape-core::before,
+.shape-core::after {
+    pointer-events: none;
 }
 
-.leaf:nth-child(even) {
-    left: -150%;
-    transform-origin: 50% 100%;
-    animation-name: leaf-even-grow;
-    animation-duration: 4s;
-    animation-fill-mode: both;
+.shape-core::before {
+    background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.3), transparent 24%),
+        linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 42%);
+    mix-blend-mode: screen;
 }
 
-.leaf:nth-child(1) {
-    top: 5px;
-    animation-delay: 3.5s;
+.shape-core::after {
+    background:
+        radial-gradient(circle at 50% 50%, transparent 48%, rgba(96, 208, 255, 0.22) 58%, transparent 68%),
+        radial-gradient(circle at 72% 58%, transparent 0 36%, rgba(0, 7, 25, 0.46) 75%);
 }
 
-.leaf:nth-child(2) {
-    top: 20px;
-    animation-delay: 3s;
+.kinetic-shape::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 215px;
+    height: 215px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(60, 240, 197, 0.25), rgba(51, 138, 255, 0.16) 48%, transparent 70%);
+    transform: translate(-50%, -50%);
+    animation: planet-glow 4.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
 }
 
-.leaf:nth-child(3) {
-    top: 50px;
-    animation-delay: 2.5s;
+@media (max-width: 1200px) {
+    .canvas {
+        width: min(100%, 520px);
+        min-height: 500px;
+        margin-top: 10px;
+    }
+
+    .kinetic-shape {
+        --shape-scale: 0.9;
+    }
 }
 
-.leaf:nth-child(4) {
-    top: 65px;
-    animation-delay: 2s;
+@media (max-width: 768px) {
+    .canvas {
+        min-height: 360px;
+    }
+
+    .kinetic-shape {
+        --shape-scale: 0.68;
+    }
+    .skill_block {
+        padding-bottom: 0;
+    }
 }
 
-.leaf:nth-child(5) {
-    top: 95px;
-    animation-delay: 1.5s;
+@media (prefers-reduced-motion: reduce) {
+    .kinetic-shape,
+    .shape-ring,
+    .shape-core {
+        animation: none;
+    }
 }
 
-.leaf:nth-child(6) {
-    top: 110px;
-    animation-delay: 1s;
-}
-
-.leaf:nth-child(7) {
-    top: 140px;
-    animation-delay: 0.5s;
-}
-
-/* tree */
+/* animated shape */
 
 
 /*block interesting*/ 
@@ -920,7 +1035,6 @@ li.important {
 
 canvas {
   margin: 20px 0 30px 0;
-  border: 1px solid lightgray;
 }
 
 @media (max-width: 841px) {
@@ -941,3 +1055,373 @@ canvas {
 
 
 
+
+
+
+
+
+/* UFO + alien card interaction — motion is controlled by GSAP */
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+.my_works_block_item {
+    position: relative;
+    z-index: 8;
+}
+
+/* Keep section backgrounds transparent so the original star field stays visible.
+   The UFO uses z-index depth instead of opaque section planes for occlusion. */
+.about_me,
+.my_works,
+.skill_block,
+footer {
+    position: relative;
+}
+
+
+.my_works {
+    overflow: visible;
+    isolation: isolate;
+}
+
+#ufo-game {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.ufo-game__ship {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 176px;
+    height: 92px;
+    z-index: 10;
+    pointer-events: auto;
+    cursor: crosshair;
+    touch-action: manipulation;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+}
+
+
+.ufo-game__ship[data-depth="far"],
+.ufo-game__ship[data-depth="mid"],
+.ufo-game__ship[data-depth="near"] {
+    pointer-events: auto;
+}
+
+.ufo-game__ship-visual {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-origin: 50% 52%;
+    filter: drop-shadow(0 13px 13px rgba(0, 0, 0, 0.34));
+    will-change: transform, opacity;
+}
+
+.ufo-game__dome {
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    width: 82px;
+    height: 49px;
+    transform: translateX(-50%);
+    border: 3px solid rgba(180, 255, 246, 0.62);
+    border-bottom: 0;
+    border-radius: 50% 50% 34% 34%;
+    background:
+        radial-gradient(circle at 38% 24%, rgba(255, 255, 255, 0.95) 0 5%, transparent 6%),
+        linear-gradient(145deg, rgba(175, 255, 248, 0.93), rgba(41, 150, 172, 0.83) 58%, rgba(14, 60, 87, 0.94));
+    box-shadow: inset 0 4px 13px rgba(255, 255, 255, 0.35), 0 0 17px rgba(100, 238, 255, 0.38);
+}
+
+.ufo-game__saucer-body {
+    position: absolute;
+    left: 50%;
+    top: 38px;
+    width: 154px;
+    height: 43px;
+    transform: translateX(-50%);
+    border: 2px solid rgba(194, 234, 244, 0.62);
+    border-radius: 52% 52% 48% 48%;
+    background: linear-gradient(to bottom, #c8d8dd 0%, #6f8995 35%, #273b48 63%, #101b25 100%);
+    box-shadow: inset 0 7px 10px rgba(255, 255, 255, 0.26), inset 0 -7px 10px rgba(0, 0, 0, 0.38), 0 0 14px rgba(102, 232, 255, 0.22);
+}
+
+.ufo-game__saucer-rim {
+    position: absolute;
+    left: 50%;
+    top: 49px;
+    width: 174px;
+    height: 20px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    border: 2px solid rgba(215, 244, 249, 0.62);
+    background: linear-gradient(to bottom, #9baeb6, #304652 55%, #14222b);
+    box-shadow: inset 0 4px 5px rgba(255, 255, 255, 0.2);
+}
+
+.ufo-game__light {
+    position: absolute;
+    top: 59px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #7effef;
+    box-shadow: 0 0 8px rgba(126, 255, 239, 0.95), 0 0 16px rgba(126, 255, 239, 0.65);
+}
+
+.ufo-game__light--1 { left: 47px; }
+.ufo-game__light--2 { left: 72px; }
+.ufo-game__light--3 { right: 72px; }
+.ufo-game__light--4 { right: 47px; }
+
+.ufo-game__beam {
+    position: absolute;
+    left: 50%;
+    top: 63px;
+    width: 132px;
+    height: 150px;
+    transform: translateX(-50%);
+    transform-origin: 50% 0;
+    clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+    background: linear-gradient(to bottom, rgba(126, 255, 245, 0.44), rgba(126, 255, 245, 0.08) 68%, rgba(126, 255, 245, 0));
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ufo-game__alien {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 92px;
+    height: 116px;
+    z-index: 10;
+    pointer-events: auto;
+    cursor: crosshair;
+    touch-action: manipulation;
+    transform-origin: 50% 100%;
+    will-change: transform, opacity;
+    perspective: 700px;
+}
+
+.ufo-game__alien-figure {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-origin: 50% 100%;
+    filter: brightness(1) drop-shadow(0 8px 7px rgba(0, 0, 0, 0.32));
+    will-change: transform, filter;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+}
+
+.ufo-game__alien-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    user-select: none;
+}
+
+.ufo-game__target,
+.ufo-game__ship-target {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: 112px;
+    height: 112px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.ufo-game__ship-target {
+    top: 50%;
+    width: 188px;
+    height: 108px;
+}
+
+.ufo-game__target-ring {
+    position: absolute;
+    border: 3px solid #ff3c55;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255, 60, 85, 0.2);
+}
+
+.ufo-game__target-ring--outer {
+    inset: 0;
+}
+
+.ufo-game__target-ring--inner {
+    inset: 31px;
+}
+
+.ufo-game__ship-target .ufo-game__target-ring--inner {
+    inset: 24px 57px;
+}
+
+.ufo-game__target-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #ff3c55;
+    box-shadow: 0 0 9px rgba(255, 60, 85, 0.85);
+}
+
+.ufo-game__target-line {
+    position: absolute;
+    background: #ff3c55;
+}
+
+.ufo-game__target-line--h {
+    left: -8px;
+    right: -8px;
+    top: 50%;
+    height: 2px;
+}
+
+.ufo-game__target-line--v {
+    top: -8px;
+    bottom: -8px;
+    left: 50%;
+    width: 2px;
+}
+
+.ufo-game__muzzle,
+.ufo-game__spark,
+.ufo-game__big-explosion,
+.ufo-game__ship-fragment {
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: block;
+    pointer-events: none;
+}
+
+.ufo-game__muzzle {
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    z-index: 40;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 14%, #ffe28a 15% 35%, #ff7038 36% 62%, rgba(255, 40, 28, 0) 70%);
+    box-shadow: 0 0 22px rgba(255, 110, 55, 0.9);
+}
+
+.ufo-game__spark {
+    width: 7px;
+    height: 7px;
+    margin: -3px 0 0 -3px;
+    z-index: 39;
+    border-radius: 50%;
+    background: #ffd36a;
+    box-shadow: 0 0 8px #ff6b35;
+}
+
+.ufo-game__big-explosion {
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    z-index: 38;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #fff9c4 0 10%, #ffd84a 11% 28%, #ff7a2f 29% 49%, #dc2d20 50% 63%, rgba(78, 16, 8, 0) 72%);
+    filter: drop-shadow(0 0 24px rgba(255, 91, 35, 0.9));
+}
+
+.ufo-game__ship-fragment {
+    width: 68px;
+    height: 26px;
+    margin: -13px 0 0 -34px;
+    z-index: 37;
+    border: 2px solid rgba(215, 244, 249, 0.55);
+    background: linear-gradient(145deg, #aabdc5, #243944 62%, #101a22);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+}
+
+.ufo-game__ship-fragment--dome {
+    width: 52px;
+    height: 32px;
+    margin: -16px 0 0 -26px;
+    border-radius: 50% 50% 35% 35%;
+    background: linear-gradient(145deg, rgba(175, 255, 248, 0.9), rgba(34, 116, 145, 0.88));
+}
+
+.ufo-game__ship-fragment--rim {
+    width: 78px;
+    height: 16px;
+    margin: -8px 0 0 -39px;
+    border-radius: 50%;
+}
+
+.ufo-game__ship-fragment--left {
+    clip-path: polygon(0 0, 100% 0, 60% 100%, 0 85%);
+}
+
+.ufo-game__ship-fragment--right {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 40% 100%);
+}
+
+.ufo-game__alien.is-hit {
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .ufo-game__ship {
+        width: 142px;
+        height: 76px;
+    }
+
+    .ufo-game__alien {
+        width: 74px;
+        height: 94px;
+    }
+
+    .ufo-game__target {
+        width: 90px;
+        height: 90px;
+    }
+
+    .ufo-game__ship-target {
+        width: 150px;
+        height: 92px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ufo-game,
+    .ufo-game__alien {
+        display: none;
+    }
+}
+
+
+/* Impact ring used when the UFO breaks apart at the bottom of the viewport. */
+.ufo-game__shockwave {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 92px;
+    height: 92px;
+    margin-left: -46px;
+    margin-top: -46px;
+    border: 3px solid rgba(160, 246, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(126, 255, 239, 0.75), inset 0 0 18px rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+    z-index: 80;
+}

@@ -1,0 +1,561 @@
+.sicx-about-section {
+    margin-bottom: 50px;
+}
+
+.sicx-mainTitle {
+    margin: 50px 0;
+    color: #383838;
+    font-size: 92px;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+}
+
+.sicx-bannerWrapper {
+    width: 100%;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.sicx-bannerWrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 270px;
+    background-image: url('../img/banner-flower.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 3;
+}
+
+.sicx-bannerWrapper .sicx-bannerImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.sicx-bannerWrapper .sicx-bannerInner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 70px 50px;
+    gap: 30px;
+    background: rgba(108, 90, 244, .8);
+}
+.sicx-bannerWrapper .sicx-banner-title {
+    font-size: 50px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: normal;
+    text-transform: uppercase;
+}
+
+.sicx-bannerWrapper p {
+    max-width: 760px;
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 110%;
+}
+
+.sicx-organizers-section {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.sicx-organizers-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 75px;
+}
+
+.sicx-teamBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.sicx-teamName {
+    font-size: 30px;
+    font-weight: 700;
+    color: #383838;
+    text-transform: uppercase;
+    line-height: normal;
+}
+
+.sicx-teamBlock .sicx-description {
+    font-size: 22px;
+}
+
+.sicx-socialsBlock {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.sicx-socialsBlock a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 20px;
+    background: #A6D171;
+    transition: background 0.3s ease; 
+}
+
+.sicx-socialsBlock a:hover {
+   background: #8FB761;
+}
+
+/* conferenceBlock */
+.sicx-conferenceBlock {
+    background-color: #6C5AF1;
+    text-align: center;
+    padding: 0 0 40px;
+    position: relative;
+    margin: 150px 0 180px;
+}
+
+.sicx-conferenceBlock::before {
+    content: "";
+    position: absolute;
+    top: -113px;
+    left: 0;
+    width: 100%;
+    height: 113px;
+    background-image: url("../img/about-top-wave.svg");
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.sicx-conferenceBlock::after {
+    content: "";
+    position: absolute;
+    bottom: -108px;
+    left: 0;
+    width: 100%;
+    height: 108px;
+    background-image: url("../img/about-bot-wave.svg");
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.sicx-conferenceBlock .sicx-bigTitle {
+    color: #FFFFFF;
+    margin-bottom: 50px;
+}
+
+.sicx-conferenceList {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 26px;
+}
+
+.sicx-conferenceItem {
+    width: 100%;
+    max-width: 290px;
+    padding: 18px 15px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    color: #FFFFFF;
+}
+
+.sicx-itemTitle {
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.sicx-itemText {
+    font-size: 16px;
+    line-height: normal;
+}
+
+/* joinBlock */
+.sicx-joinBlock {
+    margin: 75px 0 50px;
+    text-align: center;
+    position: relative;
+}
+
+
+.sicx-joinBlock::before {
+    content: "";
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 400px;
+    height: 570px;
+    background-image: url('../img/joinus-bg.svg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.sicx-joinBlock .sicx-bigTitle {
+    font-weight: 900;
+}
+
+.sicx-joinDescr {
+    margin-bottom: 50px;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.sicx-joinWrapper {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 100px;
+}
+
+.sicx-joinTitle {
+    margin-bottom: 25px;
+    font-size: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.sicx-joinItem {
+    box-shadow: 0px 0px 13.6px 0px #38383840;
+    border-radius: 30px;
+    padding: 30px 20px;
+    width: 100%;
+    max-width: 394px;
+}
+
+.sicx-button {
+    display: inline-block;
+    width: 100%;
+    max-width: 262px;
+    padding: 11px 0;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+    font-family: 'Lato', sans-serif;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all .3s ease-in-out;
+}
+
+.sicx-button.sicx-bg-green {
+    background-color: #A6D171;
+}
+.sicx-button.sicx-bg-green:hover {
+    background-color: #8FB761;
+    font-size: 18px;
+    color: #FFFFFF;
+}
+
+.sicx-button.sicx-bg-purple {
+    background-color: #6C5AF1;
+}
+.sicx-button.sicx-bg-purple:hover {
+    background-color: #4738B1;
+    font-size: 18px;
+    color: #FFFFFF;
+}
+
+.sicx-joinList {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25px;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    padding-left: 0 !important;
+}
+
+.sicx-joinList li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+}
+
+.sicx-joinList li img {
+    margin-right: 10px;
+}
+
+.sicx-contactForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 100px 0 118px;
+    position: relative;
+}
+
+/*.sicx-contactForm:before,
+.sicx-contactForm:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.sicx-contactForm:before {
+    bottom: 0;
+    right: 0;
+    max-width: 535px;
+    max-height: 630px;
+    background-image: url('../img/contact-flower.svg');
+}
+
+.sicx-contactForm:after {
+    left: -17px;
+    top: -120px;
+    max-width: 508px;
+    max-height: 530px;
+    background-image: url('../img/contact-flower-2.svg');
+}*/
+
+
+.sicx-contactForm .sicx-container {
+    position: relative;
+    z-index: 2;
+}
+
+.sicx-contactForm .sicx-subtitle {
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.sicx-formWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sicx-formBlock {
+    width: 100%;
+    max-width: 716px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 10px;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.sicx-formField {
+    width: 100%;
+    max-width: 396px;
+    margin-bottom: 20px;
+}
+
+.sicx-formField label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.sicx-formBlock .sicx-required {
+    color: #d9534f;
+}
+
+.sicx-formField input[type="text"],
+.sicx-formField input[type="email"] {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    background: #fafafa;
+    font-size: 15px;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.sicx-formField input::placeholder {
+    font-size: 14px;
+    color: rgba(56, 56, 56, 0.25);
+}
+
+.sicx-formField input[type="text"]:hover,
+.sicx-formField input[type="email"]:hover {
+    border: 1px solid #FF5A51;
+}
+
+.sicx-consent input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #FFFFFF;
+    border: 1px solid #ECECEC;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    transition: border-color .18s ease, background-color .18s ease;
+    flex-shrink: 0;
+}
+
+.sicx-consent input[type="checkbox"]:hover {
+    border: 1px solid #FF5A51;
+}
+
+.sicx-consent input[type="checkbox"]:focus,
+.sicx-consent input[type="checkbox"]:focus-visible {
+    outline: none;
+    border: 1px solid #D7D7D7;
+}
+
+.sicx-consent input[type="checkbox"]:checked {
+    background-color: #A3D281;
+    border-color: #A3D281;
+}
+
+.sicx-consent input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 11px;
+    height: 11px;
+    background-image: url('../img/check.svg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity .18s ease;
+}
+
+.sicx-consent input[type="checkbox"]:checked::after {
+    opacity: 1;
+}
+
+.sicx-consent {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 20px 0;
+}
+
+.sicx-consent input {
+    width: 18px;
+    height: 18px;
+}
+
+.sicx-consent input:checked {
+    background-color: red;
+}
+
+.sicx-consent p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.45;
+}
+
+.sicx-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.sicx-actions .sicx-button {
+    max-width: 257px;
+    padding: 16px 0 17px;
+    max-height: 52px;
+}
+
+
+.sicx-note {
+    font-size: 13px;
+    color: #888;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.sicx-error {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+}
+
+.sicx-success {
+    color: #2d9b4a;
+    font-size: 15px;
+    margin-top: 12px;
+    text-align: center;
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .sicx-mainTitle {
+        font-size: 35px;
+    }
+
+    .sicx-bannerWrapper .sicx-banner-title {
+        font-size: 30px;
+    }
+
+    .sicx-bannerWrapper p {
+        font-size: 22px;
+    }
+
+    .sicx-teamName {
+        font-size: 25px;
+    }
+
+    .sicx-teamBlock .sicx-description {
+        font-size: 18px;
+    }
+
+    .sicx-organizers-grid {
+        flex-direction: column;
+    }
+
+    .sicx-organizers-section .sicx-bigTitle {
+        text-align: left;
+    }
+
+    .sicx-joinDescr {
+        font-size: 22px;
+    }
+
+    .sicx-joinTitle {
+        font-size: 25px;
+    }
+
+    .sicx-contactForm .sicx-subtitle {
+        font-size: 22px;
+    }
+}

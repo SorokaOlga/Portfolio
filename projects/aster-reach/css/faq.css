@@ -1,0 +1,171 @@
+.ar-faq-wrap {
+    margin-top: 88px;
+}
+
+.ar-faq {
+    background-color: #215584;
+}
+
+.ar-faq p {
+    color: #FFF;
+}
+
+.ar-faq h1,
+.ar-faq h2,
+.ar-faq h3,
+.ar-faq h4,
+.ar-faq h5,
+.ar-faq h6 {
+    color: #F1F1F1;
+}
+
+.ar-answersArea {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.ar-drop {
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.6);
+    border-top: 1px solid #333333;
+}
+
+.ar-drop.ar-active {
+    background-color: #333;
+    border-radius: 12px;
+    color: #fff;
+}
+
+.ar-drop.ar-active .ar-optionsHolder {
+    display: block;
+}
+
+.ar-drop .ar-tocDefault {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 16px;
+    cursor: pointer;
+    position: relative;
+    padding: 22px 24px;
+    border-radius: 12px;
+    transition: all 0.3s ease-in-out;
+}
+
+.ar-drop:hover {
+    border-color: transparent;
+}
+
+.ar-drop .ar-tocDefault:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.ar-drop .ar-tocDefault p {
+    font-weight: 700;
+    font-size: 23px;
+    padding: 0;
+}
+
+.ar-drop .ar-tocDefault p:last-child {
+    margin-bottom: 0;
+}
+
+.ar-drop .ar-faq-icon {
+    width: 14px;
+    height: 14px;
+    background-image: url('../img/ico-plus-faq.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.ar-drop.ar-active .ar-faq-icon {
+    background-image: url('../img/ico-minus-faq.svg');
+}
+
+.ar-drop .ar-optionsHolder {
+    display: none;
+    padding: 0 24px 22px 50px;
+    font-size: 16px;
+    line-height: 120%;
+}
+
+.ar-drop .ar-optionsHolder p {
+    margin-top: 15px;
+}
+
+.ar-drop .ar-optionsHolder p:first-child {
+    margin: 0;
+}
+
+.ar-drop .ar-optionsHolder ul,
+.ar-drop .ar-optionsHolder ol {
+    font-size: 16px;
+    padding-left: 25px;
+}
+
+.ar-small .ar-container {
+    padding: 0 15px;
+    max-width: 1370px;
+}
+
+.ar-drop.ar-anchor-nav {
+    background-color: transparent;
+    overflow: hidden;
+    color: #00426F;
+    margin-top: 0;
+}
+
+.ar-drop.ar-anchor-nav .ar-tocDefault {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    padding: 22px 80px 22px 49px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ar-drop.ar-anchor-nav .ar-tocDefault:after {
+    width: 14px;
+    height: 9px;
+    right: 49px;
+}
+
+.ar-drop.ar-anchor-nav.ar-active .ar-tocDefault:after {
+    transform: rotate(-90deg);
+}
+
+.ar-article-inner .ar-tocDefault h3 {
+    margin-bottom: 0;
+}
+
+.ar-drop.ar-anchor-nav .ar-optionsHolder {
+    display: none;
+    padding: 22px 80px 22px 49px;
+}
+
+.ar-d-mob {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .ar-drop .ar-tocDefault p {
+        font-size: 16px;
+    }
+
+    .ar-drop .ar-optionsHolder p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 568px) {
+    .ar-drop .ar-optionsHolder p {
+        font-size: 14px;
+    }
+}

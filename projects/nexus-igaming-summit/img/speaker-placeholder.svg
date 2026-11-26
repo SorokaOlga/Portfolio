@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title">
+  <title id="title">Speaker silhouette</title>
+  <rect width="640" height="640" fill="#EEF1FF"/>
+  <circle cx="320" cy="222" r="104" fill="#6C5AF4" fill-opacity="0.58"/>
+  <path d="M112 640c10-150 88-239 208-239s198 89 208 239H112Z" fill="#6C5AF4" fill-opacity="0.58"/>
+</svg>

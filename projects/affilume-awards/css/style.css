@@ -1,0 +1,2375 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-Regular.woff2') format('woff2'),
+  url('../fonts/Inter-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-Medium.woff2') format('woff2'), url('../fonts/Inter-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-SemiBold.woff2') format('woff2'), url('../fonts/Inter-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-Bold.woff2') format('woff2'), url('../fonts/Inter-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+} 
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Onest', sans-serif;
+  color: #FFFFFF;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 17px;
+  overflow-x: hidden;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+/*.afl-colorful-back {
+background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../img/back.webp');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+}*/
+.afl-colorful-back {
+background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../img/back.webp');
+background-size: cover;                
+background-repeat: no-repeat;          
+background-attachment: fixed;         
+background-position: center; 
+}
+
+.afl-main {
+  flex: 1;
+  padding-bottom: 80px;
+  padding-top: 80px;
+  overflow-x: hidden;
+  position: relative;
+}
+.afl-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+header {
+  padding: 0 15px;
+  backdrop-filter: blur(300px);
+  -webkit-backdrop-filter: blur(300px); 
+  position: relative;
+  position: fixed;
+    z-index: 9;
+    width: 100%;
+}
+
+a.afl-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 40px;
+  font-weight: 900;
+  text-decoration: none;
+  color: #FFFFFF;
+  letter-spacing: 0.01em;
+}
+.afl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+#afl-mobileMenu a {
+  font-size: 16px;
+  font-family: 'Roboto', sans-serif;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+#afl-mobileMenu a:hover,
+#afl-mobileMenu a:focus-visible {
+  color: #AFFD6C;
+  transform: translateY(-2px);
+}
+
+#afl-mobileMenu {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 30px;
+}
+
+html {
+  scroll-behavior: smooth;
+} 
+
+.afl-banner {
+  height: 841px;
+  padding: 160px 70px;
+  border-radius: 40px;
+  position: relative; 
+  backdrop-filter: blur(20px);         
+  -webkit-backdrop-filter: blur(20px); 
+  position: relative;
+  overflow: hidden;
+  max-width: 1500px;
+  margin: 0 auto;
+  margin-top: 20px;
+}
+
+.afl-banner img {
+  position: absolute;
+  bottom: -100px;
+  right: 0px;
+  width: 700px;
+  z-index: 0;
+  pointer-events: none;
+}
+.afl-banner-left {
+  position: relative;
+  z-index: 2;
+}
+
+.afl-banner-title {
+  font-size: 80px;
+  font-weight: 600;
+  line-height: 0.75;
+  text-transform: uppercase;
+  font-family: 'Onest', sans-serif;
+}
+.afl-banner-text {
+  font-size: 24px;
+  padding: 40px 0 60px;
+  position: relative;
+ z-index: 2;
+}
+.afl-banner-left {
+width: 800px;
+}
+.afl-date {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  top: 20px;
+  text-transform: uppercase;
+  font-size: 34px;
+  font-weight: 600;
+  font-family: 'Onest', sans-serif;
+}
+.afl-btn {
+  text-transform: uppercase;
+  font-size: 24px;
+  font-weight: 600;
+  padding: 25px 0;
+  border-radius: 15px;
+  background-color: #AFFD6C;
+  width: 335px;
+  text-align: center;
+  display: block;
+  color: #000000;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.afl-btn:hover{
+  color: #AFFD6C;
+  background-color: rgba(175, 253, 106, 0.2);
+}
+
+.afl-dark-back {
+background: rgba(20, 32, 47, 0.8);
+border-radius: 20px;
+backdrop-filter: blur(20px);                
+-webkit-backdrop-filter: blur(20px); 
+}
+
+.afl-criteria-block {
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: rgba(20, 32, 47, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.afl-criteria-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+.afl-criteria-grid {
+  display: grid;
+  gap: 20px;
+  position: relative;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.afl-criteria-card {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+.afl-criteria-card:hover {
+opacity: 0.8;
+}
+.afl-card-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 55px;
+  height: 55px;
+  background-color: rgba(241, 236, 255, 0.05);
+  border-radius: 10px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.afl-card-icon::before {
+  content: '';
+  display: block;
+  width: 26px;  
+  height: 32px; 
+  background-image: url('../img/signal-mark.svg');
+  background-size: cover;
+  background-position: center;
+}
+
+.afl-criteria-card h3 {
+  font-size: 34px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.afl-criteria-card p {
+  font-size: 18px;
+  line-height: 1.6;
+  width: 70%;
+}
+
+.afl-criteria-grid img {
+  position: absolute;
+  bottom: -120px;
+    right: -60px;
+    transition: transform 0.3s ease;
+}
+
+.afl-criteria-grid img:hover {
+  transform: translateY(-10px);
+  transition: transform 0.3s ease;
+}
+
+h2 {
+  font-size: 80px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 80px 0;
+  margin: 0;
+}
+h3, h4, p, a {
+  margin: 0;
+}
+.afl-big-prize {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+.afl-prize-top {
+  padding: 40px;
+  overflow: hidden;
+  position: relative;
+  height: 380px;
+}
+
+.afl-prize-top img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.afl-prize-top h3 {
+  margin: 0;
+  font-size: 140px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: transparent; /* Transparent fill */
+  -webkit-text-stroke: 1px #fff; /* WebKit text outline */
+  text-stroke: 1px #fff;   
+  line-height: 140px;
+}
+.afl-prize-bottom {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  text-transform: uppercase;
+   font-weight: 900;
+   font-size: 80px;
+}
+
+.afl-prize-bottom .afl-first-prize {
+  background-image: url('../img/hoodie-prize.webp');
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-position-x: 200px;
+  background-position-y: -232px;
+  z-index: 0;
+  position: relative;
+}
+.afl-prize-bottom .afl-second-prize {
+  background-image: url('../img/bracelet-prize.webp');
+  background-size: cover;
+  background-position: right center;
+  background-size: 65%;
+  background-repeat: no-repeat;
+  background-position-x: 249px;
+  z-index: 0;
+  position: relative;
+}
+
+.afl-prize-bottom .afl-second-prize::before, .afl-prize-bottom .afl-first-prize::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6); 
+  backdrop-filter: blur(2px);           
+  -webkit-backdrop-filter: blur(5px);   
+  z-index: 1;   
+  border-radius: 20px;                       
+}
+
+
+.afl-prize-bottom h3 {
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+.afl-prize-bottom div {
+  padding: 40px;
+  width: 100%;
+}
+
+.afl-prize-name {
+  display: none;
+  font-size: 64px;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-top: 55px;
+   opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.afl-prize-bottom .afl-prize-name-1 {
+  display: none;
+  font-size: 44px;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-top: 20px;
+  padding: 0;
+  font-weight: 500;
+}
+
+.afl-prize-top:hover h3.afl-bbb {
+font-size: 80px;
+line-height: 80px;
+font-family: 'Onest', sans-serif;
+} 
+
+.afl-prize-top:hover .afl-prize-name {
+display: block;
+opacity: 1;
+} 
+.afl-prize-top:hover img.afl-main-prize {
+    bottom: -84px;
+    width: 48%;
+}
+.afl-prize-top:hover {
+background-color: rgba(11, 17, 26, 0.8); 
+  backdrop-filter: blur(20px);            
+  -webkit-backdrop-filter: blur(20px);    
+}
+
+
+.afl-prize-top h3.afl-bbb {
+  transition: font-size 0.4s ease, line-height 0.4s ease;
+  font-family: 'Onest', sans-serif;
+  position: relative;
+    z-index: 1;
+}
+
+.afl-prize-top img.afl-main-prize {
+  transition: bottom 0.4s ease, width 0.4s ease;
+}
+
+.afl-prize-top {
+  transition: background-color 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.afl-mob {
+  display: none;
+}
+.afl-mob-item {
+  display: none;
+}
+
+.afl-first-prize, .afl-second-prize {
+  height: 300px;
+}
+
+.afl-first-prize h3, .afl-second-prize h3 {
+  transition: font-size 0.4s ease;
+  font-size: 80px;
+}
+
+.afl-first-prize:hover h3, .afl-second-prize:hover h3 {
+font-size: 40px;
+font-weight: 600;
+color: transparent;
+-webkit-text-stroke: 1px #fff;
+text-stroke: 1px #fff;
+font-family: 'Onest', sans-serif;
+}  
+
+.afl-first-prize:hover .afl-prize-name-1, .afl-second-prize:hover .afl-prize-name-1 {
+  display: block;
+  position: relative;
+    z-index: 99;
+}
+
+.afl-first-prize:hover .afl-first-prize::before, .afl-second-prize:hover .afl-second-prize::before {
+  backdrop-filter: none; 
+  -webkit-backdrop-filter: none;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.afl-first-prize:hover{
+  background-size: 55%;
+    background-position-x: 422px;
+    background-position-y: -36px;
+}
+.afl-second-prize:hover {
+    background-position-x: 320px;
+    background-position-y: -145px;
+}
+
+.afl-affiliate {
+    margin-top: 80px;
+  }
+
+.afl-first-prize, .afl-second-prize {
+  transition: background-size 0.4s ease, background-position 0.4s ease, background-color 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.afl-first-prize::before, .afl-second-prize::before {
+  transition: backdrop-filter 0.4s ease, background-color 0.4s ease;
+}
+
+.afl-prize-name-1 {
+  transition: opacity 0.4s ease;
+  opacity: 0;
+  position: relative;
+  z-index: 99;
+}
+
+.afl-first-prize:hover .afl-prize-name-1,
+.afl-second-prize:hover .afl-prize-name-1 {
+  opacity: 1;
+}
+
+
+
+.afl-sponsors-items {
+  display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.afl-sponsor {
+  width: 100%;
+  font-size: 40px;
+  display: flex;
+  background-color: rgba(77, 66, 78, 0.2);
+  border-radius: 20px;
+  transition: background-color 0.3s ease;
+  align-items: center;
+    justify-content: center;
+    height: 303px;
+}
+.afl-sponsor:hover {
+background-color: rgba(77, 66, 78, 0.4);
+}
+.afl-sponsor img {
+  width: 350px;
+  margin: 0 auto;
+}
+.afl-nominations-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.afl-nomination-top {
+  gap: 40px;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+}
+.afl-nomination-top h4 {
+font-size: 24px;
+text-transform: uppercase;
+}
+.afl-nomination-top p {
+font-size: 18px;
+color: rgba(255, 255, 255, 0.8);
+}
+
+.afl-arrow {
+    background-color: rgba(241, 236, 255, 0.1);
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+    position: relative;
+    transition: opacity 0.3s ease; 
+    cursor: pointer;
+}
+.afl-arrow:hover {
+  opacity: 0.6
+}
+
+
+.afl-arrow::before {
+  content: ''; 
+  position: absolute;
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+  width: 24px; 
+  height: 12px; 
+  background-image: url('../img/chevron-down.svg'); 
+  background-size: contain; 
+  background-repeat: no-repeat; 
+}
+
+.afl-arrow.afl-active::before {
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+.afl-nomination-top div {
+ display: flex;
+ gap: 20px;
+ flex-direction: column;
+}
+.afl-candidates {
+  display: none;
+  padding: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-direction: column;
+  gap: 20px;
+  transition: max-height 0.4s ease;
+}
+
+.afl-nomination.afl-dark-back {
+  border-radius: 25px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.afl-candidate {
+  padding: 40px;
+  gap: 40px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 25px;
+  background-color: rgba(0, 0, 0, 0.1);
+  align-items: center;
+}
+.afl-candidate img {
+  width: 83px;
+  height: 83px;
+  border-radius: 10px;
+}
+.afl-candidates h4 {
+font-size: 24px;
+}
+.afl-candidates p {
+font-size: 18px;
+color: rgba(255, 255, 255, 0.8);
+}
+.afl-candidate-description {
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+   flex: 1;
+}
+.afl-candidate-description a {
+  color: #AFFD6C;
+  text-decoration: underline;
+  white-space: break-spaces;
+    word-break: break-word;
+}
+.afl-candidate-description h4 {
+  text-transform: uppercase;
+}
+
+.afl-candidate .afl-btn {
+  font-size: 18px;
+  color: #000000;
+  width: 265px;
+  padding: 17px 0;
+  flex: 0 0 auto;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+.afl-candidate .afl-btn:hover {
+  color: #AFFD6C;
+  border: 2px solid #AFFD6C;
+  background-color: rgba(175, 253, 106, 0.1);
+}
+
+.afl-trophy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px;
+  gap: 10px;
+}
+.afl-trophy-top div { 
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+ .afl-trophy-top div:first-child {
+      flex: 1;
+    }
+
+  .afl-trophy-from-sponsors {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .afl-trophy-top h3 {
+   font-size: 24px;
+   text-transform: uppercase;
+  }
+   .afl-trophy-top p {
+   font-size: 18px;
+   color: rgba(255, 255, 255, 0.8);
+  }
+   
+  .afl-trophy-from-sponsors h4 {
+    font-size: 24px;
+}
+
+.afl-trophies {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+}
+.afl-trophy {
+  padding: 40px;
+  border-radius: 15px;
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease;
+}
+.afl-trophy:hover { 
+cursor: pointer;
+opacity: 0.6;
+}
+.afl-trophy h4 {
+  text-transform: uppercase;
+  font-size: 24px;
+}
+
+.afl-trophy-1 {
+  padding: 40px;
+  border-radius: 20px;
+  background-color: rgba(77, 66, 78, 0.2);
+  backdrop-filter: blur(300px);           
+  -webkit-backdrop-filter: blur(300px);   /* Safari fallback */
+  max-width: 776px;
+  position: relative;
+  z-index: 1000; 
+  opacity: 1; 
+  margin: 6px;
+}
+
+.afl-regulations-popup {
+  padding: 40px;
+  border-radius: 20px;
+  background-color: rgba(77, 66, 78, 0.2);
+  backdrop-filter: blur(300px);           
+  -webkit-backdrop-filter: blur(300px);   /* Safari fallback */
+  max-width: 776px;
+  position: relative;
+  z-index: 1000; 
+  opacity: 1; 
+  margin-top: 130px;
+}
+
+.afl-trophy-1 h3 {
+font-size: 34px;
+text-transform: uppercase;
+margin-bottom: 40px;
+}
+.afl-trophy-desc {
+display: flex;
+gap: 20px;
+}
+.afl-trophy-desc p {
+font-size: 16px;
+line-height: 26px;
+}
+
+.afl-trophy-desc h4 {
+font-size: 16px;
+text-transform: uppercase;
+padding-bottom: 20px;
+}
+.afl-trophy-desc img {
+  border-radius: 15px;
+  width: 338px;
+  height: 427px;
+}
+.afl-close-popup {
+  position: absolute;
+  top: 30px;
+    right: 40px;
+    cursor: pointer;
+    font-size: 34px;
+    font-weight: 200;
+    transition: color 0.3s ease;
+}
+
+.afl-close-popup:hover {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body.afl-popup-open {
+  overflow: hidden;
+}
+/* Hover adjustment */
+.afl-trophy:hover {
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.afl-trophy:hover .afl-popup-overlay,
+.afl-trophy:hover .afl-popup-overlay * {
+  opacity: 1 !important;
+}
+
+.afl-popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+.afl-popup-overlay.afl-active {
+  display: flex;
+}
+
+/* Remove overlay transparency */
+.afl-trophy:hover .afl-popup-overlay,
+.afl-trophy:hover .afl-popup-overlay *,
+.afl-trophy:hover .afl-trophy-1 {
+  opacity: 1 !important;
+}
+
+.afl-regulations {
+padding: 40px;
+}
+
+.afl-regulations-text h3 {
+text-transform: uppercase;
+  font-size: 24px;
+  padding-bottom: 20px;
+}
+.afl-regulations-text p {
+font-size: 18px;
+color: rgba(255, 255, 255, 0.8);
+
+}
+
+.afl-regulations-text .afl-btn {
+  font-size: 18px;
+  width: 265px;
+  padding: 17px 0;
+  margin-left: auto;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  margin-top: 10px;
+}
+
+.afl-regulations-text .afl-btn:hover {
+  color: #AFFD6C;
+  border: 2px solid #AFFD6C;
+  background-color: rgba(175, 253, 106, 0.1);
+
+}
+
+.afl-stage-banner {
+  height: 480px;
+  width: 100%;
+  border-radius: 20px;
+  position: relative;
+  background: linear-gradient(to right, #5D39F5, #973CF9); 
+  overflow: hidden; 
+}
+.afl-stage-banner::after {
+  content: '';
+  position: absolute;
+  right: -135px;
+  top: 70%;
+  transform: translateY(-50%) rotate(24deg);
+  width: 822px;
+  height: 762px;
+  background-image: url('../img/affilume-trophy.webp');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 1; 
+  pointer-events: none; 
+}
+
+
+.afl-stages {
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  align-items: center;
+  position: relative;
+}
+.afl-stage {
+  display: flex;
+  gap: 52px;
+  color: #FFFFFF;
+}
+
+.afl-competition {
+  background: linear-gradient(to bottom, #AFFD6C, #7ECE2A);
+  border-radius: 54px;
+  padding: 30px 60px;
+  width: fit-content;
+  color: #222222;
+  font-size: 96px;
+  font-weight: 600;
+  box-shadow:
+    0 -6px 3px rgba(0, 0, 0, 0.4) inset,   
+    0 5px 4px  rgba(255, 255, 255, 0.5) inset; 
+  position: absolute;
+  top: 52px;
+  left: 147px;
+  transform: rotate(-2.71deg);
+  z-index: 3;
+}
+.afl-question {
+  background: linear-gradient(to bottom, #292D2E, #222222);
+  border-radius: 54px;
+  padding: 30px 60px;
+  width: fit-content;
+  color: #D7D7D7;
+  font-size: 96px;
+  font-weight: 600;
+  box-shadow:
+    0 -6px 3px rgba(0, 0, 0, 0.6) inset,   
+    0 5px 4px  rgba(255, 255, 255, 0.1) inset; 
+  position: absolute;
+  bottom: 116px;
+  left: 30px;
+  transform: rotate(-7.27deg);
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+.afl-date-stage {
+font-size: 30px;
+text-transform: uppercase;
+font-weight: 600;
+width: 100%;
+text-align: right;
+}
+.afl-stage-desc {
+  width: 100%;
+  text-align: left;
+}
+.afl-stage-desc h4 {
+font-size: 30px;
+text-transform: uppercase;
+padding-bottom: 7px;
+}
+.afl-stage-desc p {
+  font-size: 18px;
+}
+
+.afl-partners {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 20px; 
+}
+.afl-stage.afl-green  {
+  color: #A7F562;
+}
+
+footer {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), linear-gradient(#19191a, #19191a);
+}
+
+.afl-foot {
+  max-width: 1500px;
+  display: flex;
+  justify-content: space-between;
+  color: #FFFFFF;
+  padding: 90px 10px;
+  margin: 0 auto;
+  font-family: 'Inter', sans-serif;
+}
+
+.afl-foot-nav {
+  display: flex;
+  gap: 90px;
+}
+.afl-foot-nav a {
+  font-size: 16px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.afl-foot-nav a:hover,
+.afl-foot-nav a:focus-visible {
+  color: #AFFD6C;
+  transform: translateX(3px);
+}
+
+.afl-foot-nav .afl-first-menu, .afl-foot-nav .afl-second-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.afl-first-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.afl-first-column p {
+  text-transform: uppercase;
+  font-size: 16px;
+}
+.afl-first-column a { 
+  font-size: 45px;
+}
+.afl-third-column p {
+  font-size: 16px;
+  display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+.afl-third-column a {
+font-size: 16px;
+}
+.afl-third-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.afl-third-column .afl-tg-support {
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+.afl-tg-support div { 
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.afl-third-column .afl-green-text{
+color: #A7F562;
+}
+.afl-line {
+  position: relative;
+  width: 70px;
+}
+
+.afl-green .afl-line::before {
+    content: '';
+    display: block;
+    width: 35px;
+    height: 35px;
+    background-image: url(../img/green-circle.svg);
+    background-size: cover;
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translate(-50%, 0%);
+}
+
+.afl-line::before {
+    content: '';
+    display: block;
+    width: 35px;
+    height: 35px;
+    background-image: url(../img/circle.svg);
+    background-size: cover;
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translate(-50%, 0%);
+}
+
+.afl-inside-stages {
+  position: relative;
+  display: flex;
+    flex-direction: column;
+    gap: 100px;
+    align-items: center;
+    max-width: 800px;
+}
+.afl-inside-stages::before {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 91%;
+    background-image: url(../img/line.svg);
+    background-size: cover;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translate(-50%, 0%);
+} 
+
+.afl-partners {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 20px; 
+}
+
+.afl-partner {
+  padding: 20px 0;
+  border-radius: 20px;
+  background-color: rgba(77, 66, 78, 0.2);
+  display: flex;
+  justify-content: center;
+}
+
+.afl-partner img {
+  width: 168px;
+}
+
+
+
+.afl-popup-overlay[data-popup-target="regulations"] {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.afl-popup-overlay[data-popup-target="regulations"].afl-active {
+  display: flex;
+}
+
+.afl-regulations-popup {
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.afl-regulations-popup p, .afl-regulations-popup ul  {
+font-size: 22px;
+line-height: 36px;
+}
+
+.afl-sponsor-popup-desc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+}
+.afl-sponsor-popup-desc img {
+max-width: 217px;
+}
+
+.afl-sponsor-popup-desc p {
+font-size: 16px;
+line-height: 26px;
+}
+.afl-sponsor-popup-desc a {
+  margin-left: auto;
+  padding: 21px 61px;
+    width: auto;
+    font-size: 18px;
+    font-weight: bold;
+    transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    border: 2px solid transparent;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.afl-sponsor-popup-desc a:hover {
+  color: #AFFD6C;
+    border: 2px solid #AFFD6C;
+    background-color: rgba(175, 253, 106, 0.1);
+}
+.afl-main-prize-2 {
+  display: none;
+}
+
+.afl-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: fill 0.3s ease;
+  fill: #000000;
+  stroke: #000000;
+}
+
+.afl-btn:hover svg {
+  fill: #AFFD6C; 
+  stroke: #AFFD6C;
+}
+
+.afl-tg-support p::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 20px;
+    background-image: url(../img/support-chat.svg);
+    background-size: cover;
+}
+.afl-tg-support .afl-mail p::before {
+    content: '';
+    display: block;
+    width: 21px;
+    height: 17px;
+    background-image: url(../img/support-email.svg);
+    background-size: cover;
+}
+
+.afl-ribbons {
+  max-width: 1700px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.afl-ribbon {
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background-color: #AFFD6C;
+  text-transform: uppercase;
+  font-size: 55px;
+  font-weight: bold;
+  color: #000000;
+  white-space: nowrap;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(1.73deg);
+  z-index: 2;
+  max-width: 100%;
+    overflow: hidden;
+    right: 0;
+}
+.afl-ribbon-black {
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background-color: #000000;
+  text-transform: uppercase;
+  font-size: 55px;
+  font-weight: bold;
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+  white-space: nowrap;
+  position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotate(-3.55deg);
+    z-index: 1;
+    max-width: 100%;
+    overflow: hidden;
+    right: 0;
+}
+
+
+@media (min-width: 769px) {
+.afl-menu-btn {
+	display: none!important;
+}
+.afl-lang-dropdown {
+  top: 111%!important;
+  left: 0;
+  width: 100%!important;
+}
+.afl-lang-menu{
+border-radius: 10px!important;
+margin-left: 5px;
+}
+}
+
+
+
+
+/* Responsive layout */
+@media (max-width: 1670px) {
+  .afl-banner {
+  margin: 20px 10px 0; 
+}
+}
+
+@media (max-width: 1518px) {
+.afl-foot {
+  padding: 90px 40px;
+}
+.afl-top {
+  padding: 20px 30px;
+}
+.afl-banner img {
+  width: 500px;
+}
+
+}
+
+@media (max-width: 1450px) {
+  .afl-main {
+    padding: 80px 0;
+  }
+      .afl-container {
+        margin: 10px;
+    }
+  .afl-first-prize h3, .afl-second-prize h3 {
+    font-size: 50px;
+  }
+  h2 {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 1250px) {
+  .afl-sponsor img {
+    width: 250px;
+  }
+  .afl-prize-top h3 {
+    font-size: 100px;
+  }
+  .afl-competition {
+  font-size: 80px;
+  top: 89px;
+  }
+  .afl-question {
+font-size: 80px;
+  }
+  .afl-stages {
+    padding: 60px 20px;
+}
+.afl-prize-bottom .afl-prize-name-1 {
+  font-size: 24px;
+}
+.afl-prize-top:hover .afl-prize-name {
+  font-size: 30px;
+}
+a.afl-logo {
+  font-size: 20px;
+}
+}
+
+@media (max-width: 1100px) {
+#afl-mobileMenu a {
+    font-size: 14px!important;
+}
+}
+
+@media (max-width: 1070px) {
+.afl-foot {
+  padding: 90px 40px;
+}
+.afl-top {
+  padding: 20px 30px;
+}
+.afl-banner-title {
+  font-size: 50px;
+}
+.afl-criteria-grid img {
+  width: 40%;
+}
+.afl-first-prize, .afl-second-prize {
+    height: 250px;
+}
+.afl-prize-bottom {
+  flex-direction: column-reverse;
+}
+.afl-partners {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+header {
+padding: 0;
+}
+.afl-top {
+        padding: 20px 15px;
+    }
+  #afl-mobileMenu {
+    gap: 20px;
+  }
+  .afl-second-prize:hover {
+    background-position-x: 614px;
+    background-position-y: -9px;
+}
+.afl-prize-bottom .afl-second-prize {
+  background-size: 42%;
+  background-position-x: 614px;
+}
+}
+
+
+@media (max-width: 1024px) {
+  .afl-criteria-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .afl-foot a.afl-logo {
+        font-size: 40px;
+    }
+    .afl-foot {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+  .afl-foot-nav {
+    gap: 80px;
+    justify-content: space-between;
+}
+.afl-first-column {
+  align-items: center;
+  gap: 16px;
+}
+.afl-foot {
+        padding: 40px 40px 133px;
+    }
+    .afl-prize-top h3 {
+        font-size: 80px;
+        line-height: 80px;
+    } 
+  
+    .afl-regulations-popup p, .afl-regulations-popup ul {
+      font-size: 16px;
+    }
+    .afl-competition {
+  font-size: 60px;
+  top: 126px;
+  }
+  .afl-question {
+font-size: 60px;
+  }
+  .afl-first-column p {
+    text-align: center;
+  }
+  .afl-trophy-desc {
+    flex-direction: column;
+  }
+ 
+  .afl-banner-left {
+    width: auto;
+}
+
+.afl-sponsors-items img {
+  width: 220px;
+}
+  .afl-arrow {
+flex-shrink: 0; 
+}
+.afl-sponsor {
+  height: 155px;
+}
+
+}
+
+@media (max-width: 900px) {
+  a.afl-logo {
+    display: none;
+  }
+}
+
+@media (max-width: 825px) {
+  #afl-mobileMenu {
+    gap: 10px;
+  }
+  .afl-prize-bottom {
+    flex-direction: column-reverse;
+  }
+  .afl-prize-bottom .afl-first-prize, .afl-prize-bottom .afl-second-prize {
+  width: auto;
+}
+ a.afl-banner-button.afl-btn {
+    position: relative;
+    z-index: 9
+  }
+}
+
+@media (max-width: 768px) {
+.afl-partner img {
+    width: 140px;
+}
+.afl-partner {
+  border-radius: 10px;
+}
+.afl-main {
+        padding: 0 0 10px;
+    }
+    h2 {
+        font-size: 36px;
+        padding: 20px 0;
+        text-align: left;
+    }
+    .afl-prize-top h3 {
+      font-size: 60px;
+      line-height: 60px;
+    }
+    .afl-prize-top img {
+      max-height: 320px;
+    }
+    .afl-prize-bottom .afl-first-prize {
+      background-position-y: 168px;
+    }
+    .afl-stage {
+      flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-left: 100px;
+    width: 84%;
+    box-sizing: border-box;
+    width: calc(84% - 40px);
+    }
+    .afl-stage.afl-green {
+border-top: none;
+    }
+
+    .afl-green .afl-line::before {
+      content: none;
+    }
+    .afl-line::before {
+      content: none;
+    }
+    .afl-date-stage {
+      text-align: left;
+      font-size: 20px;
+      color: #A7F562;
+      text-transform: none;
+      padding-top: 40px;
+      position: relative;
+    }
+    .afl-inside-stages {
+      align-items: flex-start;
+      gap: 40px;
+      position: relative;
+    }
+    .afl-inside-stages::before {
+      content: none;
+    }
+    .afl-stage-desc p {
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+    .afl-stage-desc h4 {
+      color: #FFFFFF;
+      font-size: 20px;
+      text-transform: none;
+      padding-bottom: 14px;
+    }
+    .afl-inside-stages::before {
+  content: ''; 
+  position: absolute;
+  top: 50px; 
+  left: 48px;
+  background-image: url('../img/line.svg'); 
+  background-size: contain; 
+  background-repeat: no-repeat; 
+}
+
+
+.afl-green .afl-date-stage::before {
+  content: ''; 
+  position: absolute;
+  top: 36px; 
+  left: -69px;
+  width: 35px;  
+  height: 35px;
+  background-image: url('../img/green-circle.svg'); 
+  background-size: contain; 
+  background-repeat: no-repeat; 
+}
+.afl-date-stage::before {
+  content: ''; 
+  position: absolute;
+  top: 36px; 
+  left: -69px;
+  width: 35px;  
+  height: 35px;
+  background-image: url('../img/circle.svg'); 
+  background-size: contain; 
+  background-repeat: no-repeat; 
+}
+
+
+  .afl-competition, .afl-question {
+    border-radius: 25px;
+    padding: 20px 30px;
+    font-size: 28px;
+  }  
+ 
+  .afl-stage-banner::after {
+    right: -50px;
+    top: 80%;
+    width: 115%;
+  }
+  .afl-competition {
+    left: 40px;
+    top: 22px;
+  }
+.afl-question {
+  left: 0;
+    bottom: 234px;
+}
+.afl-stage-banner {
+    height: 379px;
+  }
+  .afl-regulations-text .afl-btn {
+    margin-top: 40px;
+    margin-left: auto;
+    font-size: 14px;
+    width: 209px;
+  }
+  .afl-regulations {
+    padding: 20px;
+}
+.afl-regulations-text h3 {
+  font-size: 20px;
+}
+.afl-regulations-text p {
+  font-size: 15px;
+  line-height: 32px;
+}
+.afl-trophy-top {
+  align-items: flex-start;
+}
+.afl-trophies {
+  padding: 10px;
+  gap: 10px;
+}
+.afl-trophy {
+  padding: 20px;
+}
+.afl-regulations-popup p, .afl-regulations-popup ul {
+  line-height: 26px;
+}
+
+ .afl-nomination-top div:first-child {
+      
+    }
+
+    .afl-nomination-top > div:first-child {
+  flex: 1 1 auto; 
+  min-width: 0;   
+} 
+
+    .afl-candidates p {
+      font-size: 16px;
+      text-align: center;
+    }
+    .afl-candidate {
+      flex-direction: column;
+      position: relative;
+      padding: 20px;
+    }
+   
+.afl-candidate-description {
+    align-items: center;
+  }
+  .afl-candidate .afl-btn {
+    width: 100%;
+  }
+.afl-prize-bottom .afl-first-prize, .afl-prize-bottom .afl-second-prize { 
+height: 400px;
+}
+.afl-big-prize {
+gap: 10px;
+}
+.afl-big-prize {
+  gap: 10px;
+}
+.afl-first-prize:hover h3, .afl-second-prize:hover h3 {
+  font-size: 46px;
+}
+.afl-first-prize:hover {
+    background-size: 100%;
+    background-position-x: 83px;
+    background-position-y: 234px;
+}
+.afl-prize-bottom .afl-second-prize::before, .afl-prize-bottom .afl-first-prize::before {
+ content: none;
+}
+
+.afl-prize-bottom .afl-second-prize, .afl-prize-bottom .afl-first-prize {
+    z-index: 1;
+    border-radius: 20px;
+  background-size: 100%;
+    background-position-x: 83px;
+    background-position-y: 168px;
+}
+.afl-first-prize h3, .afl-second-prize h3 {
+  font-size: 46px;
+  color: transparent;
+-webkit-text-stroke: 1px #fff;
+text-stroke: 1px #fff;
+}
+.afl-first-prize .afl-prize-name-1, .afl-second-prize .afl-prize-name-1 {
+  opacity: 1;
+  display: block;
+}
+.afl-mob {
+  display: block;
+}
+.afl-mob-item {
+  display: block;
+}
+
+.afl-prize-top .afl-mob-item {
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.afl-prize-top h3.afl-bbb:first-child {
+  display: none;
+}
+.afl-prize-top {
+  height: 500px;
+}
+    .afl-prize-top h3 { 
+      margin-bottom: 13px;
+    }
+    .afl-main-prize {
+      display: none;
+    }
+    .afl-main-prize-2 {
+      display: block;
+    }
+    .afl-prize-top:hover .afl-prize-name {
+      display: none;
+    }
+    .afl-criteria-card h3 {
+      font-size: 25px;
+      width: 83%;
+    }
+    .afl-criteria-card p {
+      font-size: 10px;
+    }
+     .afl-criteria-grid {
+    grid-template-columns: 1fr;
+  }
+  .afl-criteria-title {
+   font-size: 20px;
+        text-align: left;
+        font-weight: 300;
+  }
+  .afl-criteria-grid img {
+    display: none;
+  }
+.afl-container {
+  margin: 10px;
+}
+.afl-banner-title {
+  font-size: 34px;
+  line-height: 42px
+}
+.afl-banner-text {
+  font-size: 16px;
+ line-height: 35px;
+ position: relative;
+ z-index: 2;
+}
+.afl-banner {
+  height: 657px;
+  padding: 100px 40px 160px;
+  border-radius: 0;
+  margin: 0; 
+}
+    .afl-banner img {
+        width: 350px;
+    }
+   
+.afl-ribbon, .afl-ribbon-black {
+  font-size: 25px;
+  padding: 10px 0;
+}
+    /*.afl-ribbon {
+    top: 794px; 
+  }
+  .afl-ribbon-black {
+    top: 830px; 
+  }*/
+  .afl-date {
+    display: none;
+  }
+  .afl-affiliate {
+    margin-top: 80px;
+  }
+  a.afl-banner-button.afl-btn {
+    font-size: 16px;
+    width: 241px
+  }
+  .afl-logo, .afl-nav {
+    display: none;
+  }
+  header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+      .afl-top {
+        padding: 20px 15px;
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: flex-end;
+    }
+    .afl-nav {
+      flex-direction: column;
+    display: flex;
+    align-items: flex-end;
+    padding-right: 70px;
+    padding-top: 190px;
+    gap: 30px;
+    }
+    .afl-popup-overlay[data-popup-target="regulations"].afl-active {
+      width: auto;
+    }
+    #afl-mobileMenu {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 65%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 30px;
+  backdrop-filter: blur(300px);         
+  -webkit-backdrop-filter: blur(300px); 
+}
+
+.afl-mobile-header {
+	display: block;
+}
+.afl-candidates { 
+padding: 40px 20px;
+}
+.afl-nomination-top {
+  padding: 20px;
+}
+.afl-sponsors-items {
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+#afl-mobileMenu.afl-open {
+    overflow: auto; 
+    max-height: 100vh; 
+    
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+#afl-mobileMenu.afl-open::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}
+
+.afl-criteria-block {
+padding: 40px 10px;
+}
+.afl-criteria-card {
+  padding: 10px;
+}
+.afl-card-icon {
+  padding: 10px;
+  right: 10px;
+}
+.afl-colorful-back {
+  background-color: #171818;
+  background-image: none;
+}
+footer {
+  border-top: 1px solid #4D4E53;
+}
+.afl-inside-stages::before {
+  height: 88%;
+}
+.afl-prize-bottom .afl-second-prize {
+  background-image: url('../img/bracelet-prize.webp');
+  background-size: cover;          
+  background-position: right bottom;      
+  background-repeat: no-repeat;
+  z-index: 0;
+  position: relative;
+  background-position-y: 50px;
+  background-size: 100%;
+}
+.afl-prize-bottom div {
+  padding: 20px;
+}
+.afl-prize-top {
+   padding: 20px;
+}
+.afl-prize-bottom .afl-second-prize {
+  background-position-y: 185px;
+        background-size: 60%;
+}
+}
+
+@media (max-width: 620px) {
+    .afl-prize-bottom .afl-second-prize {
+        background-position-y: 220px;
+        background-size: 350px;
+    }
+}
+
+@media (max-width: 450px) {
+.afl-trophy-desc img {
+  width: 100%;
+  height: auto;
+}
+.afl-inside-stages::before {
+  top: 82px;
+}
+}
+
+/* Mobile menu */
+.afl-mobile-header {
+  position: relative;
+  z-index: 999;
+  cursor: pointer;
+}
+
+.afl-lang-menu {
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.3);
+   backdrop-filter: blur(150px);         
+  -webkit-backdrop-filter: blur(150px);
+  border-radius: 50px;
+  padding: 5px 20px;
+  width: fit-content;
+  gap: 20px;
+}
+
+.afl-lang {
+  color: #fffbea;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/*.afl-menu-btn {
+  background-color: #b6ff5c;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.afl-menu-btn .afl-icon {
+  width: 20px;
+  height: 2px;
+  background-color: #000;
+  position: relative;
+}
+
+.afl-menu-btn .afl-icon::before,
+.afl-menu-btn .afl-icon::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  background-color: #000;
+  left: 0;
+}
+
+.afl-menu-btn .afl-icon::before {
+  top: -6px;
+}
+
+.afl-menu-btn .afl-icon::after {
+  top: 6px;
+}*/
+
+.afl-menu-btn {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background-color: #b6ff5c;
+  border: none;
+  padding: 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.afl-menu-btn .afl-lines {
+  position: absolute;
+  height: 2px;
+  background-color: #000;
+  transition: all 0.3s ease;
+}
+
+/* Upper position */
+.afl-line-top {
+  width: 6px;
+  top: 14px;
+  right: 12px;
+}
+
+/* Center position */
+.afl-line-middle {
+  width: 33%;
+  top: 19px;
+  left: 12px;
+}
+
+/* Lower position */
+.afl-line-bottom {
+  width: 6px;
+  top: 24px;
+  left: 12px;
+}
+
+/* Open-state animation */
+.afl-menu-btn.afl-open .afl-line-top {
+    transform: rotate(45deg);
+    top: 18px;
+    left: 12px;
+    right: auto;
+    width: 13px;
+}
+
+.afl-menu-btn.afl-open .afl-line-middle {
+  opacity: 0;
+}
+
+.afl-menu-btn.afl-open .afl-line-bottom {
+    transform: rotate(-45deg);
+    top: 18px;
+    left: 12px;
+    width: 13px;
+}
+
+
+
+#afl-mobileMenu a {
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+/* Open state */
+#afl-mobileMenu.afl-open {
+  display: flex;
+}
+
+.afl-lang {
+  display: block;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.afl-lang::after {
+    content: '';
+    display: block;
+    flex: 0 0 12px;
+    width: 12px;
+    height: 6px;
+    background-image: url(../img/chevron-down.svg);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  
+}
+.afl-lang-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.afl-lang-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 70px;
+  background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(300px);
+    -webkit-backdrop-filter: blur(300px);
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+  width: 60px;
+  text-align: center;
+  z-index: 10;
+  border-radius: 10px;
+}
+
+.afl-lang-dropdown li {
+  padding: 5px;
+  cursor: pointer;
+}
+
+.afl-hidden {
+  display: none;
+}
+
+
+
+
+/* Background images */
+
+.afl-affiliate {
+  position: relative;
+  z-index: 1;
+}
+.afl-affiliate::before {
+  content: "";
+    position: absolute;
+    top: 0;
+    height: 500px;
+    width: 400px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -1;
+    filter: blur(24px);
+    left: -430px;
+     background-image: linear-gradient(rgba(0, 0, 0, 0.4),rgba(0, 0, 0, 0.8)), url('../img/fon2.webp'); 
+}
+
+.afl-affiliate::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+    height: 500px;
+    width: 400px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -1;
+    filter: blur(24px);
+    right: -430px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)), url(../img/fon1.webp);
+}
+
+
+.afl-sponsors h2 {
+  position: relative;
+  z-index: 1;
+}
+.afl-sponsors h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 400px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: -1;
+  filter: blur(24px);
+  left: -370px;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4),rgba(0, 0, 0, 0.8)), url('../img/fon2.webp'); 
+}
+
+.afl-sponsors h2::after {
+  content: "";
+  position: absolute;
+  bottom: -350px;
+  height: 500px;
+  width: 500px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: -1;
+  filter: blur(24px);
+  right: -530px;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)), url('../img/fon3.webp');  
+}
+
+.afl-main-stages {
+  position: relative;
+  z-index: 1;
+}
+
+.afl-main-stages::before {
+  content: "";
+  position: absolute;
+    top: 600px;
+    height: 500px;
+    width: 500px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -1;
+    filter: blur(24px);
+    left: -530px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)), url(../img/fon1.webp);
+}
+
+.afl-main-stages::after {
+  content: "";
+  position: absolute;
+  width: 600px;
+    height: 600px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -1;
+    filter: blur(24px);
+    right: -550px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)), url(../img/fon1.webp);
+    bottom: -300px;
+} 
+
+
+
+
+/* Top block animation */
+
+.afl-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: url('../img/back-top.webp') no-repeat center center;
+  transform-origin: center;
+  opacity: 0.7;
+  transform: scale(2) rotate(0deg);
+  transform-origin: center center; /* Correct axis */
+  will-change: transform; /* Optional optimization */
+  z-index: 0;
+  animation: rotateBackAndForth 20s infinite ease-in-out;
+  background-size: cover;
+}
+
+@keyframes rotateBackAndForth {
+  0% {
+    transform: scale(2) rotate(0deg);
+  }
+  25% {
+    transform: scale(2) rotate(100deg);
+  }
+  50% {
+    transform: scale(2) rotate(0deg);
+  }
+  75% {
+    transform: scale(2) rotate(-100deg);
+  }
+  100% {
+    transform: scale(2) rotate(0deg);
+  }
+}
+
+.afl-first-prize:hover::before, .afl-second-prize:hover::before {
+  backdrop-filter: none; 
+  -webkit-backdrop-filter: none;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.afl-banner::before {
+  z-index: -1;
+}
+
+@media (min-width: 1520px) {
+.afl-banner {
+  max-width: 1880px;
+  margin: 20px 10px 0;
+}
+.afl-head .afl-container {
+  max-width: 1720px;
+}
+.afl-ribbons {
+max-width: 1920px;
+}
+
+}
+@media (min-width: 1720px) { 
+.afl-ribbon, .afl-ribbon-black {
+  font-size: 60px;
+}
+} 
+
+@media (min-width: 1921px) { 
+  .afl-banner {
+  margin: 20px auto 0;
+}
+}
+
+.afl-regulations-desc ul {
+list-style: none;
+    padding-left: 0;
+}
+
+
+
+
+
+@media (max-width: 768px) { 
+
+#afl-mobileMenu.afl-open {
+  justify-content: flex-start;
+}
+.afl-nav {
+  padding-top: 105px;
+}
+
+.afl-top {
+        padding: 0px;
+}
+
+} 
+
+
+
+
+.afl-popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 999999;
+  justify-content: center;
+  align-items: center;
+  pointer-events: all;
+  overflow: auto; 
+  padding-top: 20px;
+}
+
+.afl-popup-overlay.afl-active {
+  display: flex;
+}
+
+.afl-trophy-1 {
+  padding: 40px;
+  border-radius: 20px;
+  background-color: rgba(77, 66, 78, 0.2);
+  backdrop-filter: blur(300px);
+  -webkit-backdrop-filter: blur(300px);
+  max-width: 776px;
+  position: relative;
+  z-index: 999999;
+  opacity: 1;
+  margin: 6px; 
+  overflow: hidden; 
+  top: 0;
+}
+
+body.afl-popup-open {
+  overflow: auto;
+}
+
+.afl-sponsor-popup-desc a {
+  display: flex;
+  justify-content: center;
+  padding: 21px;
+  width: 100%;
+}
+
+.afl-trophy-from-sponsors .afl-popup-overlay {
+  padding-top: 350px;
+}
+/*.afl-popup-overlay[data-popup-target="regulations"] {
+  padding: 5px;
+}
+
+.afl-regulations-block .afl-trophy-1 {
+max-height: calc(100% - 12px); 
+overflow-y: auto;   
+}*/
+
+
+.afl-popup-overlay {
+  display: flex;
+  padding: 5px!important;
+  position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+
+}
+ .afl-trophy-1 {
+  max-height: calc(100% - 12px);
+    overflow-y: auto;
+     scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+ }
+ .afl-trophy-1::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

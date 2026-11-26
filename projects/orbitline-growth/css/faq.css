@@ -1,0 +1,171 @@
+.orb-faq-wrap {
+    margin-top: 88px;
+}
+
+.orb-faq {
+    background-color: #215584;
+}
+
+.orb-faq p {
+    color: #FFF;
+}
+
+.orb-faq h1,
+.orb-faq h2,
+.orb-faq h3,
+.orb-faq h4,
+.orb-faq h5,
+.orb-faq h6 {
+    color: #F1F1F1;
+}
+
+.orb-answersArea {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.orb-drop {
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.6);
+    border-top: 1px solid #333333;
+}
+
+.orb-drop.orb-active {
+    background-color: #333;
+    border-radius: 12px;
+    color: #fff;
+}
+
+.orb-drop.orb-active .orb-optionsHolder {
+    display: block;
+}
+
+.orb-drop .orb-tocDefault {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 16px;
+    cursor: pointer;
+    position: relative;
+    padding: 22px 24px;
+    border-radius: 12px;
+    transition: all 0.3s ease-in-out;
+}
+
+.orb-drop:hover {
+    border-color: transparent;
+}
+
+.orb-drop .orb-tocDefault:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+.orb-drop .orb-tocDefault p {
+    font-weight: 700;
+    font-size: 23px;
+    padding: 0;
+}
+
+.orb-drop .orb-tocDefault p:last-child {
+    margin-bottom: 0;
+}
+
+.orb-drop .orb-faq-icon {
+    width: 14px;
+    height: 14px;
+    background-image: url('../img/ico-plus-faq.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.orb-drop.orb-active .orb-faq-icon {
+    background-image: url('../img/ico-minus-faq.svg');
+}
+
+.orb-drop .orb-optionsHolder {
+    display: none;
+    padding: 0 24px 22px 50px;
+    font-size: 16px;
+    line-height: 120%;
+}
+
+.orb-drop .orb-optionsHolder p {
+    margin-top: 15px;
+}
+
+.orb-drop .orb-optionsHolder p:first-child {
+    margin: 0;
+}
+
+.orb-drop .orb-optionsHolder ul,
+.orb-drop .orb-optionsHolder ol {
+    font-size: 16px;
+    padding-left: 25px;
+}
+
+.orb-small .orb-container {
+    padding: 0 15px;
+    max-width: 1370px;
+}
+
+.orb-drop.orb-anchor-nav {
+    background-color: transparent;
+    overflow: hidden;
+    color: #00426F;
+    margin-top: 0;
+}
+
+.orb-drop.orb-anchor-nav .orb-tocDefault {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    padding: 22px 80px 22px 49px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.orb-drop.orb-anchor-nav .orb-tocDefault:after {
+    width: 14px;
+    height: 9px;
+    right: 49px;
+}
+
+.orb-drop.orb-anchor-nav.orb-active .orb-tocDefault:after {
+    transform: rotate(-90deg);
+}
+
+.orb-article-layout .orb-tocDefault h3 {
+    margin-bottom: 0;
+}
+
+.orb-drop.orb-anchor-nav .orb-optionsHolder {
+    display: none;
+    padding: 22px 80px 22px 49px;
+}
+
+.orb-d-mob {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .orb-drop .orb-tocDefault p {
+        font-size: 16px;
+    }
+
+    .orb-drop .orb-optionsHolder p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 568px) {
+    .orb-drop .orb-optionsHolder p {
+        font-size: 14px;
+    }
+}

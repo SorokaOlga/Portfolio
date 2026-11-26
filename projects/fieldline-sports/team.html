@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Team profile | Fieldline</title>
+  <meta name="description" content="Team news, fixtures, results and league context from Fieldline.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="css/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.classList.add("fontsLoading");
+    document.addEventListener("DOMContentLoaded", () => {
+      Promise.allSettled([400, 500, 600, 700].map(weight =>
+        document.fonts.load(`${weight} 18px Inter`)
+      )).then(() => document.documentElement.classList.remove("fontsLoading"));
+    });
+  </script>
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body class="fld-homePage fld-indexPage">
+  <div class="fld-wrapper">
+    <header class="fld-homeHeader">
+      <div class="fld-container fld-homeHeaderContainer">
+        <a class="fld-homeLogo" href="index.html" aria-label="Fieldline Sports Desk"><img src="img/headerLogo.svg" alt=""></a>
+        <nav class="fld-homeNav" aria-label="Main navigation">
+          <div class="fld-navItem">
+            <a class="fld-navLink" href="#">Predictions</a><button class="fld-navSubmenuToggle" type="button"
+              aria-label="Toggle prediction links" aria-expanded="false" aria-controls="fld-headerPredictionLinks"></button>
+                                      <div class="fld-subMenu" id="fld-headerPredictionLinks" aria-label="Prediction categories">
+              <div class="fld-subMenuSports">
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuFire.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuFireActive.svg" alt=""><div>Editor’s choice</div></a>
+                <a class="fld-subMenuSport fld-hasSubmenu" href="#" aria-haspopup="true" aria-expanded="false" aria-controls="fld-headerFootballPredictions"><img class="fld-subMenuSportIconDefault" src="img/sidebarFootball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarFootballActive.svg" alt=""><div>Football</div></a>
+                <div class="fld-subMenuFlyout" id="fld-headerFootballPredictions" aria-label="Football prediction leagues" aria-hidden="true" inert>
+                  <div class="fld-subMenuFlyoutList">
+                    <a href="#">Premier League Predictions</a>
+                    <a href="#">UEFA Nations League Predictions</a>
+                    <a href="#">AFCON Predictions</a>
+                    <a href="#">Champions League Predictions</a>
+                    <a href="#">Europa League Predictions</a>
+                    <a href="#">Conference League Predictions</a>
+                    <a href="#">Championship Predictions</a>
+                    <a href="#">League One Predictions</a>
+                    <a href="#">LaLiga Predictions</a>
+                    <a href="#">Serie A Predictions</a>
+                    <a href="#">Bundesliga Predictions</a>
+                    <a href="#">Ligue 1 Predictions</a>
+                    <a href="#">Liga Portugal Predictions</a>
+                    <a href="#">Super Lig Predictions</a>
+                    <a href="#">Premier Soccer League Predictions</a>
+                    <a href="#">Kenyan Premier League Predictions</a>
+                  </div>
+                  <div class="fld-subMenuFlyoutScrollbar" aria-hidden="true"><div></div></div>
+                </div>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarHockey.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarHockeyActive.svg" alt=""><div>Hockey</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuTableTennis.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuTableTennisActive.svg" alt=""><div>Table Tennis</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarBasketball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarBasketballActive.svg" alt=""><div>Basketball</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarTennis.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarTennisActive.svg" alt=""><div>Tennis</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarTennis.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarTennisActive.svg" alt=""><div>Tennis</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/sidebarMma.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarMmaActive.svg" alt=""><div>MMA</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuSnooker.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuSnookerActive.svg" alt=""><div>Snooker</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuBaseball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarBaseballActive.svg" alt=""><div>Baseball</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuAmericanFootball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuAmericanFootballActive.svg" alt=""><div>American Football</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuEsports.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuEsportsActive.svg" alt=""><div>Esports</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuVolleyball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/sidebarVolleyballActive.svg" alt=""><div>Volleyball</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuRugby.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuRugbyActive.svg" alt=""><div>Rugby</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuHandball.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuHandballActive.svg" alt=""><div>Handball</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuBoxing.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuBoxingActive.svg" alt=""><div>Boxing</div></a>
+                <a class="fld-subMenuSport" href="#"><img class="fld-subMenuSportIconDefault" src="img/headerMenuCricket.svg" alt=""><img class="fld-subMenuSportIconActive" src="img/headerMenuCricketActive.svg" alt=""><div>Cricket</div></a>
+              </div>
+            </div>
+          </div><a href="#">Form Guides</a> <a href="index.html#fld-newsroom">News</a> <a href="league-table.html">League Tables</a>
+        </nav>
+        <div class="fld-homeActions">
+          <div class="fld-giftPopupAnchor">
+            <a class="fld-iconButton" id="fld-giftButton" href="#" aria-label="Promotions" aria-expanded="false"
+              aria-controls="fld-bonusPopup"></a>
+            <div class="fld-bonusPopup" id="fld-bonusPopup" aria-hidden="true" inert="">
+              <div class="fld-bonusPopupContent">
+                <button class="fld-bonusPopupClose" type="button" aria-label="Close promotion"></button>
+                <div class="fld-bonusPopupOffer">
+                  <img src="img/bonusPopupLogoIndex.svg" alt="">
+                  <div>
+                    Welcome package up to <strong>€1500 +150 FS</strong>
+                  </div>
+                </div><a class="fld-btn fld-bonusPopupAction" href="#">Explore offer</a>
+              </div>
+            </div>
+          </div><a class="fld-iconButton fld-androidButton" href="#" aria-label="Android app"></a> <a
+            class="fld-btn fld-headerJoin" href="#">Join</a>
+          <div class="fld-headerSearch" id="fld-headerSearch">
+            <a class="fld-iconButton" id="fld-searchButton" href="#" aria-label="Search" aria-expanded="false"
+              aria-controls="fld-searchPanel"></a>
+            <div class="fld-searchField">
+              <input id="fld-siteSearchInput" type="search" placeholder="Search for teams, leagues..." autocomplete="off"
+                aria-label="Search for teams, leagues and news"> <button class="fld-searchClear" id="fld-searchClear"
+                type="button" aria-label="Clear search"></button>
+            </div>
+            <div class="fld-searchPanel" id="fld-searchPanel" aria-hidden="true">
+              <div class="fld-searchResults" id="fld-searchResults">
+                <div class="fld-searchResultGroup" data-search-group="">
+                  <div class="fld-searchGroupTitle">
+                    Teams
+                  </div>
+                  <div class="fld-searchGroupItems">
+                    <a class="fld-searchResultItem fld-isHighlighted" href="team-hub.html"
+                      data-search="manchester city man city"><span class="fld-searchResultCopy"><img
+                          src="img/searchManCity.webp" alt=""><span>Manchester City</span></span></a> <a
+                      class="fld-searchResultItem" href="team-hub.html" data-search="man city u21"><span
+                        class="fld-searchResultCopy"><img src="img/searchManCity.webp" alt=""><span>Man City
+                          U21</span></span></a>
+                  </div>
+                </div>
+                <div class="fld-searchResultGroup" data-search-group="">
+                  <div class="fld-searchGroupTitle">
+                    Competitions
+                  </div>
+                  <div class="fld-searchGroupItems">
+                    <a class="fld-searchResultItem" href="team-hub.html" data-search="major league soccer mls"><span
+                        class="fld-searchResultCopy"><img src="img/searchMls.webp" alt=""><span>Major League Soccer
+                          (MLS)</span></span></a> <a class="fld-searchResultItem" href="team-hub.html"
+                      data-search="manitoba junior hockey league"><span class="fld-searchResultCopy"><img
+                          src="img/searchHockey.webp" alt=""><span>Manitoba Junior Hockey
+                          League...</span></span></a> <a class="fld-searchResultItem" href="team-hub.html"
+                      data-search="madrid open"><span class="fld-searchResultCopy"><img src="img/searchMadrid.webp"
+                          alt=""><span>Madrid
+                          Open</span></span></a>
+                  </div>
+                </div>
+                <div class="fld-searchResultGroup" data-search-group="">
+                  <div class="fld-searchGroupTitle">
+                    News
+                  </div>
+                  <div class="fld-searchGroupItems">
+                    <a class="fld-searchResultItem fld-searchNewsItem" href="index.html#fld-newsroom"
+                      data-search="manchester united look to bounce back 21 oct 2026 football"><span
+                        class="fld-searchResultCopy"><img src="img/searchNews.webp" alt=""><span><span
+                            class="fld-searchNewsTitle">Manchester United Look to Boun...</span><small>21 Oct 2026 ·
+                            Football</small></span></span></a>
+                  </div>
+                </div>
+              </div>
+              <div class="fld-searchResultsFooter" hidden>
+                <button class="fld-btn fld-searchViewAll" type="button">View all results</button>
+                <div class="fld-searchMatchCount" aria-live="polite"></div>
+              </div>
+              <div class="fld-searchEmpty" role="status" hidden>No results found</div>
+            </div>
+          </div>
+          <div class="fld-languageMenu" id="fld-languageMenu">
+            <button class="fld-langButton fld-hasArrow" id="fld-languageButton" type="button" aria-expanded="false"
+              aria-controls="fld-languageList"><img class="fld-languageFlag" src="img/language-en.webp" alt=""> <strong
+                id="fld-languageValue">en</strong> </button>
+            <div class="fld-languageList" id="fld-languageList">
+              <a class="fld-active" href="#" data-language="en"><img class="fld-languageOptionFlag" src="img/language-en.webp"
+                  alt=""><span>EN</span></a> <a href="#" data-language="fr"><img class="fld-languageOptionFlag"
+                  src="img/language-fr.webp" alt=""><span>FR</span></a> <a href="#" data-language="ar"><img class="fld-languageOptionFlag" src="img/language-ar.webp" alt=""><span>AR</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="fld-mainContent">
+      <div class="fld-container fld-homeShell">
+        <aside class="fld-leftRail">
+          <section class="fld-panel" data-mobile-sidebar-panel="sports">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">
+                Sports
+              </div>
+            </div>
+            <div class="fld-panelContent">
+              <button class="fld-sportRow fld-sidebarToggle fld-active fld-open" type="button" aria-expanded="true">
+                <div class="fld-sport fld-active"><img class="fld-sportIconDefault"
+                    src="img/sidebarFootball.svg" alt=""><img class="fld-sportIconActive"
+                    src="img/sidebarFootballActive.svg" alt=""> Football</div>
+                <div class="fld-sportArrow fld-open" aria-hidden="true"></div>
+              </button>
+              <div class="fld-leagueList fld-sidebarSubmenu fld-open">
+                <a href="#"><img src="img/team1.webp" alt=""> Premier League</a> <a href="#"><img src="img/team2.webp"
+                    alt=""> La Liga</a> <a href="#"><img src="img/team3.webp" alt=""> Serie A</a> <a href="#"><img
+                    src="img/team4.webp" alt=""> Bundesliga</a> <a href="#"><img src="img/team5.webp" alt=""> Champions
+                  League</a>
+              </div>
+              <button class="fld-sportRow fld-sidebarToggle" type="button" aria-expanded="false">
+                <div class="fld-sport"><img class="fld-sportIconDefault"
+                    src="img/sidebarBasketball.svg" alt=""><img class="fld-sportIconActive"
+                    src="img/sidebarBasketballActive.svg" alt=""> Basketball</div>
+                <div class="fld-sportArrow" aria-hidden="true"></div>
+              </button>
+              <div class="fld-leagueList fld-sidebarSubmenu">
+                <a href="#">NBA</a><a href="#">EuroLeague</a><a href="#">ACB</a>
+              </div>
+              <button class="fld-sportRow fld-sidebarToggle" type="button" aria-expanded="false">
+                <div class="fld-sport"><img class="fld-sportIconDefault" src="img/sidebarTennis.svg"
+                    alt=""><img class="fld-sportIconActive" src="img/sidebarTennisActive.svg" alt=""> Tennis</div>
+                <div class="fld-sportArrow" aria-hidden="true"></div>
+              </button>
+              <div class="fld-leagueList fld-sidebarSubmenu">
+                <a href="#">ATP Tour</a><a href="#">WTA Tour</a><a href="#">Grand Slam</a>
+              </div>
+              <button class="fld-sportRow fld-sidebarToggle" type="button" aria-expanded="false">
+                <div class="fld-sport"><img class="fld-sportIconDefault" src="img/sidebarHockey.svg"
+                    alt=""><img class="fld-sportIconActive" src="img/sidebarHockeyActive.svg" alt=""> Ice Hockey</div>
+                <div class="fld-sportArrow" aria-hidden="true"></div>
+              </button>
+              <div class="fld-leagueList fld-sidebarSubmenu">
+                <a href="#">NHL</a><a href="#">KHL</a><a href="#">IIHF</a>
+              </div>
+              <button class="fld-sportRow fld-sidebarToggle" type="button" aria-expanded="false">
+                <div class="fld-sport"><img class="fld-sportIconDefault"
+                    src="img/sidebarVolleyball.svg" alt=""><img class="fld-sportIconActive"
+                    src="img/sidebarVolleyballActive.svg" alt=""> Volleyball</div>
+                <div class="fld-sportArrow" aria-hidden="true"></div>
+              </button>
+              <div class="fld-leagueList fld-sidebarSubmenu">
+                <a href="#">Nations League</a><a href="#">Champions League</a>
+              </div>
+              <button class="fld-sportRow fld-sidebarToggle" type="button" aria-expanded="false">
+                <div class="fld-sport"><img class="fld-sportIconDefault" src="img/sidebarMma.svg"
+                    alt=""><img class="fld-sportIconActive" src="img/sidebarMmaActive.svg" alt="">
+                  MMA</div>
+                <div class="fld-sportArrow" aria-hidden="true"></div>
+              </button>
+              <div class="fld-leagueList fld-sidebarSubmenu">
+                <a href="#">UFC</a><a href="#">Bellator</a><a href="#">PFL</a>
+              </div>
+              <button class="fld-sportRow fld-sidebarToggle" type="button" aria-expanded="false">
+                <div class="fld-sport"><img class="fld-sportIconDefault"
+                    src="img/sidebarBaseball.svg" alt=""><img class="fld-sportIconActive"
+                    src="img/sidebarBaseballActive.svg" alt=""> Baseball</div>
+                <div class="fld-sportArrow" aria-hidden="true"></div>
+              </button>
+              <div class="fld-leagueList fld-sidebarSubmenu">
+                <a href="#">MLB</a><a href="#">NPB</a><a href="#">KBO League</a>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <section class="fld-contentColumn">
+          <nav class="fld-breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-current="page">Predictions</span>
+          </nav>
+          <section class="fld-prime-panel" aria-label="Promotions">
+            <div class="swiper" id="fld-mainSlider">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <div class="fld-primeSlide fld-leftBanner">
+                    <img class="fld-primeSlideBackground" src="img/fieldlineHero.webp" alt="">
+                    <div class="fld-intro-content">
+                      <div class="fld-promoHeading">
+                        <div class="fld-promoTitleAccent">
+                          matchday notes
+                        </div>
+                        <div class="fld-promoTitleLight">
+                          preview the
+                        </div>
+                        <div class="fld-promoTitleStrong">
+                          big fixtures
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="fld-primeSlide fld-leftBanner">
+                    <img class="fld-primeSlideBackground" src="img/fieldlineHero.webp" alt="">
+                    <div class="fld-intro-content">
+                      <div class="fld-promoHeading">
+                        <div class="fld-promoTitleAccent">
+                          form guide
+                        </div>
+                        <div class="fld-promoTitleLight">
+                          follow the
+                        </div>
+                        <div class="fld-promoTitleStrong">
+                          key trends
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="swiper-slide">
+                  <div class="fld-primeSlide fld-leftBanner">
+                    <img class="fld-primeSlideBackground" src="img/fieldlineHero.webp" alt="">
+                    <div class="fld-intro-content">
+                      <div class="fld-promoHeading">
+                        <div class="fld-promoTitleAccent">
+                          weekly recap
+                        </div>
+                        <div class="fld-promoTitleLight">
+                          track your
+                        </div>
+                        <div class="fld-promoTitleStrong">
+                          favorite teams
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-pagination" aria-label="Promotion slide navigation"></div><button
+                class="fld-sliderArrow fld-sliderArrowPrev" type="button" aria-label="Previous promotion"></button> <button
+                class="fld-sliderArrow fld-sliderArrowNext" type="button" aria-label="Next promotion"></button>
+            </div>
+          </section>
+
+          <section class="fld-contentSection">
+            <div class="fld-promocodeInfo">
+              <div class="fld-predictionSectionHeader">
+                Your Fieldline match code
+              </div>
+              <div class="fld-promocodeSubtitle">
+                Save your weekly reading list
+              </div>
+            </div>
+            <div class="fld-promocodeActions">
+              <button class="fld-promocodeButton" type="button" data-promocode="FIELDLINE26"><strong>FIELDLINE26</strong>
+                <i aria-live="polite">Copied</i></button> <a class="fld-btn fld-promocodeClaim" href="#">Explore offer</a>
+            </div>
+          </section>
+
+          <section class="fld-mobileLeagueCards" aria-label="Popular leagues">
+            <div class="fld-mobileLeagueCardsTrack">
+              <a class="fld-mobileLeagueCard" href="#">
+                <img class="fld-mobileLeagueWatermark" alt="" aria-hidden="true">
+                <span class="fld-mobileLeagueIcon"><img class="fld-mobileLeagueLogo" src="img/predictionsPremier.webp"
+                    alt=""></span>
+                <span class="fld-mobileLeagueName">Premier League</span>
+              </a>
+              <a class="fld-mobileLeagueCard" href="#">
+                <img class="fld-mobileLeagueWatermark" alt="" aria-hidden="true">
+                <span class="fld-mobileLeagueIcon"><img class="fld-mobileLeagueLogo" src="img/predictionsLaLiga.webp"
+                    alt=""></span>
+                <span class="fld-mobileLeagueName">La Liga</span>
+              </a>
+              <a class="fld-mobileLeagueCard" href="#">
+                <img class="fld-mobileLeagueWatermark" alt="" aria-hidden="true">
+                <span class="fld-mobileLeagueIcon"><img class="fld-mobileLeagueLogo fld-mobileLeagueLogoSerie"
+                    src="img/bettingTipsSerieA.webp" alt=""></span>
+                <span class="fld-mobileLeagueName">Serie A</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="fld-contentSection fld-leagueOverview fld-teamOverviewSection" id="fld-team-overview" aria-label="Real Madrid overview">
+            <div class="fld-teamOverviewHeading">
+              <img class="fld-teamOverviewBadge" src="img/bettingTipsRealMadrid.webp" alt="" width="90" height="90">
+              <div class="fld-teamOverviewDetails">
+                <div class="fld-teamOverviewTitle">Real Madrid</div>
+                <dl class="fld-teamOverviewFacts">
+                  <div class="fld-teamOverviewFact">
+                    <dt>Country:</dt>
+                    <dd><div class="fld-teamOverviewFlag" aria-hidden="true">🇪🇸</div> Spain</dd>
+                  </div>
+                  <div class="fld-teamOverviewFact">
+                    <dt>Stadium:</dt>
+                    <dd>Santiago Bernabéu (Madrid)</dd>
+                  </div>
+                  <div class="fld-teamOverviewFact">
+                    <dt>Capacity:</dt>
+                    <dd>83,186</dd>
+                  </div>
+                  <div class="fld-teamOverviewFact">
+                    <dt>Coach:</dt>
+                    <dd>José Mourinho</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <nav class="fld-singleMatchNav fld-teamOverviewNav" role="tablist" aria-label="Real Madrid sections">
+              <button class="fld-active" id="fld-team-overview-tab" type="button" role="tab" aria-selected="true" aria-controls="fld-team-overview-panel" data-team-tab="overview">Overview</button>
+              <button id="fld-team-news-tab" type="button" role="tab" aria-selected="false" aria-controls="fld-team-overview-panel" data-team-tab="news">News</button>
+              <button id="fld-team-results-tab" type="button" role="tab" aria-selected="false" aria-controls="fld-team-overview-panel" data-team-tab="results">Results</button>
+              <button id="fld-team-calendar-tab" type="button" role="tab" aria-selected="false" aria-controls="fld-team-overview-panel" data-team-tab="calendar">Calendar</button>
+              <button id="fld-team-table-tab" type="button" role="tab" aria-selected="false" aria-controls="fld-team-overview-panel" data-team-tab="table">Table</button>
+              <button id="fld-team-transfers-tab" type="button" role="tab" aria-selected="false" aria-controls="fld-team-overview-panel" data-team-tab="transfers">Transfers</button>
+              <button id="fld-team-squad-tab" type="button" role="tab" aria-selected="false" aria-controls="fld-team-overview-panel" data-team-tab="squad">Squad</button>
+            </nav>
+          </section>
+
+          <section class="fld-contentSection fld-teamOverviewTabPanel fld-leagueOverview" id="fld-team-overview-panel" role="tabpanel" aria-labelledby="fld-team-overview-tab" data-team-panel="overview">
+            <div class="fld-teamOverviewContent">
+              <section class="fld-teamOverviewDataSection fld-teamOverviewToday" aria-label="Today">
+                <div class="fld-predictionSectionHeader">Today</div>
+                <div class="fld-leagueRound fld-leagueCalendar">
+                  <div class="fld-teamOverviewCompetitionHeading">
+                    <div class="fld-teamOverviewCompetitionInfo">
+                      <img src="img/teamEuropeFlag.webp" width="22" height="22" alt="">
+                      <div class="fld-teamOverviewCompetitionName"><div>Europe:</div><div>Champions League</div><div>League Phase</div></div>
+                    </div>
+                    <a class="fld-teamOverviewSeeAll" href="league-table.html">See All Table</a>
+                  </div>
+                  <div class="fld-leagueMatches">
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture">
+                      <a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="AEK Athens versus Real Madrid, 17 Oct, 19:00">
+                        <div class="fld-leagueMatchDate">17 Oct, 19:00</div>
+                        <div class="fld-leagueCalendarTeams">
+                          <div class="fld-leagueCalendarTeam"><img src="img/teamAekAthens.webp" width="22" height="22" alt=""><div>AEK Athens</div></div>
+                          <div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" width="22" height="22" alt=""><div>Real Madrid</div></div>
+                        </div>
+                        <div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div>
+                      </a>
+                      <button class="fld-todayFavoriteToggle" type="button" aria-label="Add AEK Athens versus Real Madrid to favourites" aria-pressed="false"></button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="fld-teamOverviewDataSection fld-teamOverviewSchedule" aria-label="Schedule">
+                <div class="fld-predictionSectionHeader">Schedule</div>
+                <div class="fld-leagueRound">
+                  <div class="fld-teamOverviewCompetitionHeading">
+                    <div class="fld-teamOverviewCompetitionInfo"><img src="img/teamSpainFlag.webp" width="22" height="22" alt=""><div class="fld-teamOverviewCompetitionName"><div>SPAIN:</div><div>La Liga</div></div></div>
+                    <a class="fld-teamOverviewSeeAll" href="league-table.html">See All Table</a>
+                  </div>
+                  <div class="fld-leagueMatches">
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="Valencia versus Real Madrid, 18 Oct, 19:00"><div class="fld-leagueMatchDate">18 Oct, 19:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamValencia.webp" alt=""><div>Valencia</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add Valencia versus Real Madrid to favourites" aria-pressed="false"></button></div>
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="Real Madrid versus Celta Vigo, 19 Oct, 22:00"><div class="fld-leagueMatchDate">19 Oct, 22:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamCeltaVigo.webp" alt=""><div>Celta Vigo</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add Real Madrid versus Celta Vigo to favourites" aria-pressed="false"></button></div>
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="PSV Eindhoven versus Real Madrid, 22 Oct, 22:30"><div class="fld-leagueMatchDate">22 Oct, 22:30</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamPsvEindhoven.webp" alt=""><div>PSV Eindhoven</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add PSV Eindhoven versus Real Madrid to favourites" aria-pressed="false"></button></div>
+                  </div>
+                </div>
+                <div class="fld-leagueRound">
+                  <div class="fld-teamOverviewCompetitionHeading"><div class="fld-teamOverviewCompetitionInfo"><img src="img/teamEuropeFlag.webp" width="22" height="22" alt=""><div class="fld-teamOverviewCompetitionName"><div>Europe:</div><div>Champions League</div><div>League Phase</div></div></div><a class="fld-teamOverviewSeeAll" href="league-table.html">See All Table</a></div>
+                  <div class="fld-leagueMatches">
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="Real Madrid versus Celta Vigo, 19 Oct, 22:00"><div class="fld-leagueMatchDate">19 Oct, 22:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamCeltaVigo.webp" alt=""><div>Celta Vigo</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add Real Madrid versus Celta Vigo to favourites" aria-pressed="false"></button></div>
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="PSV Eindhoven versus Real Madrid, 22 Oct, 22:30"><div class="fld-leagueMatchDate">22 Oct, 22:30</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamPsvEindhoven.webp" alt=""><div>PSV Eindhoven</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add PSV Eindhoven versus Real Madrid to favourites" aria-pressed="false"></button></div>
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="Valencia versus Real Madrid, 24 Oct, 19:00"><div class="fld-leagueMatchDate">24 Oct, 19:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamValencia.webp" alt=""><div>Valencia</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add Valencia versus Real Madrid to favourites" aria-pressed="false"></button></div>
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="PSV Eindhoven versus Real Madrid, 22 Oct, 22:30"><div class="fld-leagueMatchDate">22 Oct, 22:30</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamPsvEindhoven.webp" alt=""><div>PSV Eindhoven</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add PSV Eindhoven versus Real Madrid to favourites" aria-pressed="false"></button></div>
+                  </div>
+                </div>
+                <div class="fld-leagueRound">
+                  <div class="fld-teamOverviewCompetitionHeading"><div class="fld-teamOverviewCompetitionInfo"><img src="img/teamSpainFlag.webp" width="22" height="22" alt=""><div class="fld-teamOverviewCompetitionName"><div>SPAIN:</div><div>La Liga</div></div></div><a class="fld-teamOverviewSeeAll" href="league-table.html">See All Table</a></div>
+                  <div class="fld-leagueMatches">
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="Valencia versus Real Madrid, 18 Oct, 19:00"><div class="fld-leagueMatchDate">18 Oct, 19:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamValencia.webp" alt=""><div>Valencia</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add Valencia versus Real Madrid to favourites" aria-pressed="false"></button></div>
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="Real Madrid versus Celta Vigo, 19 Oct, 22:00"><div class="fld-leagueMatchDate">19 Oct, 22:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamCeltaVigo.webp" alt=""><div>Celta Vigo</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add Real Madrid versus Celta Vigo to favourites" aria-pressed="false"></button></div>
+                  </div>
+                </div>
+                <div class="fld-leagueRound">
+                  <div class="fld-teamOverviewCompetitionHeading"><div class="fld-teamOverviewCompetitionInfo"><img src="img/teamEuropeFlag.webp" width="22" height="22" alt=""><div class="fld-teamOverviewCompetitionName"><div>Europe:</div><div>Champions League</div><div>League Phase</div></div></div><a class="fld-teamOverviewSeeAll" href="league-table.html">See All Table</a></div>
+                  <div class="fld-leagueMatches">
+                    <div class="fld-leagueMatchRow fld-leagueCalendarRow fld-teamOverviewFixture"><a class="fld-leagueCalendarMatch fld-teamOverviewCalendarMatch" href="match-preview.html" aria-label="Real Madrid versus Celta Vigo, 19 Oct, 22:00"><div class="fld-leagueMatchDate">19 Oct, 22:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamCeltaVigo.webp" alt=""><div>Celta Vigo</div></div></div><div class="fld-teamOverviewMatchActionGroup"><div class="fld-leagueCalendarScore">—</div><div class="fld-leaguePrediction">Prediction</div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add Real Madrid versus Celta Vigo to favourites" aria-pressed="false"></button></div>
+                  </div>
+                </div>
+                <button class="fld-btn fld-hubShowMore" type="button">Show More Matches</button>
+              </section>
+
+              <section class="fld-teamOverviewDataSection fld-teamOverviewNews" aria-label="News">
+                <div class="fld-predictionSectionHeader">News</div>
+                <div class="fld-newsCardGrid">
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">Alcaraz Continues His Impressive Winning Streak as He Prepares for the Upcoming Major Tournament...</div></a>
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">NHL Contenders Gear Up for a Highly Anticipated Showdown as the Rivalry Reaches Its Peak...</div></a>
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">Lakers Reveal Their Strategic Plans and Key Priorities Ahead of the Start of the New NBA Season...</div></a>
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">Alcaraz Maintains Outstanding Form and Builds Momentum Ahead of His Next Major Championship...</div></a>
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">Lakers Coaching Staff Unveil Their Game Plan and Expectations for the Upcoming NBA Season...</div></a>
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">Alcaraz Continues His Impressive Winning Streak as He Prepares for the Upcoming Major Tournament...</div></a>
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">NHL Contenders Gear Up for a Highly Anticipated Showdown as the Rivalry Reaches Its Peak...</div></a>
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">Lakers Reveal Their Strategic Plans and Key Priorities Ahead of the Start of the New NBA Season...</div></a>
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">Alcaraz Maintains Outstanding Form and Builds Momentum Ahead of His Next Major Championship...</div></a>
+                  <a class="fld-newsCard" href="index.html#fld-newsroom"><div class="fld-newsCardMeta"><div>22 Oct, 09:00</div><div class="fld-newsCardDivider" aria-hidden="true"></div><div class="fld-newsCardCategory">Football</div></div><div class="fld-newsCardTitle">Lakers Coaching Staff Unveil Their Game Plan and Expectations for the Upcoming NBA Season...</div></a>
+                </div>
+                <button class="fld-btn fld-hubShowMore" type="button">Show More News</button>
+              </section>
+
+              <section class="fld-teamOverviewDataSection fld-teamOverviewResults fld-leagueResults" aria-label="Last results">
+                <div class="fld-predictionSectionHeader">Last Results</div>
+                <div class="fld-leagueRound fld-teamOverviewResultLeague">
+                  <div class="fld-teamOverviewCompetitionHeading"><div class="fld-teamOverviewCompetitionInfo"><img src="img/teamSpainFlag.webp" width="22" height="22" alt=""><div class="fld-teamOverviewCompetitionName"><div>SPAIN:</div><div>La Liga</div></div></div><a class="fld-teamOverviewSeeAll" href="league-table.html">See All Table</a></div>
+                  <div class="fld-leagueMatches">
+                    <div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">18 Oct, 19:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamValencia.webp" alt=""><div>Valencia</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">1-0</div><div class="fld-teamOverviewResultStatus fld-isWin" role="img" aria-label="Win"></div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add match to favourites" aria-pressed="false"></button></div>
+                    <div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">19 Oct, 22:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamCeltaVigo.webp" alt=""><div>Celta Vigo</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">2-2</div><div class="fld-teamOverviewResultStatus fld-isDraw" role="img" aria-label="Draw"></div></div></a><button class="fld-todayFavoriteToggle fld-isFavorite" type="button" aria-label="Remove match from favourites" aria-pressed="true"></button></div>
+                    <div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">22 Oct, 22:30</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamPsvEindhoven.webp" alt=""><div>PSV Eindhoven</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">3-2</div><div class="fld-teamOverviewResultStatus fld-isLoss" role="img" aria-label="Loss"></div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add match to favourites" aria-pressed="false"></button></div>
+                  </div>
+                </div>
+                <div class="fld-leagueRound"><div class="fld-teamOverviewCompetitionHeading"><div class="fld-teamOverviewCompetitionInfo"><img src="img/teamEuropeFlag.webp" width="22" height="22" alt=""><div class="fld-teamOverviewCompetitionName"><div>Europe:</div><div>Champions League</div><div>League Phase</div></div></div><a class="fld-teamOverviewSeeAll" href="league-table.html">See All Table</a></div><div class="fld-leagueMatches">
+                  <div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">19 Oct, 22:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamCeltaVigo.webp" alt=""><div>Celta Vigo</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">0-2</div><div class="fld-teamOverviewResultStatus fld-isLoss" role="img" aria-label="Loss"></div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add match to favourites" aria-pressed="false"></button></div>
+                  <div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">18 Oct, 19:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamValencia.webp" alt=""><div>Valencia</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">1-0</div><div class="fld-teamOverviewResultStatus fld-isWin" role="img" aria-label="Win"></div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add match to favourites" aria-pressed="false"></button></div>
+                  <div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">19 Oct, 22:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamCeltaVigo.webp" alt=""><div>Celta Vigo</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">2-2</div><div class="fld-teamOverviewResultStatus fld-isDraw" role="img" aria-label="Draw"></div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add match to favourites" aria-pressed="false"></button></div>
+                  <div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">22 Oct, 22:30</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamPsvEindhoven.webp" alt=""><div>PSV Eindhoven</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">3-2</div><div class="fld-teamOverviewResultStatus fld-isLoss" role="img" aria-label="Loss"></div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add match to favourites" aria-pressed="false"></button></div>
+                </div></div>
+                <div class="fld-leagueRound"><div class="fld-teamOverviewCompetitionHeading"><div class="fld-teamOverviewCompetitionInfo"><img src="img/teamSpainFlag.webp" width="22" height="22" alt=""><div class="fld-teamOverviewCompetitionName"><div>SPAIN:</div><div>La Liga</div></div></div><a class="fld-teamOverviewSeeAll" href="league-table.html">See All Table</a></div><div class="fld-leagueMatches">
+                  <div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">18 Oct, 19:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamValencia.webp" alt=""><div>Valencia</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">1-0</div><div class="fld-teamOverviewResultStatus fld-isWin" role="img" aria-label="Win"></div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add match to favourites" aria-pressed="false"></button></div>
+                  <div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">19 Oct, 22:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamCeltaVigo.webp" alt=""><div>Celta Vigo</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">2-2</div><div class="fld-teamOverviewResultStatus fld-isDraw" role="img" aria-label="Draw"></div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add match to favourites" aria-pressed="false"></button></div>
+                </div></div>
+                <div class="fld-leagueRound"><div class="fld-teamOverviewCompetitionHeading"><div class="fld-teamOverviewCompetitionInfo"><img src="img/teamEuropeFlag.webp" width="22" height="22" alt=""><div class="fld-teamOverviewCompetitionName"><div>Europe:</div><div>Champions League</div><div>League Phase</div></div></div><a class="fld-teamOverviewSeeAll" href="league-table.html">See All Table</a></div><div class="fld-leagueMatches"><div class="fld-teamOverviewResultFixture"><a class="fld-leagueMatchRow fld-teamOverviewResultRow" href="#"><div class="fld-leagueMatchDate">19 Oct, 22:00</div><div class="fld-leagueCalendarTeams"><div class="fld-leagueCalendarTeam"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-leagueCalendarTeam"><img src="img/teamCeltaVigo.webp" alt=""><div>Celta Vigo</div></div></div><div class="fld-teamOverviewResultScore"><div class="fld-leagueMatchScore">0-2</div><div class="fld-teamOverviewResultStatus fld-isLoss" role="img" aria-label="Loss"></div></div></a><button class="fld-todayFavoriteToggle" type="button" aria-label="Add match to favourites" aria-pressed="false"></button></div></div></div>
+                <button class="fld-btn fld-hubShowMore" type="button">Show More Matches</button>
+              </section>
+
+              <section class="fld-teamOverviewDataSection fld-teamOverviewTableSection fld-leagueOverview fld-leagueStats" aria-label="Table">
+                <div class="fld-predictionSectionHeader">Table</div>
+                <div class="fld-leagueOverviewTabs" role="group" aria-label="Table statistics">
+                  <button class="fld-leagueOverviewTab fld-active" type="button" aria-pressed="true" data-stats-view="table">Table</button><button class="fld-leagueOverviewTab" type="button" aria-pressed="false" data-stats-view="form">Form</button><button class="fld-leagueOverviewTab" type="button" aria-pressed="false" data-stats-view="over-under">Over/ Under</button><button class="fld-leagueOverviewTab" type="button" aria-pressed="false" data-stats-view="htft">HT/FT</button><button class="fld-leagueOverviewTab" type="button" aria-pressed="false" data-stats-view="top-scores">Top Scores</button>
+                </div>
+                <div class="fld-leagueStatsThresholds" role="group" aria-label="Goals threshold" hidden>
+                  <button class="fld-leagueOverviewTab fld-leagueStatsThreshold" type="button" aria-pressed="false" data-stats-threshold="0.5">0.5</button><button class="fld-leagueOverviewTab fld-leagueStatsThreshold" type="button" aria-pressed="false" data-stats-threshold="1.5">1.5</button><button class="fld-leagueOverviewTab fld-leagueStatsThreshold" type="button" aria-pressed="false" data-stats-threshold="2.5">2.5</button><button class="fld-leagueOverviewTab fld-leagueStatsThreshold fld-active" type="button" aria-pressed="true" data-stats-threshold="3.5">3.5</button><button class="fld-leagueOverviewTab fld-leagueStatsThreshold" type="button" aria-pressed="false" data-stats-threshold="4.5">4.5</button><button class="fld-leagueOverviewTab fld-leagueStatsThreshold" type="button" aria-pressed="false" data-stats-threshold="5.5">5.5</button><button class="fld-leagueOverviewTab fld-leagueStatsThreshold" type="button" aria-pressed="false" data-stats-threshold="6.5">6.5</button>
+                </div>
+                <div class="fld-leagueStatsPanel">
+                  <div class="fld-standingsContent fld-leagueStatsContent fld-teamOverviewTable" role="region" aria-label="Real Madrid statistics table" tabindex="0">
+                    <div class="fld-standingsTable" role="table" aria-label="Real Madrid league table">
+                      <div class="fld-standingsHeader" role="row"><div role="columnheader">#</div><div role="columnheader" class="fld-standingsTeam">Team</div><div class="fld-standingsNumber" role="columnheader">P</div><div class="fld-standingsNumber" role="columnheader">W</div><div class="fld-standingsNumber" role="columnheader">D</div><div class="fld-standingsNumber" role="columnheader">L</div><div class="fld-standingsNumber" role="columnheader">G</div><div class="fld-standingsNumber" role="columnheader">GD</div><div class="fld-standingsNumber" role="columnheader">Pts</div><div role="columnheader">Form</div></div>
+                      <div class="fld-standingsRows" role="rowgroup">
+                        <a class="fld-standingsRow" href="#" aria-label="View Man City statistics" data-stats-home='[5,3,1,1,"7:3","+4",10,"WDLWW"]' data-stats-away='[4,2,0,2,"6:4","+2",6,"LLWW"]' data-stats-htft='["5","1","0","3","1","1","1","2","4","0","5"]' data-stats-highlights='[3]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">1</div><div class="fld-standingsTeam" role="cell"><img src="img/standingsManCity.webp" alt=""><div>Man City</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">7</div><div class="fld-standingsNumber" role="cell">1</div><div class="fld-standingsNumber" role="cell">2</div><div class="fld-standingsNumber" role="cell">17:3</div><div class="fld-standingsNumber" role="cell">+14</div><div class="fld-standingsNumber" role="cell">22</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isWin"></div><div class="fld-isWin"></div><div class="fld-isLoss"></div><div class="fld-isWin"></div><div class="fld-isDraw"></div></div></div></a>
+                        <a class="fld-standingsRow" href="#" aria-label="View Arsenal statistics" data-stats-home='[5,3,2,0,"9:2","+7",11,"DWWDW"]' data-stats-away='[4,3,0,1,"6:2","+4",9,"WWLW"]' data-stats-htft='["5","1","0","3","1","1","1","2","3","0","15"]' data-stats-highlights='[6]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">2</div><div class="fld-standingsTeam" role="cell"><img src="img/standingsArsenal.webp" alt=""><div>Arsenal</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">5</div><div class="fld-standingsNumber" role="cell">3</div><div class="fld-standingsNumber" role="cell">1</div><div class="fld-standingsNumber" role="cell">19:1</div><div class="fld-standingsNumber" role="cell">+8</div><div class="fld-standingsNumber" role="cell">20</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isWin"></div><div class="fld-isWin"></div><div class="fld-isDraw"></div><div class="fld-isLoss"></div><div class="fld-isWin"></div></div></div></a>
+                        <a class="fld-standingsRow" href="#" aria-label="View Real Madrid statistics" data-stats-home='[5,2,1,2,"7:5","+2",7,"LLWWD"]' data-stats-away='[4,0,2,2,"3:6","-3",2,"LDDL"]' data-stats-htft='["5","1","2","3","1","0","0","2","4","0","5"]' data-stats-highlights='[]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">3</div><div class="fld-standingsTeam" role="cell"><img src="img/teamRealMadrid.webp" alt=""><div>Real Madrid</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">5</div><div class="fld-standingsNumber" role="cell">1</div><div class="fld-standingsNumber" role="cell">2</div><div class="fld-standingsNumber" role="cell">15:5</div><div class="fld-standingsNumber" role="cell">+5</div><div class="fld-standingsNumber" role="cell">17</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isWin"></div><div class="fld-isLoss"></div><div class="fld-isWin"></div><div class="fld-isDraw"></div><div class="fld-isWin"></div></div></div></a>
+                        <a class="fld-standingsRow" href="#" aria-label="View Chelsea statistics" data-stats-home='[5,4,0,1,"8:2","+6",12,"WWLWW"]' data-stats-away='[4,1,2,1,"6:4","+2",5,"DDWL"]' data-stats-htft='["5","1","0","0","1","1","1","2","4","0","5"]' data-stats-highlights='[]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">4</div><div class="fld-standingsTeam" role="cell"><img src="img/standingsChelsea.webp" alt=""><div>Chelsea</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">7</div><div class="fld-standingsNumber" role="cell">4</div><div class="fld-standingsNumber" role="cell">2</div><div class="fld-standingsNumber" role="cell">21:1</div><div class="fld-standingsNumber" role="cell">-17</div><div class="fld-standingsNumber" role="cell">6</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isLoss"></div><div class="fld-isWin"></div><div class="fld-isWin"></div><div class="fld-isWin"></div><div class="fld-isWin"></div></div></div></a>
+                        <a class="fld-standingsRow" href="#" aria-label="View Tottenham statistics" data-stats-home='[5,1,2,2,"5:6","-1",5,"LDDLW"]' data-stats-away='[4,2,1,1,"5:3","+2",7,"WDLW"]' data-stats-htft='["0","3","0","0","1","0","1","2","0","0","9"]' data-stats-highlights='[]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">5</div><div class="fld-standingsTeam" role="cell"><img src="img/standingsTottenham.webp" alt=""><div>Tottenham</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">8</div><div class="fld-standingsNumber" role="cell">1</div><div class="fld-standingsNumber" role="cell">3</div><div class="fld-standingsNumber" role="cell">22:3</div><div class="fld-standingsNumber" role="cell">+13</div><div class="fld-standingsNumber" role="cell">18</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isWin"></div><div class="fld-isWin"></div><div class="fld-isDraw"></div><div class="fld-isWin"></div><div class="fld-isLoss"></div></div></div></a>
+                        <a class="fld-standingsRow" href="#" aria-label="View Aston Villa statistics" data-stats-home='[5,2,2,1,"8:4","+4",8,"DDWLW"]' data-stats-away='[4,2,2,0,"7:2","+5",8,"DWWD"]' data-stats-htft='["5","1","0","2","1","1","1","2","4","0","5"]' data-stats-highlights='[1]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">6</div><div class="fld-standingsTeam" role="cell"><img src="img/standingsAstonVilla.webp" alt=""><div>Aston Villa</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">2</div><div class="fld-standingsNumber" role="cell">1</div><div class="fld-standingsNumber" role="cell">12:6</div><div class="fld-standingsNumber" role="cell">-11</div><div class="fld-standingsNumber" role="cell">19</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isWin"></div><div class="fld-isLoss"></div><div class="fld-isWin"></div><div class="fld-isWin"></div><div class="fld-isDraw"></div></div></div></a>
+                        <a class="fld-standingsRow" href="#" aria-label="View West Ham statistics" data-stats-home='[5,4,0,1,"8:2","+6",12,"WWLWW"]' data-stats-away='[4,1,2,1,"6:4","+2",5,"DDWL"]' data-stats-htft='["0","5","0","3","9","1","1","2","4","0","8"]' data-stats-highlights='[5]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">7</div><div class="fld-standingsTeam" role="cell"><img src="img/leagueStatsUnknown.svg" alt=""><div>West Ham</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">7</div><div class="fld-standingsNumber" role="cell">1</div><div class="fld-standingsNumber" role="cell">2</div><div class="fld-standingsNumber" role="cell">17:3</div><div class="fld-standingsNumber" role="cell">+14</div><div class="fld-standingsNumber" role="cell">22</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isWin"></div><div class="fld-isWin"></div><div class="fld-isLoss"></div><div class="fld-isWin"></div><div class="fld-isWin"></div></div></div></a>
+                        <a class="fld-standingsRow" href="#" aria-label="View Nottingham Forest statistics" data-stats-home='[5,2,1,2,"7:5","+2",7,"LLWWD"]' data-stats-away='[4,0,2,2,"3:6","-3",2,"LDDL"]' data-stats-htft='["5","1","0","3","1","1","0","2","3","0","5"]' data-stats-highlights='[]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">8</div><div class="fld-standingsTeam" role="cell"><img src="img/leagueStatsUnknown.svg" alt=""><div>Nottingham Forest</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">5</div><div class="fld-standingsNumber" role="cell">3</div><div class="fld-standingsNumber" role="cell">1</div><div class="fld-standingsNumber" role="cell">19:1</div><div class="fld-standingsNumber" role="cell">+8</div><div class="fld-standingsNumber" role="cell">20</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isWin"></div><div class="fld-isDraw"></div><div class="fld-isWin"></div><div class="fld-isLoss"></div><div class="fld-isWin"></div></div></div></a>
+                        <a class="fld-standingsRow" href="#" aria-label="View Liverpool statistics" data-stats-home='[5,2,1,2,"7:5","+2",7,"LLWWD"]' data-stats-away='[4,0,2,2,"3:6","-3",2,"LDDL"]' data-stats-htft='["5","4","0","3","1","1","1","2","4","0","5"]' data-stats-highlights='[3]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">9</div><div class="fld-standingsTeam" role="cell"><img src="img/standingsLiverpool.webp" alt=""><div>Liverpool</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">3</div><div class="fld-standingsNumber" role="cell">1</div><div class="fld-standingsNumber" role="cell">2</div><div class="fld-standingsNumber" role="cell">15:5</div><div class="fld-standingsNumber" role="cell">+5</div><div class="fld-standingsNumber" role="cell">17</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isWin"></div><div class="fld-isLoss"></div><div class="fld-isWin"></div><div class="fld-isDraw"></div><div class="fld-isWin"></div></div></div></a>
+                        <a class="fld-standingsRow" href="#" aria-label="View Burnley statistics" data-stats-home='[5,4,0,1,"8:2","+6",12,"WWLWW"]' data-stats-away='[4,1,2,1,"6:4","+2",5,"DDWL"]' data-stats-htft='["5","1","0","3","1","1","1","2","4","0","9"]' data-stats-highlights='[0]'><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">10</div><div class="fld-standingsTeam" role="cell"><img src="img/leagueStatsUnknown.svg" alt=""><div>Burnley</div></div><div class="fld-standingsNumber" role="cell">9</div><div class="fld-standingsNumber" role="cell">7</div><div class="fld-standingsNumber" role="cell">4</div><div class="fld-standingsNumber" role="cell">2</div><div class="fld-standingsNumber" role="cell">21:1</div><div class="fld-standingsNumber" role="cell">-17</div><div class="fld-standingsNumber" role="cell">6</div><div class="fld-leagueStatsForm" role="cell"><div class="fld-isLoss"></div><div class="fld-isWin"></div><div class="fld-isWin"></div><div class="fld-isWin"></div><div class="fld-isLoss"></div></div></div></a>
+                      </div>
+                    </div>
+                    <div class="fld-standingsTable fld-leagueScorersTable" role="table" aria-label="Real Madrid top scorers" hidden>
+                      <div class="fld-standingsHeader" role="row"><div role="columnheader">#</div><div class="fld-standingsTeam" role="columnheader">Player</div><div class="fld-leagueScorerClub" role="columnheader">Team</div><div class="fld-standingsNumber" role="columnheader">G</div><div class="fld-standingsNumber" role="columnheader">O</div></div>
+                      <div class="fld-standingsRows" role="rowgroup">
+                        <a class="fld-standingsRow" href="#"><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">1</div><div class="fld-standingsTeam" role="cell"><img src="img/leagueScorerFlag20.webp" alt=""><div>Kylian Mbappé</div></div><div class="fld-leagueScorerClub" role="cell">Real Madrid</div><div class="fld-standingsNumber" role="cell">3</div><div class="fld-standingsNumber" role="cell">3</div></div></a>
+                        <a class="fld-standingsRow" href="#"><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">2</div><div class="fld-standingsTeam" role="cell"><img src="img/teamSpainFlag.webp" alt=""><div>Vinícius Júnior</div></div><div class="fld-leagueScorerClub" role="cell">Real Madrid</div><div class="fld-standingsNumber" role="cell">2</div><div class="fld-standingsNumber" role="cell">1</div></div></a>
+                        <a class="fld-standingsRow" href="#"><div class="fld-standingsCells" role="row"><div class="fld-standingsRank" role="cell">3</div><div class="fld-standingsTeam" role="cell"><img src="img/leagueScorerFlag22.webp" alt=""><div>Jude Bellingham</div></div><div class="fld-leagueScorerClub" role="cell">Real Madrid</div><div class="fld-standingsNumber" role="cell">2</div><div class="fld-standingsNumber" role="cell">0</div></div></a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-leagueStatsLegend" role="group" aria-label="Over and under legend" hidden>
+                    <div class="fld-leagueStatsLegendItems">
+                      <div class="fld-isOver">Over (goals exceeded threshold)</div>
+                      <div class="fld-isUnder">Under (goals did not exceed threshold)</div>
+                      <div class="fld-isUnknown">No data / match not yet played</div>
+                    </div>
+                  </div>
+                </div>
+                <button class="fld-btn fld-hubShowMore" type="button">Show More Table</button>
+              </section>
+
+              <section class="fld-teamOverviewDataSection fld-teamOverviewTransfers" aria-label="Transfers">
+              <div class="fld-predictionSectionHeader">Transfers</div>
+                <div class="fld-teamOverviewTransferPanel">
+                  <div class="fld-teamTransferTable" id="fld-team-transfer-table">
+                    <div class="fld-teamTransferHeader">
+                      <div>Date</div><div>Player</div><div>From/To</div><div>Cost</div>
+                    </div>
+                    <div class="fld-teamTransferRow" data-transfer-direction="away">
+                      <div class="fld-teamTransferDate">01.05.2026</div>
+                      <div class="fld-teamTransferPlayer">
+                        <img src="img/teamSpainFlag.webp" width="15" height="15" alt="Spain">
+                        <div>Vargas Cristian</div>
+                      </div>
+                      <div class="fld-teamTransferMove fld-isOutgoing">
+                        <img src="img/teamTransferCfrCluj.webp" width="15" height="15" alt="">
+                        <div>CFR Cluj</div>
+                      </div>
+                      <div class="fld-teamTransferCost">
+                        <div class="fld-teamTransferCostLabel">Cost:</div>
+                        <div class="fld-teamTransferCostDetails"><div class="fld-teamTransferAmount">Free agent</div></div>
+                      </div>
+                    </div>
+                    <div class="fld-teamTransferRow" data-transfer-direction="away">
+                      <div class="fld-teamTransferDate">22.06.2026</div>
+                      <div class="fld-teamTransferPlayer">
+                        <img src="img/teamSpainFlag.webp" width="15" height="15" alt="Spain">
+                        <div>Fons Ferran</div>
+                      </div>
+                      <div class="fld-teamTransferMove fld-isOutgoing">
+                        <img src="img/teamTransferDeportivo.webp" width="15" height="15" alt="">
+                        <div>Deportivo</div>
+                      </div>
+                      <div class="fld-teamTransferCost">
+                        <div class="fld-teamTransferCostLabel">Cost:</div>
+                        <div class="fld-teamTransferCostDetails"><div class="fld-teamTransferAmount">€3.0m</div><div class="fld-teamTransferType">Transfer</div></div>
+                      </div>
+                    </div>
+                    <div class="fld-teamTransferRow" data-transfer-direction="come">
+                      <div class="fld-teamTransferDate">25.06.2026</div>
+                      <div class="fld-teamTransferPlayer">
+                        <img src="img/teamSpainFlag.webp" width="15" height="15" alt="Spain">
+                        <div>Sergio Martinez</div>
+                      </div>
+                      <div class="fld-teamTransferMove fld-isIncoming">
+                        <img src="img/teamTransferRacing.webp" width="15" height="15" alt="">
+                        <div>Racing</div>
+                      </div>
+                      <div class="fld-teamTransferCost">
+                        <div class="fld-teamTransferCostLabel">Cost:</div>
+                        <div class="fld-teamTransferCostDetails"><div class="fld-teamTransferAmount">Free agent</div></div>
+                      </div>
+                    </div>
+                    <div class="fld-teamTransferRow" data-transfer-direction="come">
+                      <div class="fld-teamTransferDate">15.08.2026</div>
+                      <div class="fld-teamTransferPlayer">
+                        <img src="img/leagueScorerFlag22.webp" width="15" height="15" alt="Argentina">
+                        <div>Franco Mastantuono</div>
+                      </div>
+                      <div class="fld-teamTransferMove fld-isIncoming">
+                        <img src="img/teamTransferFiorentina.webp" width="15" height="15" alt="">
+                        <div>Fiorentina</div>
+                      </div>
+                      <div class="fld-teamTransferCost">
+                        <div class="fld-teamTransferCostLabel">Cost:</div>
+                        <div class="fld-teamTransferCostDetails"><div class="fld-teamTransferAmount">€125.0m</div><div class="fld-teamTransferType">Transfer</div></div>
+                      </div>
+                    </div>
+                    <div class="fld-teamTransferRow" data-transfer-direction="away">
+                      <div class="fld-teamTransferDate">01.05.2026</div>
+                      <div class="fld-teamTransferPlayer">
+                        <img src="img/teamSpainFlag.webp" width="15" height="15" alt="Spain">
+                        <div>Vargas Cristian</div>
+                      </div>
+                      <div class="fld-teamTransferMove fld-isOutgoing">
+                        <img src="img/teamTransferCfrCluj.webp" width="15" height="15" alt="">
+                        <div>CFR Cluj</div>
+                      </div>
+                      <div class="fld-teamTransferCost">
+                        <div class="fld-teamTransferCostLabel">Cost:</div>
+                        <div class="fld-teamTransferCostDetails"><div class="fld-teamTransferAmount">Free agent</div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="fld-btn fld-hubShowMore" type="button" aria-controls="fld-team-transfer-table">Show More Transfers</button>
+                </div>
+              </section>
+
+              <section class="fld-teamOverviewDataSection fld-teamOverviewSquad" aria-label="Squad" hidden>
+                <div class="fld-teamSquadFilters" role="group" aria-label="Filter squad by competition">
+                  <button class="fld-teamSquadFilter fld-active" type="button" aria-pressed="true" data-squad-filter="all">All</button>
+                  <button class="fld-teamSquadFilter" type="button" aria-pressed="false" data-squad-filter="la-liga">La Liga</button>
+                  <button class="fld-teamSquadFilter" type="button" aria-pressed="false" data-squad-filter="champions-league">Champions League</button>
+                </div>
+
+                <section class="fld-teamSquadGroup" data-squad-competition="la-liga" aria-label="Goalkeepers">
+                  <div class="fld-teamSquadHeading"><div>Goalkeepers</div><div class="fld-teamSquadCount">3</div></div>
+                  <div class="fld-teamSquadTable">
+                    <div class="fld-teamSquadHeader"><div>#</div><div>Player</div><div>Age</div><div>Apps</div><div>Min</div><div>G</div><div>A</div><div class="fld-teamSquadYellow" aria-label="Yellow cards"></div><div class="fld-teamSquadRed" aria-label="Red cards"></div></div>
+                    <div class="fld-teamSquadRows">
+                      <div class="fld-teamSquadRow" data-squad-player="la-liga"><div class="fld-teamSquadRank">1</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadRaya.webp" width="22" height="22" alt=""><div>David Raya</div></div><div class="fld-teamSquadStat" data-label="Age">30</div><div class="fld-teamSquadStat" data-label="Apps">34</div><div class="fld-teamSquadStat" data-label="Min">3060</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="fld-teamSquadGroup" data-squad-competition="la-liga" aria-label="Defenders">
+                  <div class="fld-teamSquadHeading"><div>Defenders</div><div class="fld-teamSquadCount">8</div></div>
+                  <div class="fld-teamSquadTable">
+                    <div class="fld-teamSquadHeader"><div>#</div><div>Player</div><div>Age</div><div>Apps</div><div>Min</div><div>G</div><div>A</div><div class="fld-teamSquadYellow" aria-label="Yellow cards"></div><div class="fld-teamSquadRed" aria-label="Red cards"></div></div>
+                    <div class="fld-teamSquadRows">
+                      <div class="fld-teamSquadRow" data-squad-player="la-liga"><div class="fld-teamSquadRank">2</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadSaliba.webp" width="22" height="22" alt=""><div>William Saliba</div></div><div class="fld-teamSquadStat" data-label="Age">21</div><div class="fld-teamSquadStat" data-label="Apps">27</div><div class="fld-teamSquadStat" data-label="Min">2094</div><div class="fld-teamSquadStat" data-label="G">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="la-liga"><div class="fld-teamSquadRank">3</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Cristhian Mosquera</div></div><div class="fld-teamSquadStat" data-label="Age">25</div><div class="fld-teamSquadStat" data-label="Apps">31</div><div class="fld-teamSquadStat" data-label="Min">3042</div><div class="fld-teamSquadStat" data-label="G">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="la-liga"><div class="fld-teamSquadRank">4</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Ben White</div></div><div class="fld-teamSquadStat" data-label="Age">30</div><div class="fld-teamSquadStat" data-label="Apps">15</div><div class="fld-teamSquadStat" data-label="Min">3333</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat" data-label="Yellow cards">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="la-liga"><div class="fld-teamSquadRank">5</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Piero Hincapié</div></div><div class="fld-teamSquadStat" data-label="Age">21</div><div class="fld-teamSquadStat" data-label="Apps">27</div><div class="fld-teamSquadStat" data-label="Min">2094</div><div class="fld-teamSquadStat" data-label="G">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="la-liga"><div class="fld-teamSquadRank">6</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Gabriel Magalhães</div></div><div class="fld-teamSquadStat" data-label="Age">25</div><div class="fld-teamSquadStat" data-label="Apps">31</div><div class="fld-teamSquadStat" data-label="Min">3042</div><div class="fld-teamSquadStat" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="la-liga"><div class="fld-teamSquadRank">12</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Jurrien Timber</div></div><div class="fld-teamSquadStat" data-label="Age">30</div><div class="fld-teamSquadStat" data-label="Apps">15</div><div class="fld-teamSquadStat" data-label="Min">3333</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat" data-label="Yellow cards">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="la-liga"><div class="fld-teamSquadRank">33</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Riccardo Calafiori</div></div><div class="fld-teamSquadStat" data-label="Age">30</div><div class="fld-teamSquadStat" data-label="Apps">15</div><div class="fld-teamSquadStat" data-label="Min">3333</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="la-liga"><div class="fld-teamSquadRank">42</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Myles Lewis-Skelly</div></div><div class="fld-teamSquadStat" data-label="Age">30</div><div class="fld-teamSquadStat" data-label="Apps">15</div><div class="fld-teamSquadStat" data-label="Min">3333</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat" data-label="Yellow cards">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="fld-teamSquadGroup" data-squad-competition="champions-league" aria-label="Midfielders">
+                  <div class="fld-teamSquadHeading"><div>Midfielders</div><div class="fld-teamSquadCount">7</div></div>
+                  <div class="fld-teamSquadTable">
+                    <div class="fld-teamSquadHeader"><div>#</div><div>Player</div><div>Age</div><div>Apps</div><div>Min</div><div>G</div><div>A</div><div class="fld-teamSquadYellow" aria-label="Yellow cards"></div><div class="fld-teamSquadRed" aria-label="Red cards"></div></div>
+                    <div class="fld-teamSquadRows">
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">8</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Martin Ødegaard</div></div><div class="fld-teamSquadStat" data-label="Age">21</div><div class="fld-teamSquadStat" data-label="Apps">27</div><div class="fld-teamSquadStat" data-label="Min">2094</div><div class="fld-teamSquadStat" data-label="G">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">10</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Eberechi Eze</div></div><div class="fld-teamSquadStat" data-label="Age">25</div><div class="fld-teamSquadStat" data-label="Apps">31</div><div class="fld-teamSquadStat" data-label="Min">3042</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">16</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Christian Nørgaard</div></div><div class="fld-teamSquadStat" data-label="Age">30</div><div class="fld-teamSquadStat" data-label="Apps">15</div><div class="fld-teamSquadStat" data-label="Min">3333</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat" data-label="Yellow cards">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">23</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Mikel Merino</div></div><div class="fld-teamSquadStat" data-label="Age">21</div><div class="fld-teamSquadStat" data-label="Apps">27</div><div class="fld-teamSquadStat" data-label="Min">2094</div><div class="fld-teamSquadStat" data-label="G">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">36</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Martin Zubimendi</div></div><div class="fld-teamSquadStat" data-label="Age">25</div><div class="fld-teamSquadStat" data-label="Apps">31</div><div class="fld-teamSquadStat" data-label="Min">3042</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">41</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Declan Rice</div></div><div class="fld-teamSquadStat" data-label="Age">30</div><div class="fld-teamSquadStat" data-label="Apps">15</div><div class="fld-teamSquadStat" data-label="Min">3333</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat" data-label="Yellow cards">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">56</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Max Dowman</div></div><div class="fld-teamSquadStat" data-label="Age">21</div><div class="fld-teamSquadStat" data-label="Apps">27</div><div class="fld-teamSquadStat" data-label="Min">2094</div><div class="fld-teamSquadStat" data-label="G">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="fld-teamSquadGroup" data-squad-competition="champions-league" aria-label="Forwards">
+                  <div class="fld-teamSquadHeading"><div>Forwards</div><div class="fld-teamSquadCount">7</div></div>
+                  <div class="fld-teamSquadTable">
+                    <div class="fld-teamSquadHeader"><div>#</div><div>Player</div><div>Age</div><div>Apps</div><div>Min</div><div>G</div><div>A</div><div class="fld-teamSquadYellow" aria-label="Yellow cards"></div><div class="fld-teamSquadRed" aria-label="Red cards"></div></div>
+                    <div class="fld-teamSquadRows">
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">7</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Bukayo Saka</div></div><div class="fld-teamSquadStat" data-label="Age">21</div><div class="fld-teamSquadStat" data-label="Apps">27</div><div class="fld-teamSquadStat" data-label="Min">2094</div><div class="fld-teamSquadStat" data-label="G">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">9</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Gabriel Jesus</div></div><div class="fld-teamSquadStat" data-label="Age">25</div><div class="fld-teamSquadStat" data-label="Apps">31</div><div class="fld-teamSquadStat" data-label="Min">3042</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">11</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Gabriel Martinelli</div></div><div class="fld-teamSquadStat" data-label="Age">30</div><div class="fld-teamSquadStat" data-label="Apps">15</div><div class="fld-teamSquadStat" data-label="Min">3333</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat" data-label="Yellow cards">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">14</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Viktor Gyökeres</div></div><div class="fld-teamSquadStat" data-label="Age">21</div><div class="fld-teamSquadStat" data-label="Apps">27</div><div class="fld-teamSquadStat" data-label="Min">2094</div><div class="fld-teamSquadStat" data-label="G">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">19</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Leandro Trossard</div></div><div class="fld-teamSquadStat" data-label="Age">25</div><div class="fld-teamSquadStat" data-label="Apps">31</div><div class="fld-teamSquadStat" data-label="Min">3042</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">20</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Noni Madueke</div></div><div class="fld-teamSquadStat" data-label="Age">30</div><div class="fld-teamSquadStat" data-label="Apps">15</div><div class="fld-teamSquadStat" data-label="Min">3333</div><div class="fld-teamSquadStat fld-isMuted" data-label="G">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat" data-label="Yellow cards">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                      <div class="fld-teamSquadRow" data-squad-player="champions-league"><div class="fld-teamSquadRank">29</div><div class="fld-teamSquadPlayer"><img src="img/singleSquadPlayer.webp" width="22" height="22" alt=""><div>Kai Havertz</div></div><div class="fld-teamSquadStat" data-label="Age">21</div><div class="fld-teamSquadStat" data-label="Apps">27</div><div class="fld-teamSquadStat" data-label="Min">2094</div><div class="fld-teamSquadStat" data-label="G">1</div><div class="fld-teamSquadStat fld-isMuted" data-label="A">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Yellow cards">0</div><div class="fld-teamSquadStat fld-isMuted" data-label="Red cards">0</div></div>
+                    </div>
+                  </div>
+                </section>
+              </section>
+            </div>
+          </section>
+
+        </section>
+
+        <aside class="fld-rightRail">
+          <section class="fld-panel" data-mobile-sidebar-panel="matches">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">
+                MY MATCHES <b class="fld-countBadge">3</b>
+              </div>
+              <div class="fld-panelHeaderActions">
+                <a class="fld-clearMatches" href="#">Clear all</a><button class="fld-collapseButton fld-sidebarToggle fld-open fld-active"
+                  type="button" aria-label="Collapse" aria-expanded="true"></button>
+              </div>
+            </div>
+            <div class="fld-panelContent fld-matchesList fld-sidebarSubmenu fld-open">
+              <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime fld-liveText">71’ Live</small> <i class="fld-matchRemove" role="button" tabindex="0"
+                    aria-label="Remove Man City – Arsenal"></i>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam1.webp" alt="Manchester City"><span>Man City</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam2.webp" alt="Arsenal"><span>Arsenal</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>1</b><i>–</i><b>0</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Today, 22:00</small> <i class="fld-matchRemove" role="button" tabindex="0"
+                    aria-label="Remove Barcelona – Girona"></i>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam3.webp" alt="Barcelona"><span>Barcelona</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam4.webp" alt="Girona"><span>Girona</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    –
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 16:00</small> <i class="fld-matchRemove" role="button" tabindex="0"
+                    aria-label="Remove Sinner – Alcaraz"></i>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam5.webp" alt="Jannik Sinner"><span>Sinner</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <img src="img/myMatchTeam6.webp" alt="Carlos Alcaraz"><span>Alcaraz</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    –
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+          <section class="fld-panel fld-matchesEmptyPanel" aria-label="My matches, empty state">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">MY MATCHES</div>
+              <button class="fld-collapseButton fld-sidebarToggle fld-open fld-active" type="button" aria-label="Collapse" aria-expanded="true"></button>
+            </div>
+            <div class="fld-panelContent fld-sidebarSubmenu fld-open fld-matchesEmptyContent">
+              <div class="fld-matchesEmptyMessage">
+                <div class="fld-matchesEmptyIcon" aria-hidden="true"></div>
+                <div class="fld-matchesEmptyTitle">No matches yet</div>
+                <div class="fld-matchesEmptyHint">Tap <div class="fld-matchesEmptyHintIcon" aria-hidden="true"></div> on any match to follow it. Live scores and kick-off times will appear here</div>
+              </div>
+              <a class="fld-btn fld-matchesEmptyBrowse" href="match-preview.html">Browse today’s matches</a>
+            </div>
+          </section>
+
+          <section class="fld-panel" data-mobile-sidebar-panel="predictions">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">
+                MATCH NOTES
+              </div>
+              <div class="fld-panelHeaderActions">
+                <a class="fld-seeAll" href="#">See All</a>
+              </div>
+            </div>
+            <div class="fld-panelContent fld-predictionList">
+              <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Today, 19:00</small> <span class="fld-predictionSport">Football</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/myMatchTeam1.webp" alt="Manchester City crest">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Manchester City</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Paris Saint-Germain</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>1</b><i>–</i><b>0</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 22:30</small> <span class="fld-predictionSport">Football</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/topPrediction4.webp" alt="Bundesliga logo">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Bayern</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Dortmund</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>1</b><i>–</i><b>1</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 22:30</small> <span class="fld-predictionSport">Tennis</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/topPrediction3.webp" alt="Portugal flag">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Sinner</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Alcaraz</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>0</b><i>–</i><b>0</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 22:30</small> <span class="fld-predictionSport">Basketball</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/topPrediction5.webp" alt="NBA logo">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Los Angeles Lakers</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Celtics</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>2</b><i>–</i><b>1</b>
+                  </div>
+                </div>
+              </a> <a class="fld-matchItem" href="#">
+                <div class="fld-matchItemHeader">
+                  <small class="fld-matchTime">Tomorrow, 22:30</small> <span class="fld-predictionSport">Football</span>
+                </div>
+                <div class="fld-matchItemBody">
+                  <div class="fld-matchTeams">
+                    <img src="img/todayTeam4.webp" alt="Champions League logo">
+                    <div class="fld-matchTeamNames">
+                      <div class="fld-matchTeam">
+                        <span>Bayern Munich</span>
+                      </div>
+                      <div class="fld-matchTeam">
+                        <span>Inter Milan</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fld-matchScore">
+                    <b>0</b><i>–</i><b>3</b>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
+          <section class="fld-panel" data-mobile-sidebar-panel="streams">
+            <div class="fld-panelHeader">
+              <div class="fld-heading2">
+                LIVE STREAMS
+              </div>
+            </div>
+            <div class="fld-todayPredictionGroups fld-todayPredictionGroupsSports fld-streamSportGroups">
+              <div class="fld-todayPredictionGroup fld-open">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="fld-stream-football">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsFootballInactive.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsFootball.svg" alt=""></span><span class="fld-predictionSportName">Football</span><b>2 matches</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-football">
+                  <a class="fld-matchItem" href="#">
+                    <div class="fld-matchItemHeader">
+                      <small class="fld-matchTime">Tomorrow, 22:30</small>
+                    </div>
+                    <div class="fld-matchItemBody">
+                      <div class="fld-matchTeams">
+                        <img src="img/topPrediction2.webp" alt="">
+                        <div class="fld-matchTeamNames">
+                          <div class="fld-matchTeam">
+                            <span>Juventus</span>
+                          </div>
+                          <div class="fld-matchTeam">
+                            <span>Dortmund</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-liveBadge">
+                        <span>Live</span>
+                      </div>
+                    </div>
+                  </a>
+                  <a class="fld-matchItem" href="#">
+                    <div class="fld-matchItemHeader">
+                      <small class="fld-matchTime">Tomorrow, 22:30</small>
+                    </div>
+                    <div class="fld-matchItemBody">
+                      <div class="fld-matchTeams">
+                        <img src="img/todayTeam4.webp" alt="Champions League logo">
+                        <div class="fld-matchTeamNames">
+                          <div class="fld-matchTeam">
+                            <span>Bayern Munich</span>
+                          </div>
+                          <div class="fld-matchTeam">
+                            <span>Inter Milan</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-liveBadge">
+                        <span>Live</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="fld-stream-basketball">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsBasketball.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsBasketballActive.svg" alt=""></span><span class="fld-predictionSportName">Basketball</span><b>1 match</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-basketball">
+                  <a class="fld-matchItem" href="#">
+                    <div class="fld-matchItemHeader">
+                      <small class="fld-matchTime">Tomorrow, 22:30</small>
+                    </div>
+                    <div class="fld-matchItemBody">
+                      <div class="fld-matchTeams">
+                        <img src="img/topPrediction5.webp" alt="NBA logo">
+                        <div class="fld-matchTeamNames">
+                          <div class="fld-matchTeam">
+                            <span>Golden State Warriors</span>
+                          </div>
+                          <div class="fld-matchTeam">
+                            <span>Boston Celtics</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="fld-liveBadge">
+                        <span>Live</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="fld-stream-hockey">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsHockey.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsHockeyActive.svg" alt=""></span><span class="fld-predictionSportName">Ice Hockey</span><b>0 matches</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-hockey">
+                  <p class="fld-streamEmpty">No live streams</p>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="fld-stream-tennis">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsTennis.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsTennisActive.svg" alt=""></span><span class="fld-predictionSportName">Tennis</span><b>0 matches</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-tennis">
+                  <p class="fld-streamEmpty">No live streams</p>
+                </div>
+              </div>
+              <div class="fld-todayPredictionGroup">
+                <div class="fld-todayPredictionToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="fld-stream-volleyball">
+                  <strong><span class="fld-predictionSportIcon"><img class="fld-predictionSportIconDefault" src="img/predictionsVolleyballInactive.svg" alt=""><img class="fld-predictionSportIconActive" src="img/predictionsVolleyballActive.svg" alt=""></span><span class="fld-predictionSportName">Volleyball</span><b>0 matches</b></strong>
+                </div>
+                <div class="fld-todayPredictionContent fld-panelContent fld-streamList" id="fld-stream-volleyball">
+                  <p class="fld-streamEmpty">No live streams</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="fld-homeFooter">
+      <div class="fld-container fld-homeFooterContainer">
+        <div class="fld-footerBrand">
+          <a class="fld-homeLogo" href="index.html"><img src="img/footerLogo.svg" alt=""></a>
+          <p>Match previews, form guides, and stories for every fixture.</p>
+          <p>Follow the details behind every result with clear, compact analysis.</p>
+          <div class="fld-socials">
+            <a href="#" aria-label="Instagram"><img src="img/socialInstagram.svg" alt=""></a><a href="#"
+              aria-label="YouTube"><img src="img/socialYoutube.svg" alt=""></a><a href="#" aria-label="LinkedIn"><img
+                src="img/socialLinkedin.svg" alt=""></a><a href="#" aria-label="Telegram"><img
+                src="img/socialTelegram.svg" alt=""></a>
+          </div>
+        </div>
+        <div class="fld-appLinks">
+          <a class="fld-footerAppLink fld-footerAppAndroid" href="#">
+            <div class="fld-footerAppCopy">
+              <div class="fld-footerAppLabel">
+                Get the app
+              </div><strong class="fld-footerAppPlatform">for Android</strong>
+            </div><img class="fld-footerAppQr" src="img/appAndroidQr.svg" alt="">
+          </a> <a class="fld-footerAppLink fld-footerAppIos" href="#">
+            <div class="fld-footerAppCopy">
+              <div class="fld-footerAppLabel">
+                Get the app
+              </div><strong class="fld-footerAppPlatform">for iOS</strong>
+            </div><img class="fld-footerAppQr" src="img/appIosQr.svg" alt="">
+          </a>
+        </div>
+        <div class="fld-footerSections">
+          <nav class="fld-footerAccordion">
+            <a class="fld-footerAccordionHeading" href="match-preview.html">Predictions</a>
+            <button class="fld-footerAccordionToggle" type="button" aria-label="Toggle Predictions links"
+              aria-expanded="false" aria-controls="fld-footerPredictionLinks">
+            </button>
+            <div class="fld-footerAccordionContent" id="fld-footerPredictionLinks">
+              <a href="#">Football predictions</a>
+              <a href="#">Basketball predictions</a>
+              <a href="#">Tennis predictions</a>
+              <a href="#">Ice Hockey predictions</a>
+              <a href="#">Volleyball predictions</a>
+              <a href="#">MMA predictions</a>
+              <a href="#">Rugby predictions</a>
+              <a href="#">Cricket predictions</a>
+              <a href="#">Races predictions</a>
+              <a href="#">Esports predictions</a>
+              <a href="#">Snooker predictions</a>
+              <a href="#">Handball predictions</a>
+              <a href="#">Boxing predictions</a>
+              <a href="#">Table Tennis predictions</a>
+              <a href="#">Darts predictions</a>
+            </div>
+          </nav>
+          <nav class="fld-footerAccordion">
+            <a class="fld-footerAccordionHeading" href="league-table.html">Featured Leagues</a>
+            <button class="fld-footerAccordionToggle" type="button" aria-label="Toggle Featured Leagues links"
+              aria-expanded="false" aria-controls="fld-footerLeagueLinks">
+            </button>
+            <div class="fld-footerAccordionContent" id="fld-footerLeagueLinks">
+              <a href="#">Premier League</a>
+              <a href="#">Bundesliga</a>
+              <a href="#">LaLiga</a>
+              <a href="#">Serie A</a>
+              <a href="#">Ligue 1</a>
+            </div>
+          </nav>
+          <nav class="fld-footerAccordion">
+            <a class="fld-footerAccordionHeading" href="#">Company</a>
+            <div class="fld-footerAccordionContent">
+              <a href="#">About Us</a>
+              <a href="#">Contact Us</a>
+              <a href="#">Terms of Use</a>
+              <a href="#">Privacy Policy</a>
+              <a href="#">Cookie Policy</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <div class="fld-mobileNavigation">
+        <nav class="fld-mobileBottomNav" id="fld-mobileBottomNav" aria-label="Mobile navigation">
+          <a class="fld-active fld-mobileHomeLink" href="#">
+            <p>Home</p>
+          </a> <a href="#" class="fld-mobilePredictionsLink">
+            <p>Predictions</p>
+          </a> <a href="#" class="fld-mobileTipsLink">
+            <p>Form Guides</p>
+          </a> <a href="index.html#fld-newsroom" class="fld-mobileNewsLink">
+            <p>News</p>
+          </a> <button id="fld-mobileMoreButton" class="fld-hasPredictionNotice" type="button" aria-expanded="false" aria-controls="fld-mobileMoreMenu">
+            <p>More</p>
+          </button>
+        </nav>
+        <div class="fld-mobileMoreNotice" aria-hidden="true">YOUR PREDICTION HERE!</div>
+        <div class="fld-mobileMoreMenu" id="fld-mobileMoreMenu" aria-hidden="true">
+          <div class="fld-mobileMoreHandle"></div>
+          <div class="fld-mobileMoreHeader">
+            <div class="fld-mobileMoreTitle">More</div>
+            <button class="fld-mobileMoreClose" id="fld-mobileMoreClose" type="button" aria-label="Close menu">
+            </button>
+          </div>
+          <div class="fld-mobileMoreContent">
+            <div class="fld-mobileMorePrimaryGroup">
+              <a class="fld-mobileMoreCard fld-mobileMatchesCard" href="#">
+                <span class="fld-mobileMoreLabel">
+                  <span>My matches</span>
+                </span>
+                <span class="fld-mobileMoreActions">
+                  <b>3</b>
+                </span>
+              </a>
+              <a class="fld-mobileMoreCard fld-mobileTournamentLink" href="league-table.html">
+                <span class="fld-mobileMoreLabel">
+                  <span>League tables</span>
+                </span>
+              </a>
+            </div>
+            <div class="fld-mobileMoreSecondaryGroup">
+              <button class="fld-mobileMoreItem" id="fld-mobileLanguageButton" type="button" aria-expanded="false"
+                aria-controls="fld-mobileLanguageMenu">
+                <span class="fld-mobileMoreLabel">
+                  <span>Language</span>
+                </span>
+              </button>
+              <div class="fld-mobileSubMenu" id="fld-mobileLanguageMenu" aria-hidden="true">
+                <button class="fld-mobileMoreItem" data-language="en" type="button">ENGLISH</button>
+                <button class="fld-mobileMoreItem" data-language="fr" type="button">FRENCH</button>
+                <button class="fld-mobileMoreItem" data-language="ar" type="button">ARABIC</button>
+              </div>
+              <a class="fld-mobileMoreItem fld-mobileMoreContactLink" href="#">
+                <span class="fld-mobileMoreLabel">
+                  <span>Contact Us</span>
+                </span>
+              </a>
+              <a class="fld-mobileMoreItem fld-mobileMoreAboutLink" href="#">
+                <span class="fld-mobileMoreLabel">
+                  <span>About Us</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="fld-mobileMenuOverlay" id="fld-mobileMenuOverlay"></div>
+      </div>
+    </footer>
+  </div>
+  <script src="js/swiper-bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

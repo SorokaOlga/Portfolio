@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 31 31" role="img" aria-labelledby="title">
+  <title id="title">Ukrainian flag</title>
+  <defs><clipPath id="round"><circle cx="15.5" cy="15.5" r="15.5"/></clipPath></defs>
+  <g clip-path="url(#round)"><rect width="31" height="15.5" fill="#0057B8"/><rect y="15.5" width="31" height="15.5" fill="#FFD700"/></g>
+</svg>

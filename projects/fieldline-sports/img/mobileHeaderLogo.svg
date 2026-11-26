@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="131" height="30" viewBox="0 0 131 30" role="img" aria-labelledby="title">
+  <title id="title">Fieldline</title>
+  <rect x="1" y="1" width="28" height="28" rx="8" fill="#43d17c"/>
+  <path d="m7 20 5-10h4l-5 10H7Zm6 0 5-10h4l-5 10h-4Zm6 0 5-10h3v10h-4v-3l-2 3h-2Z" fill="#06101c"/>
+  <path d="M9 23h15" stroke="#06101c" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="36" y="20" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" letter-spacing="-.4">FIELD<tspan fill="#6feb44">LINE</tspan></text>
+</svg>
