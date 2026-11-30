@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <title>Soroka Olga.Portfolio</title>
+    <meta name="description" content="Сайт-портфоліо. Приклади робіт">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+    <!-- JQuery -->
+    <script src="gsap-public/minified/gsap.min.js"></script>
+    <script src="gsap-public/minified/ScrollTrigger.min.js"></script>
+    <script defer type="text/javascript" src="js/jquery.js"></script>
+    <script defer type="text/javascript" src="js/script.js"></script>
+</head>
+<body>
+<canvas class="dustCanvas" id="dustCanvas" aria-hidden="true"></canvas>
+<div id="ufo-game" aria-hidden="true"></div>
+<template id="alienSvgTemplate">
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="1200" viewBox="0 0 1200 1200"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Rive-ready modular green alien</title>
+  <desc id="desc">A simple assembled vector alien with individually named groups for head, face, body, arms, hands, legs and feet.</desc>
+
+  <defs>
+    <radialGradient id="greenSoft" cx="38%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#D8FF73"/>
+      <stop offset="42%" stop-color="#9FEA2C"/>
+      <stop offset="100%" stop-color="#57B318"/>
+    </radialGradient>
+
+    <linearGradient id="greenLimb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B8F74A"/>
+      <stop offset="100%" stop-color="#62BE1D"/>
+    </linearGradient>
+
+    <radialGradient id="eyeWhite" cx="38%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E8F2E4"/>
+    </radialGradient>
+
+    <radialGradient id="iris" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#54E6CE"/>
+      <stop offset="55%" stop-color="#11A58F"/>
+      <stop offset="100%" stop-color="#075C59"/>
+    </radialGradient>
+
+    <linearGradient id="bellyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7C8"/>
+      <stop offset="100%" stop-color="#F4D985"/>
+    </linearGradient>
+  </defs>
+
+  <!-- =========================
+       REAR LIMBS
+       ========================= -->
+  <g id="legLeft">
+    <g id="thighLeft" transform="rotate(4 492 850)">
+      <ellipse cx="492" cy="838" rx="58" ry="104" fill="url(#greenLimb)"/>
+      <ellipse cx="474" cy="808" rx="16" ry="36" fill="#D9FF78" opacity="0.35"/>
+    </g>
+    <g id="shinLeft" transform="rotate(2 500 958)">
+      <rect x="467" y="900" width="66" height="130" rx="33" fill="url(#greenLimb)"/>
+      <ellipse cx="484" cy="930" rx="11" ry="28" fill="#D9FF78" opacity="0.28"/>
+    </g>
+    <g id="footLeft">
+      <path d="M447 1005
+               C447 972 472 953 505 954
+               C548 955 579 980 579 1010
+               C579 1042 548 1058 500 1058
+               L465 1058
+               C440 1058 427 1047 427 1029
+               C427 1018 434 1010 447 1005Z"
+            fill="url(#greenLimb)"/>
+      <ellipse cx="480" cy="995" rx="27" ry="12" fill="#D9FF78" opacity="0.28"/>
+    </g>
+  </g>
+
+  <g id="legRight">
+    <g id="thighRight" transform="rotate(-4 708 850)">
+      <ellipse cx="708" cy="838" rx="58" ry="104" fill="url(#greenLimb)"/>
+      <ellipse cx="690" cy="808" rx="16" ry="36" fill="#D9FF78" opacity="0.35"/>
+    </g>
+    <g id="shinRight" transform="rotate(-2 700 958)">
+      <rect x="667" y="900" width="66" height="130" rx="33" fill="url(#greenLimb)"/>
+      <ellipse cx="684" cy="930" rx="11" ry="28" fill="#D9FF78" opacity="0.28"/>
+    </g>
+    <g id="footRight">
+      <path d="M753 1005
+               C753 972 728 953 695 954
+               C652 955 621 980 621 1010
+               C621 1042 652 1058 700 1058
+               L735 1058
+               C760 1058 773 1047 773 1029
+               C773 1018 766 1010 753 1005Z"
+            fill="url(#greenLimb)"/>
+      <ellipse cx="720" cy="995" rx="27" ry="12" fill="#D9FF78" opacity="0.28"/>
+    </g>
+  </g>
+
+  <!-- =========================
+       ARMS (behind body)
+       ========================= -->
+  <g id="armLeft">
+    <g id="upperArmLeft" transform="rotate(24 410 666)">
+      <rect x="377" y="594" width="66" height="156" rx="33" fill="url(#greenLimb)"/>
+      <ellipse cx="397" cy="626" rx="11" ry="30" fill="#D9FF78" opacity="0.32"/>
+    </g>
+    <g id="forearmLeft" transform="rotate(48 326 738)">
+      <rect x="293" y="666" width="66" height="164" rx="33" fill="url(#greenLimb)"/>
+      <ellipse cx="313" cy="700" rx="11" ry="30" fill="#D9FF78" opacity="0.30"/>
+    </g>
+    <g id="handLeft" transform="rotate(12 240 807)">
+      <ellipse cx="246" cy="814" rx="52" ry="45" fill="url(#greenLimb)"/>
+      <ellipse cx="196" cy="791" rx="15" ry="45" transform="rotate(-26 196 791)" fill="url(#greenLimb)"/>
+      <ellipse cx="210" cy="770" rx="14" ry="47" transform="rotate(-12 210 770)" fill="url(#greenLimb)"/>
+      <ellipse cx="231" cy="764" rx="14" ry="49" fill="url(#greenLimb)"/>
+      <ellipse cx="253" cy="770" rx="14" ry="47" transform="rotate(12 253 770)" fill="url(#greenLimb)"/>
+      <ellipse cx="275" cy="783" rx="14" ry="43" transform="rotate(26 275 783)" fill="url(#greenLimb)"/>
+    </g>
+  </g>
+
+  <g id="armRight">
+    <g id="upperArmRight" transform="rotate(-24 790 666)">
+      <rect x="757" y="594" width="66" height="156" rx="33" fill="url(#greenLimb)"/>
+      <ellipse cx="777" cy="626" rx="11" ry="30" fill="#D9FF78" opacity="0.32"/>
+    </g>
+    <g id="forearmRight" transform="rotate(-48 874 738)">
+      <rect x="841" y="666" width="66" height="164" rx="33" fill="url(#greenLimb)"/>
+      <ellipse cx="861" cy="700" rx="11" ry="30" fill="#D9FF78" opacity="0.30"/>
+    </g>
+    <g id="handRight" transform="rotate(-12 960 807)">
+      <ellipse cx="954" cy="814" rx="52" ry="45" fill="url(#greenLimb)"/>
+      <ellipse cx="1004" cy="791" rx="15" ry="45" transform="rotate(26 1004 791)" fill="url(#greenLimb)"/>
+      <ellipse cx="990" cy="770" rx="14" ry="47" transform="rotate(12 990 770)" fill="url(#greenLimb)"/>
+      <ellipse cx="969" cy="764" rx="14" ry="49" fill="url(#greenLimb)"/>
+      <ellipse cx="947" cy="770" rx="14" ry="47" transform="rotate(-12 947 770)" fill="url(#greenLimb)"/>
+      <ellipse cx="925" cy="783" rx="14" ry="43" transform="rotate(-26 925 783)" fill="url(#greenLimb)"/>
+    </g>
+  </g>
+
+  <!-- =========================
+       BODY
+       ========================= -->
+  <g id="body">
+    <path d="M600 548
+             C510 548 446 608 434 707
+             C419 829 478 912 600 930
+             C722 912 781 829 766 707
+             C754 608 690 548 600 548Z"
+          fill="url(#greenSoft)"/>
+    <ellipse cx="600" cy="755" rx="110" ry="144" fill="url(#bellyGrad)"/>
+    <ellipse cx="556" cy="626" rx="34" ry="80" fill="#E0FF87" opacity="0.25"/>
+  </g>
+
+  <!-- =========================
+       HEAD
+       ========================= -->
+  <g id="head">
+    <g id="antennaLeft">
+      <path d="M470 285 C438 218 426 166 442 107"
+            fill="none" stroke="url(#greenLimb)" stroke-width="34" stroke-linecap="round"/>
+      <circle cx="446" cy="91" r="39" fill="url(#greenSoft)"/>
+      <circle cx="433" cy="77" r="10" fill="#ECFFA2" opacity="0.6"/>
+    </g>
+
+    <g id="antennaRight">
+      <path d="M730 285 C762 218 774 166 758 107"
+            fill="none" stroke="url(#greenLimb)" stroke-width="34" stroke-linecap="round"/>
+      <circle cx="754" cy="91" r="39" fill="url(#greenSoft)"/>
+      <circle cx="741" cy="77" r="10" fill="#ECFFA2" opacity="0.6"/>
+    </g>
+
+    <ellipse id="headShape" cx="600" cy="360" rx="280" ry="250" fill="url(#greenSoft)"/>
+    <ellipse cx="510" cy="260" rx="65" ry="38" fill="#E9FF96" opacity="0.18"/>
+
+    <g id="browLeft">
+      <path d="M416 292 C456 264 503 263 538 285"
+            fill="none" stroke="#4C8E13" stroke-width="20" stroke-linecap="round"/>
+    </g>
+
+    <g id="browRight">
+      <path d="M662 285 C697 263 744 264 784 292"
+            fill="none" stroke="#4C8E13" stroke-width="20" stroke-linecap="round"/>
+    </g>
+
+    <g id="eyeLeft">
+      <ellipse cx="480" cy="372" rx="102" ry="120" fill="url(#eyeWhite)" stroke="#6EA822" stroke-width="10"/>
+      <ellipse cx="486" cy="385" rx="62" ry="76" fill="url(#iris)"/>
+      <ellipse cx="488" cy="391" rx="33" ry="46" fill="#071A20"/>
+      <circle cx="466" cy="358" r="16" fill="#FFFFFF"/>
+      <circle cx="507" cy="420" r="7" fill="#BFFFF4" opacity="0.7"/>
+    </g>
+
+    <g id="eyeRight">
+      <ellipse cx="720" cy="372" rx="102" ry="120" fill="url(#eyeWhite)" stroke="#6EA822" stroke-width="10"/>
+      <ellipse cx="714" cy="385" rx="62" ry="76" fill="url(#iris)"/>
+      <ellipse cx="712" cy="391" rx="33" ry="46" fill="#071A20"/>
+      <circle cx="690" cy="358" r="16" fill="#FFFFFF"/>
+      <circle cx="731" cy="420" r="7" fill="#BFFFF4" opacity="0.7"/>
+    </g>
+
+    <!-- eyelids are separate groups for later animation -->
+    <g id="eyelidLeft" opacity="0">
+      <path d="M382 370
+               C405 300 451 260 480 252
+               C517 259 556 304 578 370
+               C548 336 514 320 480 320
+               C446 320 412 336 382 370Z"
+            fill="url(#greenSoft)"/>
+    </g>
+
+    <g id="eyelidRight" opacity="0">
+      <path d="M622 370
+               C645 300 691 260 720 252
+               C757 259 796 304 818 370
+               C788 336 754 320 720 320
+               C686 320 652 336 622 370Z"
+            fill="url(#greenSoft)"/>
+    </g>
+
+    <g id="nose">
+      <ellipse cx="600" cy="470" rx="20" ry="14" fill="#75C922"/>
+      <ellipse cx="593" cy="465" rx="6" ry="4" fill="#D8FF73" opacity="0.6"/>
+    </g>
+
+    <g id="mouth">
+      <path d="M510 505
+               C545 545 655 545 690 505
+               C674 576 526 576 510 505Z"
+            fill="#3B1531"/>
+      <path d="M552 548
+               C573 528 627 528 648 548
+               C626 568 574 568 552 548Z"
+            fill="#F47CA9"/>
+      <path d="M524 510 C561 534 639 534 676 510"
+            fill="none" stroke="#1A0F1B" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- hidden alternate mouths; toggle visibility in Rive -->
+  <g id="mouthClosed" opacity="0">
+    <path d="M525 520 C560 548 640 548 675 520"
+          fill="none" stroke="#3B1531" stroke-width="16" stroke-linecap="round"/>
+  </g>
+
+  <g id="mouthSmile" opacity="0">
+    <path d="M520 505 C560 555 640 555 680 505"
+          fill="none" stroke="#3B1531" stroke-width="16" stroke-linecap="round"/>
+  </g>
+
+  <!-- optional joint guides, hidden by default -->
+  <g id="jointGuides" opacity="0">
+    <circle cx="414" cy="640" r="9" fill="#FF3B30"/>
+    <circle cx="333" cy="731" r="9" fill="#FF3B30"/>
+    <circle cx="786" cy="640" r="9" fill="#FF3B30"/>
+    <circle cx="867" cy="731" r="9" fill="#FF3B30"/>
+    <circle cx="500" cy="827" r="9" fill="#FF3B30"/>
+    <circle cx="500" cy="952" r="9" fill="#FF3B30"/>
+    <circle cx="700" cy="827" r="9" fill="#FF3B30"/>
+    <circle cx="700" cy="952" r="9" fill="#FF3B30"/>
+  </g>
+</svg>
+</template>
+<header>
+<div id="top" style="display: none;"></div>
+<a href="tel:+380639545262">
+    <div class="handset">
+        <i class="fa fa-phone"></i>
+    </div>
+</a>
+<div class="header">
+    <div class="login" style="font-weight: bold;">
+        <span class="">S</span>
+        <span class="">O</span>
+        <span class="">R</span>
+        <span class="">O</span>
+        <span class="">K</span>
+        <span class="active">A</span>
+    </div>
+    <div class="contacts-block">
+                <div>
+    <a href="https://t.me/soroka_olga_tg" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="https://www.linkedin.com/in/olga-soroka-2a9a12102/" target="_blank" rel="noopener noreferrer">
+                       <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="mailto:lilu.eos@gmail.com">
+                     <i class="far fa-envelope-open"></i>
+                    </a>
+                </div>
+               
+            </div>
+</div>
+</header>
+<main>
+<div class="about_me">
+    <div class="container">
+        <div class="starting">
+            <div class="starting_text">
+                <p class="starting_text-title">Hello! </p>
+                <h1 class="starting_text-description">I'm Olga, a Frontend Developer focused on creating clean, fast and SEO-friendly websites where thoughtful design meets quality code</h1>
+                <div id="work">
+                    <a class="btn" href="#works"><span>My works</span></a>
+                </div>
+            </div>
+            
+<div class="canvas" aria-hidden="true">
+  <div class="kinetic-shape">
+    <span class="shape-ring ring-one"></span>
+    <span class="shape-ring ring-two"></span>
+    <span class="shape-ring ring-three"></span>
+    <span class="shape-core"><canvas id="planetCanvas" aria-hidden="true"></canvas></span>
+  </div>
+</div>
+             
+        </div>
+    </div>
+</div>
+<div class="my_works" id="works">
+    <div class="container">
+        <h2 class="my_works_title">Examples of my work</h2>
+        <p class="my_works_description"> 
+        </p>
+        <div class="my_works_block">
+           
+             <a href="projects/orbitline-growth/index.html" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img src="img/portfolio/orbitline-growth.webp" alt="Orbitline Growth — iGaming search and digital growth website" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>Orbitline Growth<small>iGaming search &amp; digital growth</small></span></p>
+                </div>
+            </a>
+                 <a href="projects/pulse-pr/index.html" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img src="img/portfolio/pulse-pr.webp" alt="Pulse PR — communications agency" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>Pulse PR<small>PR &amp; media relations</small></span></p>
+                </div>
+            </a>
+                 <a href="projects/aster-reach/index.html" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img src="img/portfolio/aster-reach.webp" alt="Aster Reach website screenshot showing the homepage header and hero" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>Aster Reach<small>iGaming search &amp; digital PR</small></span></p>
+                </div>
+            </a>
+            <a href="projects/affiscope-media/index.html" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img src="img/portfolio/affiscope-media.webp" alt="AffiScope Media website screenshot showing the header and first screen" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>AffiScope Media<small>Affiliate marketing media</small></span></p>
+                </div>
+            </a>
+       
+              <a href="projects/fieldline-sports/index.html" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img src="img/portfolio/fieldline-sports.webp" alt="Fieldline sports analysis website screenshot showing the header and matchday homepage" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>Fieldline<small>Sports analysis and match previews</small></span></p>
+                </div>
+            </a>
+               <a href="projects/nexus-igaming-summit/index.html" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img src="img/portfolio/nexus-igaming-summit.webp" alt="Nexus iGaming Summit — conference website" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>Nexus iGaming Summit<small>Search &amp; affiliate growth conference</small></span></p>
+                </div>
+            </a>
+       
+            <a href="projects/neatnest-home-care/index.html" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img src="img/portfolio/neatnest-home-care.webp" alt="NeatNest — Home and office cleaning website" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>NeatNest<small>Home &amp; office cleaning</small></span></p>
+                </div>
+            </a>
+          
+            <a href="projects/affilume-awards/index.html" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img src="img/portfolio/affilume-awards.webp" alt="Affilume Awards performance marketing website screenshot" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>Affilume Awards<small>Performance marketing awards and community voting</small></span></p>
+                </div>
+            </a>
+          
+            <a href="https://relocate.lawyer/ua/" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img class="relocate-cover" src="img/relocate.webp" alt="Relocate Lawyer — Immigration &amp; legal services" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>Relocate Lawyer<small>Immigration &amp; legal services</small></span></p>
+                </div>
+            </a>
+            <a href="https://buh.ua/" target="_blank" rel="noopener noreferrer">
+                <div class="my_works_block_item">
+                    <img src="img/work12.webp" alt="BUH.UA — Accounting services" loading="lazy" width="630" height="400">
+                    <p class="item_example"><span>BUH.UA<small>Accounting services</small></span></p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+<div class="skill_block">
+    <div class="container">
+        <h2 class="skill_title">My skills</h2>
+        <p class="skill_subtitle">Semantic, valid markup. Clean and maintainable code. Realistic task estimation and reliable delivery within deadlines.</p>
+        <div class="why_me">
+        	<div class="skill_item">
+                <p class="skill_item_img"><img src="img/html.webp" alt="HTML5 and CSS3 icon"></p>
+                <p class="skill_item_title">HTML5 И CSS3</p>
+                <p class="skill_item_description">Semantic and responsive HTML5/CSS3 markup using modern CSS techniques.
+                </p>
+            </div>
+             <div class="skill_item">
+                <p class="skill_item_img"><img src="img/wordpress.webp" alt="WordPress icon"></p>
+                <p class="skill_item_title">Wordpress</p>
+                <p class="skill_item_description">Development and customization of WordPress websites, including themes, plugins, custom fields and integrations.</p>
+            </div>
+             <div class="skill_item">
+                <p class="skill_item_img"><img src="img/jquery.webp" alt="jQuery icon"></p>
+                <p class="skill_item_title">JS, jQuery</p>
+                <p class="skill_item_description">Developing and integrating custom JavaScript and jQuery functionality to create interactive and dynamic web interfaces.</p>
+            </div>   
+            <div class="skill_item">
+                <p class="skill_item_img"><img src="img/CodexL.svg" alt="Codex logo" class="codex-logo"></p>
+                <p class="skill_item_title">AI tools</p>
+                <p class="skill_item_description">Using AI services to speed up development, content work and routine tasks.</p>
+            </div>
+            <div class="skill_item">
+                <p class="skill_item_img"><img src="img/device.webp" alt="Responsive design icon" style="padding-top: 24px;"></p>
+                <p class="skill_item_title">Responsive Design</p>
+                <p class="skill_item_description">Responsive layouts using Flexbox, CSS Grid, Bootstrap and media queries.</p>
+            </div>
+              <div class="skill_item">
+                <p class="skill_item_img"><img src="img/firefox.webp" alt="Cross-browser icon"></p>
+                <p class="skill_item_title">Cross-Browser Compatibility </p>
+                <p class="skill_item_description">Consistent website display and functionality across major browsers</p>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+</main>
+<footer>
+    <div class="container">
+         <div class="сopyright">© 2026 Soroka Olga. All rights reserved.</div>
+    </div>
+</footer>
+
+
+
+</body></html>
